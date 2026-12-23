@@ -4,55 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رتّب | RATEB</title>
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png">
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-main: #09080f;
-      --bg-gradient: radial-gradient(circle at 80% 0%, rgba(124, 92, 255, 0.24), transparent 45%),
-                     radial-gradient(circle at 15% 25%, rgba(67, 56, 202, 0.16), transparent 40%),
-                     #09080f;
-      --surface: #14121d;
-      --surface-2: #1c1928;
-      --surface-hover: #231f33;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-accent: rgba(139, 108, 255, 0.45);
-      --text-primary: #f6f5fb;
-      --text-secondary: #a39eb8;
-      --text-muted: #6f6a85;
+      --bg: #0c0b12;
+      --surface: #151320;
+      --surface-2: #1e1b2e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f4fb;
+      --muted: #a19bb8;
       --accent: #7c5cff;
       --accent-2: #9b7dff;
       --accent-soft: rgba(124, 92, 255, 0.16);
-      --success: #22c55e;
-      --warning: #f59e0b;
       --danger: #ef4444;
-      --nav-bg: rgba(16, 14, 24, 0.94);
-      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-      --radius-lg: 22px;
-      --radius-md: 16px;
-      --radius-sm: 12px;
+      --radius: 16px;
     }
 
     [data-theme="light"] {
-      --bg-main: #f5f4fa;
-      --bg-gradient: radial-gradient(circle at 85% 0%, rgba(124, 92, 255, 0.14), transparent 45%),
-                     #f5f4fa;
+      --bg: #f5f4fa;
       --surface: #ffffff;
       --surface-2: #efedf7;
-      --surface-hover: #e6e3f3;
-      --border: rgba(20, 18, 29, 0.09);
-      --border-accent: rgba(124, 92, 255, 0.45);
-      --text-primary: #151221;
-      --text-secondary: #585270;
-      --text-muted: #86809e;
+      --border: rgba(20, 18, 33, 0.1);
+      --text: #161422;
+      --muted: #5d5775;
       --accent: #6c47ff;
       --accent-2: #7c5cff;
       --accent-soft: rgba(108, 71, 255, 0.12);
-      --nav-bg: rgba(255, 255, 255, 0.96);
-      --shadow: 0 10px 25px rgba(21, 18, 33, 0.07);
     }
 
     * {
@@ -60,289 +41,153 @@
       margin: 0;
       padding: 0;
       font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background: var(--bg-gradient);
-      background-color: var(--bg-main);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      padding-bottom: 104px;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      padding-bottom: 92px;
+      line-height: 1.55;
     }
 
-    .app-container {
-      max-width: 900px;
+    .wrap {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 16px 16px 36px;
+      padding: 14px;
     }
 
-    .top-header {
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
       position: sticky;
       top: 10px;
-      z-index: 25;
-      backdrop-filter: blur(12px);
+      z-index: 20;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 10px;
     }
 
-    .avatar-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      font-weight: 800;
-      font-size: 16px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .avatar-badge img {
-      width: 100%;
-      height: 100%;
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       object-fit: cover;
-      display: block;
-    }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .brand-text h1 {
-      font-size: 17px;
-      font-weight: 800;
-      line-height: 1.2;
-    }
-
-    .role-badge {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent-2);
-      border: 1px solid var(--border-accent);
-    }
-
-    .brand-text p {
-      font-size: 12px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
       background: var(--surface-2);
-      color: var(--text-primary);
+    }
+
+    .brand-name {
       font-size: 16px;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .icon-btn:hover {
-      background: var(--surface-hover);
-      border-color: var(--border-accent);
-    }
-
-    .view-section {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .section-head {
-      margin-bottom: 14px;
-    }
-
-    .section-head .date-label {
-      font-size: 12px;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .section-head h2 {
-      font-size: 23px;
       font-weight: 800;
-      line-height: 1.25;
     }
 
-    .section-head p {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 2px;
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 6px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
     }
 
     .card-title {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .card-sub {
+    .muted {
       font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-      line-height: 1.5;
+      color: var(--muted);
     }
 
-    .stats-grid {
+    .stats {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    @media (min-width: 680px) {
-      .stats-grid {
+    @media (min-width: 640px) {
+      .stats {
         grid-template-columns: repeat(4, 1fr);
       }
     }
 
-    .stat-tile {
+    .stat {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 13px;
     }
 
-    .stat-tile .num {
+    .stat strong {
+      display: block;
       font-size: 22px;
-      font-weight: 800;
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
-    .stat-tile .lbl {
-      font-size: 12px;
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-
-    .form-row {
+    .grid2 {
       display: grid;
       grid-template-columns: 1fr;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 540px) {
-      .two-col {
-        grid-template-columns: 1fr;
+    @media (min-width: 560px) {
+      .grid2 {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="tel"],
-    input[type="date"],
-    input[type="number"],
-    input[type="range"],
-    textarea,
-    select {
+    input, select, textarea {
       width: 100%;
       background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      color: var(--text-primary);
+      border-radius: 11px;
       padding: 10px 12px;
       font-size: 14px;
+      margin-bottom: 8px;
       outline: none;
-      transition: 0.2s ease;
     }
 
-    input[type="range"] {
-      padding: 6px 0;
-      accent-color: var(--accent);
-    }
-
-    input:focus,
-    textarea:focus,
-    select:focus {
+    input:focus, select:focus, textarea:focus {
       border-color: var(--accent);
-      background: var(--surface-hover);
     }
 
     textarea {
-      min-height: 100px;
+      min-height: 95px;
       resize: vertical;
     }
 
-    .btn {
+    button {
       border: none;
-      border-radius: var(--radius-sm);
+      border-radius: 11px;
       padding: 10px 14px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      transition: 0.18s ease;
     }
 
     .btn-primary {
@@ -350,162 +195,91 @@
       color: #fff;
     }
 
-    .btn-secondary {
+    .btn-sec {
       background: var(--surface-2);
-      color: var(--text-primary);
+      color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
+    .btn-del {
+      background: rgba(239, 68, 68, 0.16);
       color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
-    .btn-sm {
       padding: 6px 10px;
       font-size: 12px;
-      border-radius: 10px;
     }
 
-    .list-item {
+    .item {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      padding: 12px;
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      margin-bottom: 8px;
-      flex-wrap: wrap;
+      border-radius: 12px;
+      padding: 11px;
+      margin-top: 8px;
     }
 
-    .list-item-main {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .item-title {
-      font-size: 14px;
-      font-weight: 700;
-      word-break: break-word;
-    }
-
-    .item-title.done {
+    .done {
       text-decoration: line-through;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
-    .item-body {
-      font-size: 13px;
-      color: var(--text-secondary);
-      white-space: pre-line;
-      margin-top: 6px;
-      line-height: 1.6;
-    }
-
-    .item-meta {
+    .rattib-tag {
       font-size: 11px;
-      color: var(--accent-2);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .note-banner {
-      font-size: 12px;
       font-weight: 800;
       color: var(--accent-2);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 18px 10px;
-      color: var(--text-muted);
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-top: 10px;
+      white-space: pre-wrap;
       font-size: 13px;
     }
 
-    .canvas-wrap {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 10px;
-      text-align: center;
-      margin-bottom: 10px;
-      overflow: auto;
-    }
-
-    canvas {
-      max-width: 100%;
-      height: auto;
-      border-radius: 10px;
-      background: #0d0b14;
-    }
-
-    .media-thumb {
-      width: 64px;
-      height: 64px;
-      border-radius: 10px;
+    .thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 9px;
       object-fit: cover;
-      border: 1px solid var(--border);
       flex-shrink: 0;
     }
 
-    .link-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: 12px;
-      word-break: break-all;
-      color: var(--text-secondary);
-      margin-bottom: 8px;
+    .sec {
+      display: none;
     }
 
-    .tabs-bar {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+    .sec.active {
+      display: block;
     }
 
     .bottom-nav {
       position: fixed;
-      bottom: 12px;
+      bottom: 10px;
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 20px);
-      max-width: 680px;
-      background: var(--nav-bg);
+      max-width: 620px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 3px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      z-index: 30;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 25;
     }
 
     .nav-btn {
       background: transparent;
-      border: none;
-      color: var(--text-secondary);
-      padding: 7px 2px;
-      border-radius: 14px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      font-size: 10px;
-      font-weight: 700;
-      transition: 0.2s ease;
+      color: var(--muted);
+      padding: 8px 4px;
+      font-size: 12px;
     }
 
     .nav-btn.active {
@@ -513,937 +287,530 @@
       color: var(--accent-2);
     }
 
-    .loading-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(9, 8, 15, 0.65);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 60;
-      backdrop-filter: blur(4px);
-      font-weight: 800;
-      font-size: 14px;
-      color: #fff;
-    }
-
-    .loading-overlay.show {
-      display: flex;
-    }
-
     .toast {
       position: fixed;
-      bottom: 88px;
+      bottom: 78px;
       left: 50%;
-      transform: translateX(-50%) translateY(16px);
+      transform: translateX(-50%);
       background: var(--surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-accent);
-      padding: 9px 16px;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 8px 16px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: 0.25s ease;
-      z-index: 55;
-      box-shadow: var(--shadow);
+      transition: 0.2s ease;
+      z-index: 40;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="loading-overlay" id="loadingOverlay">جارٍ تنفيذ العملية...</div>
-
-  <div class="app-container">
-    <header class="top-header">
-      <div class="brand-group">
-        <div class="avatar-badge" id="headerAvatar">
-          <img src="./apple-touch-icon.png" alt="رتّب" onerror="this.remove(); document.getElementById('headerAvatar').textContent='ر';" />
-        </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1 id="headerBrandName">رتّب | RATEB</h1>
-            <span class="role-badge" id="headerRoleBadge">زائر / مستخدم</span>
-          </div>
-          <p id="headerBrandTagline">منصة تنظيم المهام والمذكرات والملفات</p>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img id="brandLogoImg" src="./apple-touch-icon.png" alt="رتّب" onerror="this.style.display='none'" />
+        <div>
+          <div class="brand-name">رتّب | RATEB</div>
+          <div class="brand-sub" id="sessionLabel">غير مسجل دخول</div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn" id="themeToggleBtn" title="تبديل المظهر">☀️</button>
-        <button class="icon-btn" id="authShortcutBtn" title="الحساب والدخول">👤</button>
+      <div class="top-actions">
+        <button class="btn-sec" id="themeBtn">🌓</button>
+        <button class="btn-sec" id="logoutBtn" style="display:none;">خروج</button>
       </div>
     </header>
 
     <!-- الرئيسية -->
-    <section class="view-section active" id="view-home">
-      <div class="section-head">
-        <div class="date-label" id="todayDateLabel"></div>
-        <h2 id="greetingTitle">مرحباً بك في RATEB</h2>
-        <p id="siteDescLabel">مساحة متكاملة للمهام، المذكرات المعنونة بـ رتّب، الملفات، الصور، وإدارة النظام.</p>
-      </div>
-
-      <div class="stats-grid">
-        <div class="stat-tile">
-          <div class="lbl">المهام</div>
-          <div class="num" id="statTasks">0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">المذكرات (رتّب)</div>
-          <div class="num" id="statNotes">0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">الصور و PDF</div>
-          <div class="num" id="statMedia">0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">المستخدمون</div>
-          <div class="num" id="statUsers">0</div>
-        </div>
+    <section id="sec-home" class="sec active">
+      <div class="stats">
+        <div class="stat"><span class="muted">المواد</span><strong id="stSubjects">0</strong></div>
+        <div class="stat"><span class="muted">الدروس المذاكَرة</span><strong id="stDone">0</strong></div>
+        <div class="stat"><span class="muted">المذكرات</span><strong id="stNotes">0</strong></div>
+        <div class="stat"><span class="muted">الملفات والصور</span><strong id="stMedia">0</strong></div>
       </div>
 
       <div class="card">
-        <div class="card-title">إضافة مهمة سريعة</div>
-        <div class="two-col" style="margin-bottom:10px;">
-          <input type="text" id="quickTaskTitle" placeholder="عنوان المهمة..." />
-          <input type="date" id="quickTaskDate" />
+        <div class="rattib-tag">رتّب</div>
+        <div class="card-title">مذكراتي</div>
+        <div class="grid2">
+          <input id="noteTitleInput" placeholder="عنوان المذكرة..." />
+          <button class="btn-primary" id="addNoteBtn">حفظ مذكرة باسم رتّب</button>
         </div>
-        <button class="btn btn-primary" id="quickAddTaskBtn" style="width:100%;">إضافة مهمة</button>
-        <div id="tasksContainer" style="margin-top:12px;"></div>
-      </div>
-
-      <div class="card">
-        <div class="note-banner">رتّب</div>
-        <div class="card-title">إضافة مذكرة جديدة (تبدأ تلقائياً باسم رتّب)</div>
-        <div class="form-row">
-          <input type="text" id="quickNoteTitle" placeholder="عنوان المذكرة..." />
-        </div>
-        <textarea id="quickNoteBody" placeholder="اكتب محتوى المذكرة أو ملخص كتاب/ملف..."></textarea>
-        <div style="margin-top:10px;">
-          <button class="btn btn-primary" id="quickAddNoteBtn" style="width:100%;">حفظ المذكرة باسم رتّب</button>
-        </div>
-        <div id="notesContainer" style="margin-top:12px;"></div>
+        <textarea id="noteBodyInput" placeholder="اكتب ملاحظاتك أو ملخصك هنا..."></textarea>
+        <div id="notesList"></div>
       </div>
     </section>
 
-    <!-- الحسابات والتسجيل -->
-    <section class="view-section" id="view-auth">
-      <div class="section-head">
-        <h2>الحسابات والتسجيل</h2>
-        <p>تسجيل الدخول، إنشاء حساب جديد، استعادة كلمة المرور، وإدارة الجلسة.</p>
-      </div>
-
-      <div class="card" id="currentSessionCard">
-        <div class="card-title">الحساب الحالي</div>
-        <div id="sessionInfoBox" class="card-sub">لم يتم تسجيل الدخول بعد.</div>
-        <button class="btn btn-danger btn-sm" id="logoutBtn" style="display:none;">تسجيل الخروج</button>
+    <!-- المذاكرة -->
+    <section id="sec-study" class="sec">
+      <div class="card">
+        <div class="card-title">المواد وجدول المذاكرة</div>
+        <div class="grid2">
+          <input id="subjectNameInput" placeholder="اسم المادة (مثال: الرياضيات)" />
+          <input id="subjectDayInput" placeholder="يوم المذاكرة (مثال: الإثنين)" />
+        </div>
+        <button class="btn-primary" id="addSubjectBtn" style="width:100%;">إضافة مادة</button>
+        <div id="subjectsList"></div>
       </div>
 
       <div class="card">
-        <div class="tabs-bar">
-          <button class="btn btn-primary btn-sm" id="tabLoginBtn">تسجيل الدخول</button>
-          <button class="btn btn-secondary btn-sm" id="tabRegisterBtn">إنشاء حساب جديد</button>
-          <button class="btn btn-secondary btn-sm" id="tabResetBtn">استعادة كلمة المرور</button>
+        <div class="card-title">الدروس ومتابعة الإنجاز</div>
+        <select id="lessonSubjectSelect"></select>
+        <div class="grid2">
+          <input id="lessonTitleInput" placeholder="عنوان الدرس..." />
+          <input id="lessonNoteInput" placeholder="ملاحظة أو هدف الدرس..." />
         </div>
-
-        <div id="panelLogin">
-          <div class="form-row">
-            <input type="email" id="loginEmail" placeholder="البريد الإلكتروني" />
-            <input type="password" id="loginPassword" placeholder="كلمة المرور" />
-          </div>
-          <button class="btn btn-primary" id="doLoginBtn" style="width:100%;">دخول</button>
-        </div>
-
-        <div id="panelRegister" style="display:none;">
-          <div class="form-row">
-            <input type="text" id="regFullName" placeholder="الاسم الكامل" />
-            <input type="email" id="regEmail" placeholder="البريد الإلكتروني" />
-            <input type="tel" id="regPhone" placeholder="رقم الهاتف" />
-            <input type="password" id="regPassword" placeholder="كلمة المرور (6 أحرف فأكثر)" />
-          </div>
-          <button class="btn btn-primary" id="doRegisterBtn" style="width:100%;">إنشاء حساب</button>
-        </div>
-
-        <div id="panelReset" style="display:none;">
-          <div class="form-row">
-            <input type="email" id="resetEmail" placeholder="أدخل بريدك الإلكتروني المسجل" />
-            <input type="password" id="resetNewPassword" placeholder="كلمة المرور الجديدة" />
-          </div>
-          <button class="btn btn-secondary" id="doResetBtn" style="width:100%;">تحديث كلمة المرور</button>
-        </div>
+        <button class="btn-primary" id="addLessonBtn" style="width:100%;">إضافة درس</button>
+        <div id="lessonsList"></div>
       </div>
     </section>
 
-    <!-- الصور وملفات PDF -->
-    <section class="view-section" id="view-media">
-      <div class="section-head">
-        <h2>إدارة الصور وملفات PDF</h2>
-        <p>رفع الصور وتعديلها (قص، تدوير، أبعاد، جودة)، وتعيين شعار البرنامج، وإدارة ملفات PDF.</p>
+    <!-- التلخيص الذكي و PDF والوسائط -->
+    <section id="sec-ai" class="sec">
+      <div class="card">
+        <div class="card-title">التلخيص الذكي وتصدير PDF</div>
+        <input type="file" id="aiFileInput" accept=".txt,.md,text/*" />
+        <div class="grid2">
+          <input id="aiTitleInput" placeholder="عنوان الملخص..." />
+          <select id="aiModeSelect">
+            <option value="brief">ملخص مختصر</option>
+            <option value="detailed">ملخص تفصيلي</option>
+          </select>
+        </div>
+        <textarea id="aiTextInput" placeholder="اكتب أو الصق نص الدرس أو الكتاب هنا..."></textarea>
+        <div class="grid2">
+          <button class="btn-primary" id="runSummaryBtn">تلخيص وتنظيم</button>
+          <button class="btn-sec" id="saveSummaryAsNoteBtn">حفظ كمذكرة (رتّب)</button>
+        </div>
+        <button class="btn-sec" id="exportPdfBtn" style="width:100%;">تصدير الملخص كـ PDF (عربي RTL)</button>
+        <pre id="aiOutputBox">سيظهر هنا الملخص، التعريفات، وأسئلة المراجعة.</pre>
       </div>
 
       <div class="card">
-        <div class="card-title">محرر ومعالجة الصور</div>
-        <div class="two-col" style="margin-bottom:10px;">
-          <label class="btn btn-secondary" style="cursor:pointer;">
-            اختيار صورة من الجهاز
-            <input type="file" id="imgUploadInput" accept="image/*" hidden />
-          </label>
-          <button class="btn btn-secondary" id="setEditorAsLogoBtn">تعيين الصورة كشعار البرنامج</button>
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="imageEditorCanvas" width="420" height="240"></canvas>
-        </div>
-
-        <div class="two-col" style="margin-bottom:10px;">
+        <div class="card-title">الصور (تعديل، قص، تدوير، جودة) وملفات PDF</div>
+        <div class="grid2">
           <div>
-            <label class="card-sub">تدوير (درجة)</label>
-            <input type="range" id="imgRotateRange" min="-180" max="180" value="0" />
+            <label class="muted">رفع صورة</label>
+            <input type="file" id="imgInput" accept="image/*" />
           </div>
           <div>
-            <label class="card-sub">الجودة (<span id="imgQualityLabel">90</span>%)</label>
-            <input type="range" id="imgQualityRange" min="20" max="100" value="90" />
+            <label class="muted">رفع ملف PDF</label>
+            <input type="file" id="pdfInput" accept="application/pdf" />
           </div>
         </div>
-
-        <div class="two-col" style="margin-bottom:10px;">
-          <input type="number" id="imgCropWidth" placeholder="العرض المطلوب (px)" />
-          <input type="number" id="imgCropHeight" placeholder="الارتفاع المطلوب (px)" />
+        <div class="grid2">
+          <input id="imgRotateInput" type="number" placeholder="تدوير بالدرجات (مثال: 90)" value="0" />
+          <input id="imgQualityInput" type="number" placeholder="الجودة 20 إلى 100" value="90" min="20" max="100" />
+          <input id="imgWidthInput" type="number" placeholder="العرض (px)" />
+          <input id="imgHeightInput" type="number" placeholder="الارتفاع (px)" />
         </div>
-
-        <div class="two-col">
-          <button class="btn btn-secondary" id="applyImageTransformBtn">تطبيق التعديل والقص</button>
-          <button class="btn btn-primary" id="saveEditedImageBtn">حفظ الصورة في المكتبة</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">رفع وتنظيم ملفات PDF</div>
-        <label class="btn btn-secondary" style="cursor:pointer; width:100%; margin-bottom:10px;">
-          رفع ملف PDF
-          <input type="file" id="pdfUploadInput" accept="application/pdf" hidden />
-        </label>
-        <div id="mediaLibraryList"></div>
+        <button class="btn-primary" id="saveImageBtn" style="width:100%;">حفظ الصورة بعد التعديل</button>
+        <div id="mediaList"></div>
       </div>
     </section>
 
-    <!-- لوحة التحكم الرئيسية Admin -->
-    <section class="view-section" id="view-admin">
-      <div class="section-head">
-        <h2>لوحة التحكم الرئيسية (Admin)</h2>
-        <p>إدارة المستخدمين، الصلاحيات، إعدادات الهوية والرابط، وسجل الأنشطة.</p>
-      </div>
-
-      <div class="card" id="adminGuardCard">
-        <div class="card-title">تنبيه الصلاحيات</div>
-        <p class="card-sub">لوحة التحكم الكاملة متاحة لحساب المدير الرئيسي (`Admin`). لتجربة الإدارة فوراً في هذه الجلسة يمكنك تفعيل وضع المدير أدناه أو الدخول بحساب مدير.</p>
-        <button class="btn btn-primary btn-sm" id="activateDemoAdminBtn">تفعيل صلاحية المدير (Admin)</button>
-      </div>
-
-      <div id="adminPanelContent">
-        <div class="card">
-          <div class="card-title">إعدادات الهوية والدومين والربط الخلفي</div>
-          <div class="two-col" style="margin-bottom:10px;">
-            <input type="text" id="brandNameInput" placeholder="اسم البرنامج (مثال: رتّب | RATEB)" />
-            <input type="text" id="brandTaglineInput" placeholder="وصف مختصر للمنصة" />
-          </div>
-          <div class="two-col" style="margin-bottom:10px;">
-            <input type="text" id="customDomainInput" placeholder="الرابط الأساسي / الدومين (مثال: https://rattib.app)" />
-            <input type="text" id="backendApiUrlInput" placeholder="رابط قاعدة البيانات / API (اختياري)" />
-          </div>
-          <button class="btn btn-primary" id="saveBrandingConfigBtn" style="width:100%;">حفظ إعدادات البرنامج والرابط</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title">إدارة المستخدمين والصلاحيات</div>
-          <div id="adminUsersList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title">سجل الأنشطة والنسخ الاحتياطي</div>
-          <div class="two-col" style="margin-bottom:10px;">
-            <button class="btn btn-secondary" id="backupDbBtn">تصدير نسخة احتياطية كاملة</button>
-            <label class="btn btn-secondary" style="cursor:pointer;">
-              استعادة نسخة احتياطية
-              <input type="file" id="restoreDbInput" accept="application/json" hidden />
-            </label>
-          </div>
-          <div id="activityLogList"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- الإعدادات -->
-    <section class="view-section" id="view-settings">
-      <div class="section-head">
-        <h2>الإعدادات والروابط</h2>
-        <p>ملفك الشخصي، رابط المشاركة للمستخدمين، وإدارة التخزين.</p>
+    <!-- الحسابات -->
+    <section id="sec-auth" class="sec">
+      <div class="card">
+        <div class="card-title">إنشاء حساب جديد</div>
+        <input id="regName" placeholder="الاسم الكامل" />
+        <input id="regContact" placeholder="البريد الإلكتروني أو رقم الهاتف" />
+        <input id="regPass" type="password" placeholder="كلمة المرور (6 أحرف فأكثر)" />
+        <button class="btn-primary" id="regBtn" style="width:100%;">تسجيل الحساب</button>
       </div>
 
       <div class="card">
-        <div class="card-title">الملف الشخصي</div>
-        <div class="two-col" style="margin-bottom:10px;">
-          <input type="text" id="profileNameInput" placeholder="الاسم المعروض" />
-          <input type="email" id="profileEmailInput" placeholder="البريد الإلكتروني" />
-        </div>
-        <button class="btn btn-primary" id="saveProfileBtn" style="width:100%;">حفظ الملف الشخصي</button>
+        <div class="card-title">تسجيل الدخول</div>
+        <input id="loginContact" placeholder="البريد الإلكتروني أو رقم الهاتف" />
+        <input id="loginPass" type="password" placeholder="كلمة المرور" />
+        <button class="btn-primary" id="loginBtn" style="width:100%;">دخول</button>
       </div>
 
       <div class="card">
-        <div class="card-title">روابط الوصول</div>
-        <div class="card-sub">الرابط الطبيعي للمستخدمين لا يحتوي على أي اسم شخصي، ويمكن ربط دومين مخصص من لوحة التحكم.</div>
-        <div class="link-box" id="activeAppLinkBox"></div>
-        <button class="btn btn-secondary btn-sm" id="copyAppLinkBtn">نسخ الرابط</button>
+        <div class="card-title">استعادة كلمة المرور</div>
+        <input id="resetContact" placeholder="البريد الإلكتروني أو رقم الهاتف المسجل" />
+        <input id="resetPass" type="password" placeholder="كلمة المرور الجديدة" />
+        <button class="btn-sec" id="resetBtn" style="width:100%;">تحديث كلمة المرور</button>
       </div>
     </section>
   </div>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="view-home"><span>🏠</span><span>الرئيسية</span></button>
-    <button class="nav-btn" data-target="view-auth"><span>🔐</span><span>الحساب</span></button>
-    <button class="nav-btn" data-target="view-media"><span>🖼️</span><span>الوسائط</span></button>
-    <button class="nav-btn" data-target="view-admin"><span>🛡️</span><span>الإدارة</span></button>
-    <button class="nav-btn" data-target="view-settings"><span>⚙️</span><span>الإعدادات</span></button>
-    <button class="nav-btn" id="navThemeBtn"><span>🌓</span><span>المظهر</span></button>
+    <button class="nav-btn active" data-sec="sec-home">الرئيسية</button>
+    <button class="nav-btn" data-sec="sec-study">المذاكرة</button>
+    <button class="nav-btn" data-sec="sec-ai">التلخيص</button>
+    <button class="nav-btn" data-sec="sec-auth">الحساب</button>
   </nav>
 
-  <div class="toast" id="toastBox"></div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    const DB_KEY = 'rateb_platform_db_v2';
+    const STORAGE_KEY = 'rattib_all_in_one_v1';
+    let lastSummaryObj = null;
 
-    function hashPassword(pwd) {
-      let hash = 2166136261;
-      for (let i = 0; i < pwd.length; i++) {
-        hash ^= pwd.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
+    function hashStr(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
       }
-      return 'h_' + (hash >>> 0).toString(16);
+      return 'h_' + (h >>> 0).toString(16);
     }
 
-    function createInitialDb() {
+    function emptyWorkspace() {
       return {
-        theme: 'dark',
-        branding: {
-          appName: 'رتّب | RATEB',
-          tagline: 'منصة تنظيم المهام والمذكرات والملفات',
-          customDomain: '',
-          backendApiUrl: '',
-          logoDataUrl: ''
-        },
-        sessionUserId: null,
-        isAdminOverride: false,
-        profile: { name: '', email: '' },
-        users: [
-          {
-            id: 'admin_main',
-            fullName: 'مدير النظام',
-            email: 'admin@rateb.local',
-            phone: '',
-            passwordHash: hashPassword('Admin@1234'),
-            role: 'Admin',
-            active: true
-          }
-        ],
-        tasks: [],
+        subjects: [],
+        lessons: [],
         notes: [],
         media: [],
-        logs: []
+        logoUrl: './apple-touch-icon.png'
       };
     }
 
-    let db = loadDb();
-
-    function loadDb() {
+    function loadStore() {
       try {
-        const raw = localStorage.getItem(DB_KEY);
-        const def = createInitialDb();
-        if (!raw) return def;
-        const parsed = JSON.parse(raw);
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { theme: 'dark', users: [], currentUserId: null, workspaces: {} };
+        const p = JSON.parse(raw);
         return {
-          ...def,
-          ...parsed,
-          branding: { ...def.branding, ...(parsed.branding || {}) },
-          profile: { ...def.profile, ...(parsed.profile || {}) },
-          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : def.users,
-          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
-          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-          media: Array.isArray(parsed.media) ? parsed.media : [],
-          logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          theme: p.theme || 'dark',
+          users: Array.isArray(p.users) ? p.users : [],
+          currentUserId: p.currentUserId || null,
+          workspaces: p.workspaces && typeof p.workspaces === 'object' ? p.workspaces : {}
         };
-      } catch (e) {
-        return createInitialDb();
+      } catch {
+        return { theme: 'dark', users: [], currentUserId: null, workspaces: {} };
       }
     }
 
-    function setLoading(flag, text = 'جارٍ تنفيذ العملية...') {
-      const el = document.getElementById('loadingOverlay');
-      el.textContent = text;
-      el.classList.toggle('show', Boolean(flag));
+    let store = loadStore();
+
+    function saveStore() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      render();
     }
 
-    function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      box.textContent = msg;
-      box.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => box.classList.remove('show'), 2300);
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function logActivity(action) {
-      const actor = getCurrentUser()?.fullName || db.profile.name || 'مستخدم';
-      db.logs.unshift({
-        id: String(Date.now() + Math.random()),
-        actor,
-        action,
-        time: new Date().toLocaleString('ar-EG')
-      });
-      db.logs = db.logs.slice(0, 40);
-    }
-
-    async function syncToBackendIfConfigured() {
-      const url = (db.branding.backendApiUrl || '').trim();
-      if (!url) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ updatedAt: new Date().toISOString(), data: db })
-        });
-      } catch (e) {
-        // يُحفظ محلياً تلقائياً حتى عند تعذر الاتصال بالخادم الخارجي
-      }
-    }
-
-    function saveDb(actionMsg = '') {
-      if (actionMsg) logActivity(actionMsg);
-      localStorage.setItem(DB_KEY, JSON.stringify(db));
-      syncToBackendIfConfigured();
-      renderAll();
-    }
-
-    function escapeHtml(str) {
+    function esc(str) {
       const d = document.createElement('div');
       d.textContent = str || '';
       return d.innerHTML;
     }
 
-    function getCurrentUser() {
-      return db.users.find(u => u.id === db.sessionUserId) || null;
+    function getUser() {
+      return store.users.find(u => u.id === store.currentUserId) || null;
     }
 
-    function hasAdminAccess() {
-      const u = getCurrentUser();
-      return Boolean(db.isAdminOverride || (u && u.role === 'Admin' && u.active));
+    function getWs() {
+      const u = getUser();
+      if (!u) return emptyWorkspace();
+      if (!store.workspaces[u.id]) store.workspaces[u.id] = emptyWorkspace();
+      return { ...emptyWorkspace(), ...store.workspaces[u.id] };
     }
 
-    function switchView(id) {
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.toggle('active', sec.id === id));
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.target) btn.classList.toggle('active', btn.dataset.target === id);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+    function setWs(nextWs) {
+      const u = getUser();
+      if (!u) return toast('سجّل الدخول أو أنشئ حساباً أولاً لحفظ بياناتك');
+      store.workspaces[u.id] = nextWs;
+      saveStore();
     }
 
-    function toggleTheme() {
-      db.theme = db.theme === 'dark' ? 'light' : 'dark';
-      saveDb('تبديل مظهر التطبيق');
+    function switchSec(id) {
+      document.querySelectorAll('.sec').forEach(s => s.classList.toggle('active', s.id === id));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.sec === id));
     }
 
-    function getResolvedAppUrl() {
-      const custom = (db.branding.customDomain || '').trim();
-      if (custom) return custom.replace(/\/+$/, '');
-      return `${window.location.origin}${window.location.pathname}`;
+    function buildSummary(title, text, mode) {
+      const clean = (text || '').replace(/\s+/g, ' ').trim();
+      const parts = clean.split(/(?<=[.،؛!؟])\s+/).map(x => x.trim()).filter(x => x.length > 6);
+      const points = parts.slice(0, mode === 'detailed' ? 8 : 4);
+      const defs = parts.filter(x => /هو |هي |تعريف|:/.test(x)).slice(0, 4);
+      const questions = points.slice(0, 4).map((p, i) => `س${i + 1}: ما الفكرة الرئيسية في "${esc(p.slice(0, 55))}"؟`);
+      return {
+        title: title || 'ملخص درس',
+        mode,
+        points: points.length ? points : [clean.slice(0, 220)].filter(Boolean),
+        definitions: defs.length ? defs : points.slice(0, 2),
+        questions
+      };
     }
 
-    function renderAll() {
-      document.documentElement.setAttribute('data-theme', db.theme);
-      document.getElementById('themeToggleBtn').textContent = db.theme === 'dark' ? '☀️' : '🌙';
+    function render() {
+      document.documentElement.setAttribute('data-theme', store.theme);
+      const u = getUser();
+      const ws = getWs();
 
-      const appName = (db.branding.appName || 'رتّب | RATEB').trim();
-      document.title = appName;
-      document.getElementById('headerBrandName').textContent = appName;
-      document.getElementById('headerBrandTagline').textContent = db.branding.tagline || 'منصة تنظيم المهام والمذكرات والملفات';
-      document.getElementById('siteDescLabel').textContent = db.branding.tagline || 'مساحة متكاملة للمهام، المذكرات المعنونة بـ رتّب، الملفات، الصور، وإدارة النظام.';
+      document.getElementById('sessionLabel').textContent = u
+        ? `${u.fullName} (${u.contact})`
+        : 'غير مسجل دخول — افتح "الحساب" للتسجيل';
+      document.getElementById('logoutBtn').style.display = u ? 'inline-block' : 'none';
 
-      const avatarEl = document.getElementById('headerAvatar');
-      if (db.branding.logoDataUrl) {
-        avatarEl.innerHTML = `<img src="${db.branding.logoDataUrl}" alt="شعار البرنامج" />`;
-      } else if (!avatarEl.querySelector('img')) {
-        avatarEl.textContent = 'ر';
+      const logoEl = document.getElementById('brandLogoImg');
+      if (ws.logoUrl) {
+        logoEl.src = ws.logoUrl;
+        logoEl.style.display = 'block';
       }
 
-      const currentUser = getCurrentUser();
-      const adminOk = hasAdminAccess();
-      document.getElementById('headerRoleBadge').textContent = adminOk ? 'مدير النظام (Admin)' : (currentUser ? currentUser.role : 'زائر');
+      document.getElementById('stSubjects').textContent = ws.subjects.length;
+      document.getElementById('stDone').textContent = ws.lessons.filter(l => l.done).length;
+      document.getElementById('stNotes').textContent = ws.notes.length;
+      document.getElementById('stMedia').textContent = ws.media.length;
 
-      const displayName = (currentUser?.fullName || db.profile.name || '').trim();
-      document.getElementById('greetingTitle').textContent = displayName ? `مرحباً، ${displayName}` : 'مرحباً بك في RATEB';
-      document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('ar-EG', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
-      });
-
-      document.getElementById('statTasks').textContent = db.tasks.length;
-      document.getElementById('statNotes').textContent = db.notes.length;
-      document.getElementById('statMedia').textContent = db.media.length;
-      document.getElementById('statUsers').textContent = db.users.length;
-
-      const sessionBox = document.getElementById('sessionInfoBox');
-      const logoutBtn = document.getElementById('logoutBtn');
-      if (currentUser) {
-        sessionBox.textContent = `مسجل الدخول كـ: ${currentUser.fullName} (${currentUser.email}) — الدور: ${currentUser.role}`;
-        logoutBtn.style.display = 'inline-flex';
-      } else {
-        sessionBox.textContent = 'لا توجد جلسة دخول نشطة حالياً. يمكنك تسجيل الدخول أو إنشاء حساب جديد.';
-        logoutBtn.style.display = 'none';
-      }
-
-      document.getElementById('adminGuardCard').style.display = adminOk ? 'none' : 'block';
-      document.getElementById('adminPanelContent').style.display = adminOk ? 'block' : 'none';
-
-      if (document.activeElement !== document.getElementById('brandNameInput')) {
-        document.getElementById('brandNameInput').value = db.branding.appName || '';
-      }
-      if (document.activeElement !== document.getElementById('brandTaglineInput')) {
-        document.getElementById('brandTaglineInput').value = db.branding.tagline || '';
-      }
-      if (document.activeElement !== document.getElementById('customDomainInput')) {
-        document.getElementById('customDomainInput').value = db.branding.customDomain || '';
-      }
-      if (document.activeElement !== document.getElementById('backendApiUrlInput')) {
-        document.getElementById('backendApiUrlInput').value = db.branding.backendApiUrl || '';
-      }
-      if (document.activeElement !== document.getElementById('profileNameInput')) {
-        document.getElementById('profileNameInput').value = db.profile.name || '';
-      }
-      if (document.activeElement !== document.getElementById('profileEmailInput')) {
-        document.getElementById('profileEmailInput').value = db.profile.email || '';
-      }
-
-      document.getElementById('activeAppLinkBox').textContent = getResolvedAppUrl();
-
-      renderTasks();
-      renderNotes();
-      renderMedia();
-      renderAdminUsers();
-      renderLogs();
-    }
-
-    function renderTasks() {
-      const box = document.getElementById('tasksContainer');
-      if (!db.tasks.length) {
-        box.innerHTML = '<div class="empty-state">لا توجد مهام بعد.</div>';
-        return;
-      }
-      box.innerHTML = db.tasks.map(t => `
-        <div class="list-item">
-          <div class="list-item-main">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask('${t.id}')" style="width:18px;height:18px;cursor:pointer;margin-top:2px;" />
+      document.getElementById('notesList').innerHTML = ws.notes.length
+        ? ws.notes.map(n => `
+          <div class="item">
             <div>
-              <div class="item-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
-              ${t.date ? `<div class="item-meta">📅 ${escapeHtml(t.date)}</div>` : ''}
+              <div class="rattib-tag">رتّب</div>
+              <strong>${esc(n.title)}</strong>
+              <div class="muted" style="white-space:pre-line;margin-top:4px;">${esc(n.body)}</div>
+            </div>
+            <button class="btn-del" onclick="delNote('${n.id}')">حذف</button>
+          </div>
+        `).join('')
+        : '<div class="muted" style="margin-top:8px;">لا توجد مذكرات بعد.</div>';
+
+      document.getElementById('subjectsList').innerHTML = ws.subjects.length
+        ? ws.subjects.map(s => `
+          <div class="item">
+            <div><strong>${esc(s.name)}</strong><div class="muted">${esc(s.day || 'بدون يوم محدد')}</div></div>
+            <button class="btn-del" onclick="delSub('${s.id}')">حذف</button>
+          </div>
+        `).join('')
+        : '<div class="muted" style="margin-top:8px;">لا توجد مواد مضافة.</div>';
+
+      document.getElementById('lessonSubjectSelect').innerHTML = ws.subjects.length
+        ? ws.subjects.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join('')
+        : '<option value="">أضف مادة أولاً</option>';
+
+      document.getElementById('lessonsList').innerHTML = ws.lessons.length
+        ? ws.lessons.map(l => {
+          const sub = ws.subjects.find(s => s.id === l.subjectId);
+          return `
+            <div class="item">
+              <div style="display:flex;gap:8px;align-items:flex-start;">
+                <input type="checkbox" ${l.done ? 'checked' : ''} onchange="toggleLes('${l.id}')" style="width:18px;height:18px;margin-top:3px;" />
+                <div>
+                  <strong class="${l.done ? 'done' : ''}">${esc(l.title)}</strong>
+                  <div class="muted">${esc(sub ? sub.name : 'مادة')} ${l.note ? '• ' + esc(l.note) : ''}</div>
+                </div>
+              </div>
+              <button class="btn-del" onclick="delLes('${l.id}')">حذف</button>
+            </div>
+          `;
+        }).join('')
+        : '<div class="muted" style="margin-top:8px;">لا توجد دروس مضافة.</div>';
+
+      document.getElementById('mediaList').innerHTML = ws.media.length
+        ? ws.media.map(m => `
+          <div class="item">
+            <div style="display:flex;gap:10px;align-items:center;">
+              ${m.kind === 'image' ? `<img src="${m.dataUrl}" class="thumb" alt="${esc(m.name)}" />` : '<div class="muted">PDF</div>'}
+              <div>
+                <strong>${esc(m.name)}</strong>
+                <div class="muted">${esc(m.meta || '')}</div>
+                ${m.kind === 'pdf' ? `<a href="${m.dataUrl}" download="${esc(m.name)}" class="muted">تنزيل الملف</a>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              ${m.kind === 'image' ? `<button class="btn-sec" onclick="makeLogo('${m.id}')">شعار</button>` : ''}
+              <button class="btn-del" onclick="delMedia('${m.id}')">حذف</button>
             </div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">حذف</button>
-        </div>
-      `).join('');
+        `).join('')
+        : '<div class="muted" style="margin-top:8px;">لا توجد ملفات أو صور محفوظة.</div>';
     }
 
-    function renderNotes() {
-      const box = document.getElementById('notesContainer');
-      if (!db.notes.length) {
-        box.innerHTML = '<div class="empty-state">لا توجد مذكرات محفوظة بعد.</div>';
-        return;
-      }
-      box.innerHTML = db.notes.map(n => `
-        <div class="list-item">
-          <div class="list-item-main">
-            <div style="width:100%;">
-              <div class="note-banner">رتّب</div>
-              <div class="item-title">${escapeHtml(n.title)}</div>
-              <div class="item-body">${escapeHtml(n.body)}</div>
-              <div class="item-meta">${escapeHtml(n.createdAt)}</div>
-            </div>
-          </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteNote('${n.id}')">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    function renderMedia() {
-      const box = document.getElementById('mediaLibraryList');
-      if (!db.media.length) {
-        box.innerHTML = '<div class="empty-state">لا توجد صور أو ملفات PDF محفوظة بعد.</div>';
-        return;
-      }
-      box.innerHTML = db.media.map(m => `
-        <div class="list-item">
-          <div class="list-item-main">
-            ${m.kind === 'image' && m.dataUrl ? `<img src="${m.dataUrl}" class="media-thumb" alt="${escapeHtml(m.name)}" />` : '<div class="avatar-badge">PDF</div>'}
-            <div>
-              <div class="item-title">${escapeHtml(m.name)}</div>
-              <div class="item-meta">${m.kind === 'image' ? 'صورة معدلة' : 'ملف PDF'} • ${escapeHtml(m.meta || '')}</div>
-              ${m.kind === 'pdf' && m.dataUrl ? `<a href="${m.dataUrl}" download="${escapeHtml(m.name)}" class="btn btn-secondary btn-sm" style="margin-top:6px;">تنزيل PDF</a>` : ''}
-            </div>
-          </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteMedia('${m.id}')">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    function renderAdminUsers() {
-      const box = document.getElementById('adminUsersList');
-      box.innerHTML = db.users.map(u => `
-        <div class="list-item">
-          <div>
-            <div class="item-title">${escapeHtml(u.fullName)} (${escapeHtml(u.role)})</div>
-            <div class="item-meta">${escapeHtml(u.email)} ${u.phone ? '• ' + escapeHtml(u.phone) : ''} • ${u.active ? 'نشط' : 'موقوف'}</div>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button class="btn btn-secondary btn-sm" onclick="toggleUserActive('${u.id}')">${u.active ? 'إيقاف' : 'تفعيل'}</button>
-            <button class="btn btn-secondary btn-sm" onclick="cycleUserRole('${u.id}')">تغيير الدور</button>
-            ${u.id !== 'admin_main' ? `<button class="btn btn-danger btn-sm" onclick="deleteUser('${u.id}')">حذف</button>` : ''}
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderLogs() {
-      const box = document.getElementById('activityLogList');
-      if (!db.logs.length) {
-        box.innerHTML = '<div class="empty-state">لا توجد أنشطة مسجلة بعد.</div>';
-        return;
-      }
-      box.innerHTML = db.logs.slice(0, 12).map(l => `
-        <div class="list-item">
-          <div>
-            <div class="item-title">${escapeHtml(l.action)}</div>
-            <div class="item-meta">${escapeHtml(l.actor)} • ${escapeHtml(l.time)}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    window.toggleTask = id => {
-      db.tasks = db.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      saveDb('تحديث حالة مهمة');
-    };
-    window.deleteTask = id => {
-      db.tasks = db.tasks.filter(t => t.id !== id);
-      saveDb('حذف مهمة');
-      showToast('تم حذف المهمة');
-    };
-    window.deleteNote = id => {
-      db.notes = db.notes.filter(n => n.id !== id);
-      saveDb('حذف مذكرة');
-      showToast('تم حذف المذكرة');
-    };
-    window.deleteMedia = id => {
-      db.media = db.media.filter(m => m.id !== id);
-      saveDb('حذف ملف/صورة');
-      showToast('تم الحذف');
-    };
-    window.toggleUserActive = id => {
-      db.users = db.users.map(u => u.id === id ? { ...u, active: !u.active } : u);
-      saveDb('تغيير حالة تفعيل حساب');
-    };
-    window.cycleUserRole = id => {
-      db.users = db.users.map(u => u.id === id ? { ...u, role: u.role === 'Admin' ? 'User' : 'Admin' } : u);
-      saveDb('تغيير صلاحية مستخدم');
-    };
-    window.deleteUser = id => {
-      if (id === 'admin_main') return;
-      db.users = db.users.filter(u => u.id !== id);
-      saveDb('حذف حساب مستخدم');
-      showToast('تم حذف الحساب');
+    window.delNote = id => { const ws = getWs(); ws.notes = ws.notes.filter(x => x.id !== id); setWs(ws); };
+    window.delSub = id => { const ws = getWs(); ws.subjects = ws.subjects.filter(x => x.id !== id); setWs(ws); };
+    window.toggleLes = id => { const ws = getWs(); ws.lessons = ws.lessons.map(x => x.id === id ? { ...x, done: !x.done } : x); setWs(ws); };
+    window.delLes = id => { const ws = getWs(); ws.lessons = ws.lessons.filter(x => x.id !== id); setWs(ws); };
+    window.delMedia = id => { const ws = getWs(); ws.media = ws.media.filter(x => x.id !== id); setWs(ws); };
+    window.makeLogo = id => {
+      const ws = getWs();
+      const found = ws.media.find(x => x.id === id);
+      if (found) { ws.logoUrl = found.dataUrl; setWs(ws); toast('تم تعيين الشعار'); }
     };
 
-    // التنقل والمظهر
-    document.querySelectorAll('.nav-btn[data-target]').forEach(btn => {
-      btn.addEventListener('click', () => switchView(btn.dataset.target));
-    });
-    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-    document.getElementById('navThemeBtn').addEventListener('click', toggleTheme);
-    document.getElementById('authShortcutBtn').addEventListener('click', () => switchView('view-auth'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => switchSec(b.dataset.sec));
+    document.getElementById('themeBtn').onclick = () => { store.theme = store.theme === 'dark' ? 'light' : 'dark'; saveStore(); };
 
-    // تبويبات الحساب
-    function showAuthTab(mode) {
-      document.getElementById('panelLogin').style.display = mode === 'login' ? 'block' : 'none';
-      document.getElementById('panelRegister').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('panelReset').style.display = mode === 'reset' ? 'block' : 'none';
-    }
-    document.getElementById('tabLoginBtn').addEventListener('click', () => showAuthTab('login'));
-    document.getElementById('tabRegisterBtn').addEventListener('click', () => showAuthTab('register'));
-    document.getElementById('tabResetBtn').addEventListener('click', () => showAuthTab('reset'));
+    document.getElementById('regBtn').onclick = () => {
+      const fullName = document.getElementById('regName').value.trim();
+      const contact = document.getElementById('regContact').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      if (!fullName || !contact || pass.length < 6) return toast('أدخل الاسم والحساب وكلمة مرور (6 أحرف فأكثر)');
+      if (store.users.some(u => u.contact === contact)) return toast('الحساب مسجل بالفعل');
+      const id = 'u_' + Date.now();
+      store.users.push({ id, fullName, contact, passHash: hashStr(pass) });
+      store.currentUserId = id;
+      store.workspaces[id] = emptyWorkspace();
+      saveStore();
+      switchSec('sec-home');
+      toast('تم إنشاء الحساب');
+    };
 
-    document.getElementById('doRegisterBtn').addEventListener('click', () => {
-      const fullName = document.getElementById('regFullName').value.trim();
-      const email = document.getElementById('regEmail').value.trim().toLowerCase();
-      const phone = document.getElementById('regPhone').value.trim();
-      const password = document.getElementById('regPassword').value;
+    document.getElementById('loginBtn').onclick = () => {
+      const contact = document.getElementById('loginContact').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const u = store.users.find(x => x.contact === contact && x.passHash === hashStr(pass));
+      if (!u) return toast('بيانات الدخول غير صحيحة');
+      store.currentUserId = u.id;
+      saveStore();
+      switchSec('sec-home');
+      toast('تم تسجيل الدخول');
+    };
 
-      if (!fullName || !email || password.length < 6) {
-        return showToast('أدخل الاسم والبريد وكلمة مرور (6 أحرف فأكثر)');
-      }
-      if (db.users.some(u => u.email === email)) {
-        return showToast('هذا البريد الإلكتروني مسجل بالفعل');
-      }
-      const newUser = {
-        id: 'u_' + Date.now(),
-        fullName,
-        email,
-        phone,
-        passwordHash: hashPassword(password),
-        role: 'User',
-        active: true
-      };
-      db.users.push(newUser);
-      db.sessionUserId = newUser.id;
-      db.profile = { name: fullName, email };
-      document.getElementById('regFullName').value = '';
-      document.getElementById('regEmail').value = '';
-      document.getElementById('regPhone').value = '';
-      document.getElementById('regPassword').value = '';
-      saveDb(`تسجيل حساب جديد: ${email}`);
-      showToast('تم إنشاء الحساب وتسجيل الدخول');
-    });
+    document.getElementById('resetBtn').onclick = () => {
+      const contact = document.getElementById('resetContact').value.trim().toLowerCase();
+      const pass = document.getElementById('resetPass').value;
+      const idx = store.users.findIndex(x => x.contact === contact);
+      if (idx === -1 || pass.length < 6) return toast('تأكد من الحساب وكلمة المرور الجديدة');
+      store.users[idx].passHash = hashStr(pass);
+      saveStore();
+      toast('تم تحديث كلمة المرور');
+    };
 
-    document.getElementById('doLoginBtn').addEventListener('click', () => {
-      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-      const password = document.getElementById('loginPassword').value;
-      const user = db.users.find(u => u.email === email && u.passwordHash === hashPassword(password));
-      if (!user) return showToast('بيانات الدخول غير صحيحة');
-      if (!user.active) return showToast('هذا الحساب موقوف حالياً');
-      db.sessionUserId = user.id;
-      db.profile = { name: user.fullName, email: user.email };
-      document.getElementById('loginPassword').value = '';
-      saveDb(`تسجيل دخول: ${user.email}`);
-      showToast('تم تسجيل الدخول بنجاح');
-    });
+    document.getElementById('logoutBtn').onclick = () => { store.currentUserId = null; saveStore(); toast('تم تسجيل الخروج'); };
 
-    document.getElementById('doResetBtn').addEventListener('click', () => {
-      const email = document.getElementById('resetEmail').value.trim().toLowerCase();
-      const newPwd = document.getElementById('resetNewPassword').value;
-      if (!email || newPwd.length < 6) return showToast('أدخل البريد وكلمة مرور جديدة (6 أحرف فأكثر)');
-      const idx = db.users.findIndex(u => u.email === email);
-      if (idx === -1) return showToast('البريد غير موجود');
-      db.users[idx].passwordHash = hashPassword(newPwd);
-      document.getElementById('resetNewPassword').value = '';
-      saveDb(`استعادة كلمة المرور لـ: ${email}`);
-      showToast('تم تحديث كلمة المرور');
-    });
+    document.getElementById('addNoteBtn').onclick = () => {
+      const title = document.getElementById('noteTitleInput').value.trim() || 'مذكرة';
+      const body = document.getElementById('noteBodyInput').value.trim();
+      if (!body) return toast('اكتب محتوى المذكرة أولاً');
+      const ws = getWs();
+      ws.notes.unshift({ id: 'n_' + Date.now(), title, body });
+      document.getElementById('noteTitleInput').value = '';
+      document.getElementById('noteBodyInput').value = '';
+      setWs(ws);
+      toast('تم حفظ المذكرة باسم رتّب');
+    };
 
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      db.sessionUserId = null;
-      db.isAdminOverride = false;
-      saveDb('تسجيل الخروج');
-      showToast('تم تسجيل الخروج');
-    });
+    document.getElementById('addSubjectBtn').onclick = () => {
+      const name = document.getElementById('subjectNameInput').value.trim();
+      const day = document.getElementById('subjectDayInput').value.trim();
+      if (!name) return toast('اكتب اسم المادة');
+      const ws = getWs();
+      ws.subjects.unshift({ id: 's_' + Date.now(), name, day });
+      document.getElementById('subjectNameInput').value = '';
+      document.getElementById('subjectDayInput').value = '';
+      setWs(ws);
+    };
 
-    // المهام والمذكرات
-    document.getElementById('quickAddTaskBtn').addEventListener('click', () => {
-      const titleEl = document.getElementById('quickTaskTitle');
-      const dateEl = document.getElementById('quickTaskDate');
-      const title = titleEl.value.trim();
-      if (!title) return showToast('اكتب عنوان المهمة أولاً');
-      db.tasks.unshift({ id: 't_' + Date.now(), title, date: dateEl.value, done: false });
-      titleEl.value = '';
-      dateEl.value = '';
-      saveDb(`إضافة مهمة: ${title}`);
-      showToast('تمت إضافة المهمة');
-    });
+    document.getElementById('addLessonBtn').onclick = () => {
+      const subjectId = document.getElementById('lessonSubjectSelect').value;
+      const title = document.getElementById('lessonTitleInput').value.trim();
+      const note = document.getElementById('lessonNoteInput').value.trim();
+      if (!subjectId || !title) return toast('اختر مادة واكتب عنوان الدرس');
+      const ws = getWs();
+      ws.lessons.unshift({ id: 'l_' + Date.now(), subjectId, title, note, done: false });
+      document.getElementById('lessonTitleInput').value = '';
+      document.getElementById('lessonNoteInput').value = '';
+      setWs(ws);
+    };
 
-    document.getElementById('quickAddNoteBtn').addEventListener('click', () => {
-      const titleEl = document.getElementById('quickNoteTitle');
-      const bodyEl = document.getElementById('quickNoteBody');
-      const body = bodyEl.value.trim();
-      if (!body) return showToast('اكتب محتوى المذكرة أولاً');
-      const title = titleEl.value.trim() || 'مذكرة';
-      db.notes.unshift({
-        id: 'n_' + Date.now(),
-        title,
-        body: `رتّب\n${body}`,
-        createdAt: new Date().toLocaleDateString('ar-EG')
-      });
-      titleEl.value = '';
-      bodyEl.value = '';
-      saveDb(`إضافة مذكرة رتّب: ${title}`);
-      showToast('تم حفظ المذكرة باسم رتّب');
-    });
-
-    // محرر الصور و PDF
-    const canvas = document.getElementById('imageEditorCanvas');
-    const ctx = canvas.getContext('2d');
-    let sourceImg = null;
-    let sourceFileName = 'image.png';
-
-    document.getElementById('imgQualityRange').addEventListener('input', e => {
-      document.getElementById('imgQualityLabel').textContent = e.target.value;
-    });
-
-    function drawEditorCanvas(customW = null, customH = null) {
-      if (!sourceImg) return;
-      const deg = Number(document.getElementById('imgRotateRange').value || 0);
-      const rad = (deg * Math.PI) / 180;
-      const targetW = customW || sourceImg.naturalWidth;
-      const targetH = customH || sourceImg.naturalHeight;
-
-      canvas.width = Math.min(Math.max(targetW, 120), 900);
-      canvas.height = Math.min(Math.max(targetH, 120), 700);
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate(rad);
-      ctx.drawImage(sourceImg, -canvas.width / 2, -canvas.height / 2, canvas.width, canvas.height);
-      ctx.restore();
-    }
-
-    document.getElementById('imgUploadInput').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      setLoading(true, 'جارٍ تحميل الصورة...');
-      sourceFileName = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const img = new Image();
-        img.onload = () => {
-          sourceImg = img;
-          document.getElementById('imgCropWidth').value = img.naturalWidth;
-          document.getElementById('imgCropHeight').value = img.naturalHeight;
-          drawEditorCanvas();
-          setLoading(false);
-          showToast('تم تحميل الصورة في المحرر');
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    document.getElementById('applyImageTransformBtn').addEventListener('click', () => {
-      if (!sourceImg) return showToast('اختر صورة أولاً');
-      const w = parseInt(document.getElementById('imgCropWidth').value, 10) || null;
-      const h = parseInt(document.getElementById('imgCropHeight').value, 10) || null;
-      drawEditorCanvas(w, h);
-      showToast('تم تطبيق التدوير والأبعاد');
-    });
-
-    document.getElementById('saveEditedImageBtn').addEventListener('click', () => {
-      if (!sourceImg) return showToast('اختر صورة أولاً');
-      const quality = Number(document.getElementById('imgQualityRange').value || 90) / 100;
-      const dataUrl = canvas.toDataURL('image/jpeg', quality);
-      db.media.unshift({
-        id: 'm_' + Date.now(),
-        kind: 'image',
-        name: sourceFileName.replace(/\.[^/.]+$/, '') + '_edited.jpg',
-        meta: `${canvas.width}x${canvas.height} • جودة ${Math.round(quality * 100)}%`,
-        dataUrl
-      });
-      saveDb('حفظ صورة معدلة');
-      showToast('تم حفظ الصورة في المكتبة');
-    });
-
-    document.getElementById('setEditorAsLogoBtn').addEventListener('click', () => {
-      if (!sourceImg) return showToast('اختر صورة أولاً');
-      const quality = Number(document.getElementById('imgQualityRange').value || 90) / 100;
-      db.branding.logoDataUrl = canvas.toDataURL('image/png', quality);
-      saveDb('تحديث شعار البرنامج');
-      showToast('تم تعيين الصورة كشعار لـ RATEB');
-    });
-
-    document.getElementById('pdfUploadInput').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      setLoading(true, 'جارٍ رفع ملف PDF...');
-      const reader = new FileReader();
-      reader.onload = () => {
-        const sizeKb = Math.round(file.size / 1024);
-        db.media.unshift({
-          id: 'pdf_' + Date.now(),
-          kind: 'pdf',
-          name: file.name,
-          meta: `${sizeKb} KB`,
-          dataUrl: reader.result
-        });
-        setLoading(false);
-        saveDb(`رفع ملف PDF: ${file.name}`);
-        showToast('تم حفظ ملف PDF');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    // الإدارة والإعدادات
-    document.getElementById('activateDemoAdminBtn').addEventListener('click', () => {
-      db.isAdminOverride = true;
-      saveDb('تفعيل وضع مدير النظام');
-      showToast('تم تفعيل صلاحية Admin');
-    });
-
-    document.getElementById('saveBrandingConfigBtn').addEventListener('click', () => {
-      db.branding.appName = document.getElementById('brandNameInput').value.trim() || 'رتّب | RATEB';
-      db.branding.tagline = document.getElementById('brandTaglineInput').value.trim() || 'منصة تنظيم المهام والمذكرات والملفات';
-      db.branding.customDomain = document.getElementById('customDomainInput').value.trim();
-      db.branding.backendApiUrl = document.getElementById('backendApiUrlInput').value.trim();
-      saveDb('تحديث إعدادات الهوية والرابط');
-      showToast('تم حفظ إعدادات النظام');
-    });
-
-    document.getElementById('saveProfileBtn').addEventListener('click', () => {
-      db.profile = {
-        name: document.getElementById('profileNameInput').value.trim(),
-        email: document.getElementById('profileEmailInput').value.trim()
-      };
-      saveDb('تحديث الملف الشخصي');
-      showToast('تم حفظ الملف الشخصي');
-    });
-
-    document.getElementById('copyAppLinkBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(getResolvedAppUrl()).catch(() => {});
-      showToast('تم نسخ الرابط');
-    });
-
-    document.getElementById('backupDbBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'rateb-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير النسخة الاحتياطية');
-    });
-
-    document.getElementById('restoreDbInput').addEventListener('change', e => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          const def = createInitialDb();
-          db = {
-            ...def,
-            ...parsed,
-            branding: { ...def.branding, ...(parsed.branding || {}) },
-            profile: { ...def.profile, ...(parsed.profile || {}) }
-          };
-          saveDb('استعادة نسخة احتياطية');
-          showToast('تمت استعادة البيانات');
-        } catch (err) {
-          showToast('ملف النسخة الاحتياطية غير صالح');
+    document.getElementById('aiFileInput').onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        document.getElementById('aiTextInput').value = String(r.result || '');
+        if (!document.getElementById('aiTitleInput').value) {
+          document.getElementById('aiTitleInput').value = f.name.replace(/\.[^/.]+$/, '');
         }
       };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
+      r.readAsText(f);
+    };
 
-    renderAll();
+    document.getElementById('runSummaryBtn').onclick = () => {
+      const title = document.getElementById('aiTitleInput').value.trim();
+      const mode = document.getElementById('aiModeSelect').value;
+      const text = document.getElementById('aiTextInput').value;
+      if (!text.trim()) return toast('أدخل نصاً أو ارفع ملفاً نصياً');
+      lastSummaryObj = buildSummary(title, text, mode);
+      document.getElementById('aiOutputBox').textContent = [
+        'رتّب — ' + lastSummaryObj.title,
+        'النقاط:',
+        ...lastSummaryObj.points.map(p => '• ' + p),
+        'التعريفات:',
+        ...lastSummaryObj.definitions.map(d => '- ' + d),
+        'أسئلة مراجعة:',
+        ...lastSummaryObj.questions
+      ].join('\n');
+    };
+
+    document.getElementById('saveSummaryAsNoteBtn').onclick = () => {
+      if (!lastSummaryObj) return toast('نفّذ التلخيص أولاً');
+      const ws = getWs();
+      ws.notes.unshift({
+        id: 'n_' + Date.now(),
+        title: lastSummaryObj.title,
+        body: lastSummaryObj.points.join('\n')
+      });
+      setWs(ws);
+      switchSec('sec-home');
+      toast('تم حفظ الملخص كمذكرة باسم رتّب');
+    };
+
+    document.getElementById('exportPdfBtn').onclick = () => {
+      if (!lastSummaryObj) return toast('نفّذ التلخيص أولاً');
+      const ws = getWs();
+      const win = window.open('', '_blank');
+      if (!win) return;
+      win.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(lastSummaryObj.title)}</title><style>body{font-family:'Cairo',sans-serif;direction:rtl;padding:24px;}h1{color:#6c47ff;}footer{position:fixed;bottom:10px;left:24px;right:24px;font-size:12px;color:#666;display:flex;justify-content:space-between;}</style></head><body><div style="font-weight:800;color:#6c47ff;">رتّب</div><h1>${esc(lastSummaryObj.title)}</h1><h3>النقاط الرئيسية</h3><ul>${lastSummaryObj.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><h3>التعريفات</h3><ul>${lastSummaryObj.definitions.map(d=>`<li>${esc(d)}</li>`).join('')}</ul><h3>أسئلة المراجعة</h3><ul>${lastSummaryObj.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><footer><span>رتّب | RATEB</span><span>صفحة 1 من 1</span></footer><script>window.onload=()=>window.print();<\/script></body></html>`);
+      win.document.close();
+    };
+
+    document.getElementById('saveImageBtn').onclick = () => {
+      const f = document.getElementById('imgInput').files?.[0];
+      if (!f) return toast('اختر صورة أولاً');
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const deg = Number(document.getElementById('imgRotateInput').value || 0);
+          const q = Math.min(Math.max(Number(document.getElementById('imgQualityInput').value || 90) / 100, 0.2), 1);
+          const w = Math.min(Math.max(Number(document.getElementById('imgWidthInput').value) || img.naturalWidth, 64), 1200);
+          const h = Math.min(Math.max(Number(document.getElementById('imgHeightInput').value) || img.naturalHeight, 64), 1200);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(deg * Math.PI / 180);
+          ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore();
+          const ws = getWs();
+          ws.media.unshift({ id: 'm_' + Date.now(), kind: 'image', name: f.name, meta: `${w}x${h} • ${Math.round(q * 100)}%`, dataUrl: c.toDataURL('image/jpeg', q) });
+          setWs(ws);
+          toast('تم حفظ الصورة بعد التعديل');
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById('pdfInput').onchange = e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const ws = getWs();
+        ws.media.unshift({ id: 'p_' + Date.now(), kind: 'pdf', name: f.name, meta: `${Math.round(f.size / 1024)} KB`, dataUrl: r.result });
+        setWs(ws);
+        toast('تم حفظ ملف PDF');
+      };
+      r.readAsDataURL(f);
+    };
+
+    render();
   </script>
 </body>
 </html>
