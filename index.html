@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RATEB | نظم يومك</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#10131c;
+ color:#fff;
+}
+header{
+ padding:25px 20px;
+ background:#191e2b;
+ border-bottom:1px solid #303747;
+}
+header h1{margin:0;color:#b9a0ff}
+header p{color:#aab1c2}
+main{max-width:650px;margin:30px auto;padding:15px}
+.card{
+ background:#191e2b;
+ padding:20px;
+ border:1px solid #303747;
+ border-radius:15px;
+ margin-bottom:18px;
+}
+input{
+ width:100%;
+ padding:15px;
+ border-radius:9px;
+ border:1px solid #424b60;
+ background:#10131c;
+ color:white;
+ font-size:16px;
+ margin:10px 0;
+}
+button{
+ padding:12px 18px;
+ border:0;
+ border-radius:9px;
+ background:#8061d9;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+}
+.stats{color:#c5b3ff}
+.task{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:13px 0;
+ border-bottom:1px solid #303747;
+}
+.task span{flex:1;overflow-wrap:anywhere}
+.task.done span{
+ text-decoration:line-through;
+ color:#8992a5;
+}
+.delete{background:#a94353}
+footer{text-align:center;color:#8992a5;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>RATEB</h1>
+ <p>نظم يومك، وحقق أهدافك.</p>
+</header>
+
+<main>
+ <section class="card">
+  <h2>أهلاً بك 👋</h2>
+  <p>ابدأ بتنظيم مهامك اليومية.</p>
+  <p class="stats" id="stats">0 مهام مكتملة</p>
+ </section>
+
+ <section class="card">
+  <h3>إضافة مهمة جديدة</h3>
+  <input id="taskInput" placeholder="اكتب المهمة هنا...">
+  <button onclick="addTask()">+ إضافة مهمة</button>
+ </section>
+
+ <section class="card">
+  <h3>قائمة مهامي</h3>
+  <div id="taskList"></div>
+ </section>
+</main>
+
+<footer>RATEB © 2026</footer>
+
+<script>
+let tasks=JSON.parse(localStorage.getItem("ratebTasks")||"[]");
+
+function save(){
+ localStorage.setItem("ratebTasks",JSON.stringify(tasks));
+ render();
+}
+
+function addTask(){
+ const input=document.getElementById("taskInput");
+ const name=input.value.trim();
+ if(!name)return;
+ tasks.push({name,done:false});
+ input.value="";
+ save();
+}
+
+function toggleTask(index){
+ tasks[index].done=!tasks[index].done;
+ save();
+}
+
+function deleteTask(index){
+ tasks.splice(index,1);
+ save();
+}
+
+function render(){
+ const list=document.getElementById("taskList");
+ list.innerHTML="";
+ let completed=tasks.filter(t=>t.done).length;
+ document.getElementById("stats").textContent=
+ completed+" من "+tasks.length+" مهام مكتملة";
+
+ tasks.forEach((task,index)=>{
+  const row=document.createElement("div");
+  row.className="task"+(task.done?" done":"");
+
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.checked=task.done;
+  check.style.width="20px";
+  check.style.margin="0";
+  check.onchange=()=>toggleTask(index);
+
+  const name=document.createElement("span");
+  name.textContent=task.name;
+
+  const del=document.createElement("button");
+  del.className="delete";
+  del.textContent="حذف";
+  del.onclick=()=>deleteTask(index);
+
+  row.append(check,name,del);
+  list.appendChild(row);
+ });
+}
+
+document.getElementById("taskInput")
+.addEventListener("keydown",e=>{
+ if(e.key==="Enter")addTask();
+});
+
+render();
+</script>
+</body>
+</html>
