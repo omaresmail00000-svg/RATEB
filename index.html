@@ -26,8 +26,6 @@
       --accent: #7c5cff;
       --accent-2: #9b7dff;
       --accent-soft: rgba(124, 92, 255, 0.16);
-      --success: #22c55e;
-      --warning: #f59e0b;
       --danger: #ef4444;
       --nav-bg: rgba(16, 14, 24, 0.92);
       --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
@@ -68,12 +66,12 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       min-height: 100vh;
-      padding-bottom: 96px;
+      padding-bottom: 100px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .app-container {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px 16px 32px;
     }
@@ -82,7 +80,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       padding: 12px 14px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -115,10 +113,32 @@
       flex-shrink: 0;
     }
 
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .brand-text h1 {
       font-size: 17px;
       font-weight: 800;
       line-height: 1.2;
+    }
+
+    .owner-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--border-accent);
+      display: none;
+    }
+
+    .owner-pill.active {
+      display: inline-block;
     }
 
     .brand-text p {
@@ -307,7 +327,7 @@
     }
 
     textarea {
-      min-height: 86px;
+      min-height: 110px;
       resize: vertical;
     }
 
@@ -350,7 +370,7 @@
 
     .list-item {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
       padding: 12px;
@@ -362,7 +382,7 @@
 
     .list-item-main {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       min-width: 0;
       flex: 1;
@@ -370,7 +390,7 @@
 
     .item-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       word-break: break-word;
     }
 
@@ -379,10 +399,19 @@
       color: var(--text-muted);
     }
 
+    .item-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: pre-line;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
     .item-meta {
       font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
+      color: var(--accent-2);
+      font-weight: 700;
+      margin-top: 4px;
     }
 
     .empty-state {
@@ -390,6 +419,25 @@
       padding: 20px 10px;
       color: var(--text-muted);
       font-size: 13px;
+    }
+
+    .ai-output-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-line;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+
+    .note-banner {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent-2);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
     }
 
     .profile-preview {
@@ -419,22 +467,15 @@
       gap: 10px;
     }
 
-    .switch-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px;
+    .link-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
-      margin-bottom: 10px;
-    }
-
-    .switch-row p {
+      padding: 10px 12px;
       font-size: 12px;
+      word-break: break-all;
       color: var(--text-secondary);
-      margin-top: 2px;
+      margin-bottom: 8px;
     }
 
     .bottom-nav {
@@ -443,13 +484,13 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 24px);
-      max-width: 560px;
+      max-width: 580px;
       background: var(--nav-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 4px;
       box-shadow: var(--shadow);
       backdrop-filter: blur(14px);
@@ -460,14 +501,14 @@
       background: transparent;
       border: none;
       color: var(--text-secondary);
-      padding: 8px 4px;
+      padding: 8px 2px;
       border-radius: 14px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       transition: 0.2s ease;
     }
@@ -479,7 +520,7 @@
 
     .toast {
       position: fixed;
-      bottom: 84px;
+      bottom: 86px;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       background: var(--surface);
@@ -508,8 +549,11 @@
       <div class="brand-group">
         <div class="avatar-badge" id="headerAvatar">ر</div>
         <div class="brand-text">
-          <h1 id="headerBrandTitle">رتّب</h1>
-          <p id="headerUserSubtitle">منظّم مهامك وملاحظاتك</p>
+          <div class="brand-title-row">
+            <h1 id="headerBrandTitle">رتّب</h1>
+            <span class="owner-pill" id="ownerBadge">وضع المالك</span>
+          </div>
+          <p id="headerUserSubtitle">منظّم مهامك ومذكراتك</p>
         </div>
       </div>
       <div class="header-actions">
@@ -523,7 +567,7 @@
       <div class="section-head">
         <div class="date-label" id="todayDateLabel"></div>
         <h2 id="greetingTitle">مرحباً بك</h2>
-        <p id="greetingSubtitle">نظّم يومك ومهامك وملاحظاتك بسهولة.</p>
+        <p>نظّم مهامك، لخّص ملفاتك وكتبك، واحفظ مذكراتك باسم رتّب.</p>
       </div>
 
       <div class="card">
@@ -544,17 +588,54 @@
           <div class="num" id="homeTasksCount">0</div>
         </div>
         <div class="stat-tile">
-          <div class="lbl">الملاحظات</div>
+          <div class="lbl">المذكرات</div>
           <div class="num" id="homeNotesCount">0</div>
         </div>
         <div class="stat-tile">
-          <div class="lbl">الأحداث</div>
-          <div class="num" id="homeEventsCount">0</div>
-        </div>
-        <div class="stat-tile">
-          <div class="lbl">الملفات</div>
+          <div class="lbl">الملفات والكتب</div>
           <div class="num" id="homeFilesCount">0</div>
         </div>
+        <div class="stat-tile">
+          <div class="lbl">المواعيد</div>
+          <div class="num" id="homeEventsCount">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مساعد رتّب الذكي للملفات والكتب والمذكرات -->
+    <section class="view-section" id="view-ai">
+      <div class="section-head">
+        <h2>مساعد رتّب الذكي</h2>
+        <p>ارفع ملفاً أو كتاباً نصياً، أو الصق نصاً ليلخصه وينظمه ويحوّله إلى مذكرة تحمل عنوان رتّب.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">1. اختيار ملف / كتاب أو إدخال نص</div>
+        <div class="form-row">
+          <label class="btn btn-secondary" style="cursor:pointer; width:100%;">
+            اختر ملف أو كتاب نصي (.txt, .md, .csv, .json)
+            <input type="file" id="bookFileInput" accept=".txt,.md,.csv,.json,text/*" hidden />
+          </label>
+        </div>
+        <div class="form-row">
+          <input type="text" id="docTitleInput" placeholder="عنوان الكتاب أو الملف أو المذكرة..." />
+        </div>
+        <textarea id="docTextInput" placeholder="الصق نص الكتاب أو المقال أو الملف هنا، أو اختر ملفاً نصياً من الأعلى..."></textarea>
+
+        <div class="two-col" style="margin-top:10px;">
+          <button class="btn btn-primary" id="summarizeAndOrganizeBtn">تلخيص وتنظيم</button>
+          <button class="btn btn-secondary" id="createRattibNoteBtn">حفظ كمذكرة (رتّب)</button>
+        </div>
+        <div style="margin-top:8px;">
+          <button class="btn btn-secondary btn-sm" id="extractTasksFromDocBtn" style="width:100%;">استخراج نقاط كـ مهام</button>
+        </div>
+
+        <div class="ai-output-box" id="aiResultBox">ستظهر هنا نتيجة التلخيص والتنظيم الفوري من محتوى الملف أو الكتاب أو النص.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">الملفات والكتب المحفوظة</div>
+        <div id="booksList"></div>
       </div>
     </section>
 
@@ -579,20 +660,28 @@
       </div>
     </section>
 
-    <!-- الملاحظات والتقويم والملفات -->
-    <section class="view-section" id="view-workspace">
+    <!-- المذكرات والتقويم -->
+    <section class="view-section" id="view-notes">
       <div class="section-head">
-        <h2>المساحة الشخصية</h2>
-        <p>ملاحظاتك، مواعيد التقويم، وقائمة ملفاتك ومراجعك.</p>
+        <h2>المذكرات</h2>
+        <p>كل مذكرة تحمل فوقها اسم البرنامج: رتّب.</p>
       </div>
 
       <div class="card">
-        <div class="card-title">ملاحظة سريعة</div>
-        <textarea id="noteInput" placeholder="اكتب ملاحظتك هنا..."></textarea>
-        <div style="margin-top:10px;">
-          <button class="btn btn-primary" id="addNoteBtn">حفظ الملاحظة</button>
+        <div class="note-banner">رتّب</div>
+        <div class="card-title">إضافة مذكرة جديدة</div>
+        <div class="form-row">
+          <input type="text" id="noteTitleInput" placeholder="عنوان المذكرة..." />
         </div>
-        <div id="notesList" style="margin-top:12px;"></div>
+        <textarea id="noteInput" placeholder="اكتب تفاصيل المذكرة هنا..."></textarea>
+        <div style="margin-top:10px;">
+          <button class="btn btn-primary" id="addNoteBtn">حفظ المذكرة باسم رتّب</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">المذكرات المحفوظة</div>
+        <div id="notesList"></div>
       </div>
 
       <div class="card">
@@ -604,28 +693,18 @@
         <button class="btn btn-secondary" id="addEventBtn" style="width:100%;">إضافة موعد</button>
         <div id="eventsList" style="margin-top:12px;"></div>
       </div>
-
-      <div class="card">
-        <div class="card-title">الملفات والروابط</div>
-        <div class="form-row">
-          <input type="text" id="fileNameInput" placeholder="اسم الملف أو المرجع..." />
-          <input type="text" id="fileNoteInput" placeholder="وصف مختصر أو رابط..." />
-        </div>
-        <button class="btn btn-secondary" id="addFileBtn" style="width:100%;">إضافة سجل ملف</button>
-        <div id="filesList" style="margin-top:12px;"></div>
-      </div>
     </section>
 
-    <!-- الإعدادات -->
+    <!-- الإعدادات والروابط ووضع المالك -->
     <section class="view-section" id="view-settings">
       <div class="section-head">
         <h2>الإعدادات</h2>
-        <p>خصّص ملفك الشخصي ومظهر التطبيق وإدارة بياناتك.</p>
+        <p>ملفك الشخصي، روابط الوصول، وإدارة بياناتك.</p>
       </div>
 
       <div class="card">
         <div class="card-title">الملف الشخصي</div>
-        <p class="card-sub">بياناتك محفوظة محلياً في متصفحك فقط ولا توجد بيانات افتراضية مثبتة.</p>
+        <p class="card-sub">يبدأ الحساب بدون اسم أو بريد ثابت؛ اكتب بياناتك ليظهر اسمك وحرفك.</p>
 
         <div class="profile-preview">
           <div class="avatar-badge" id="profileAvatar">ر</div>
@@ -643,27 +722,30 @@
       </div>
 
       <div class="card">
-        <div class="card-title">المظهر والخيارات</div>
-        <div class="switch-row">
-          <div>
-            <strong style="font-size:14px;">الوضع الليلي</strong>
-            <p>تبديل الألوان بين الداكن والفاتح.</p>
-          </div>
-          <button class="btn btn-secondary btn-sm" id="settingsThemeBtn">تبديل</button>
-        </div>
+        <div class="card-title">روابط التطبيق (المستخدم والمالك)</div>
+        <p class="card-sub">الرابط الطبيعي للمستخدمين، ورابط المالك الخاص بك الذي يفعّل وضع المالك.</p>
 
-        <div class="switch-row">
-          <div>
-            <strong style="font-size:14px;">ملخص الإنجاز اليومي</strong>
-            <p>عرض حالة إنجاز المهام في الصفحة الرئيسية.</p>
-          </div>
-          <input type="checkbox" id="dailySummaryToggle" style="width:20px; height:20px; cursor:pointer;" />
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">الرابط الطبيعي للمستخدم:</div>
+        <div class="link-box" id="normalUserLink"></div>
+        <button class="btn btn-secondary btn-sm" id="copyUserLinkBtn" style="margin-bottom:12px;">نسخ رابط المستخدم</button>
+
+        <div style="font-size:12px; font-weight:700; margin-bottom:4px;">رابط المالك الخاص بك:</div>
+        <div class="link-box" id="ownerSecretLink"></div>
+        <div class="two-col">
+          <button class="btn btn-primary btn-sm" id="copyOwnerLinkBtn">نسخ رابط المالك</button>
+          <button class="btn btn-secondary btn-sm" id="toggleOwnerSessionBtn">تبديل وضع المالك</button>
         </div>
+      </div>
+
+      <div class="card" id="ownerPanelCard" style="display:none;">
+        <div class="card-title">لوحة المالك</div>
+        <p class="card-sub">ظاهرة عند فتح رابط المالك (?owner=1) أو تفعيل وضع المالك.</p>
+        <div class="item-body" id="ownerStatsSummary" style="margin-bottom:10px;"></div>
+        <button class="btn btn-secondary btn-sm" id="ownerResetBrandBtn">تأكيد هوية رتّب وتفريغ الحساب الافتراضي</button>
       </div>
 
       <div class="card">
         <div class="card-title">بياناتك</div>
-        <p class="card-sub">تصدير نسخة احتياطية بصيغة JSON أو استعادتها أو مسح البيانات المحلية.</p>
         <div class="two-col" style="margin-bottom:10px;">
           <button class="btn btn-secondary" id="exportJsonBtn">تصدير JSON</button>
           <label class="btn btn-secondary" style="cursor:pointer;">
@@ -673,11 +755,6 @@
         </div>
         <button class="btn btn-danger" id="clearAllDataBtn" style="width:100%;">مسح جميع البيانات</button>
       </div>
-
-      <div class="card">
-        <div class="card-title">رتّب ✦</div>
-        <p class="card-sub" style="margin-bottom:0;">رتّب — مساحة عمل شخصية لتنظيم المهام والملاحظات والمواعيد والملفات محلياً.</p>
-      </div>
     </section>
   </div>
 
@@ -686,13 +763,17 @@
       <span>🏠</span>
       <span>الرئيسية</span>
     </button>
+    <button class="nav-btn" data-target="view-ai">
+      <span>✨</span>
+      <span>الذكي</span>
+    </button>
     <button class="nav-btn" data-target="view-tasks">
       <span>✅</span>
       <span>المهام</span>
     </button>
-    <button class="nav-btn" data-target="view-workspace">
-      <span>🗂️</span>
-      <span>المساحة</span>
+    <button class="nav-btn" data-target="view-notes">
+      <span>📝</span>
+      <span>المذكرات</span>
     </button>
     <button class="nav-btn" data-target="view-settings">
       <span>⚙️</span>
@@ -703,12 +784,17 @@
   <div class="toast" id="toastBox"></div>
 
   <script>
-    const STORAGE_KEY = 'rattib_app_state_v1';
+    const STORAGE_KEY = 'rattib_full_suite_v1';
+
+    function detectOwnerFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('owner') === '1' || window.location.hash === '#owner';
+    }
 
     function getDefaultState() {
       return {
         theme: 'dark',
-        dailySummary: true,
+        isOwner: detectOwnerFromUrl(),
         profile: {
           name: '',
           email: ''
@@ -716,29 +802,28 @@
         tasks: [],
         notes: [],
         events: [],
-        files: []
+        books: []
       };
     }
 
     let state = loadState();
+    let lastOrganizedText = '';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        const parsed = JSON.parse(raw);
         const def = getDefaultState();
+        if (!raw) return def;
+        const parsed = JSON.parse(raw);
         return {
           ...def,
           ...parsed,
-          profile: {
-            ...def.profile,
-            ...(parsed.profile || {})
-          },
+          isOwner: detectOwnerFromUrl() || Boolean(parsed.isOwner),
+          profile: { ...def.profile, ...(parsed.profile || {}) },
           tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
           events: Array.isArray(parsed.events) ? parsed.events : [],
-          files: Array.isArray(parsed.files) ? parsed.files : []
+          books: Array.isArray(parsed.books) ? parsed.books : []
         };
       } catch (e) {
         return getDefaultState();
@@ -784,10 +869,39 @@
       saveState();
     }
 
+    function buildOrganizedSummary(title, rawText) {
+      const cleanTitle = (title || 'محتوى منظّم').trim();
+      const normalized = (rawText || '').replace(/\r\n/g, '\n').trim();
+      if (!normalized) return '';
+
+      const chunks = normalized
+        .split(/\n+|(?<=[.،؛!؟])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length > 12);
+
+      const selected = chunks.slice(0, 6);
+      const bullets = selected.length
+        ? selected.map((line, i) => `${i + 1}. ${line}`).join('\n')
+        : normalized.slice(0, 500);
+
+      const wordCount = normalized.split(/\s+/).filter(Boolean).length;
+      return `رتّب\nالعنوان: ${cleanTitle}\nعدد الكلمات التقريبي: ${wordCount}\n\nأهم النقاط المنظمة:\n${bullets}`;
+    }
+
+    function buildLinks() {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const ownerUrl = `${base}?owner=1`;
+      document.getElementById('normalUserLink').textContent = base;
+      document.getElementById('ownerSecretLink').textContent = ownerUrl;
+      return { base, ownerUrl };
+    }
+
     function renderAll() {
       document.documentElement.setAttribute('data-theme', state.theme);
       document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
-      document.getElementById('dailySummaryToggle').checked = Boolean(state.dailySummary);
+
+      document.getElementById('ownerBadge').classList.toggle('active', Boolean(state.isOwner));
+      document.getElementById('ownerPanelCard').style.display = state.isOwner ? 'block' : 'none';
 
       const cleanName = (state.profile.name || '').trim();
       const cleanEmail = (state.profile.email || '').trim();
@@ -796,9 +910,9 @@
       document.getElementById('headerAvatar').textContent = initial;
       document.getElementById('profileAvatar').textContent = initial;
       document.getElementById('headerBrandTitle').textContent = 'رتّب';
-      document.getElementById('headerUserSubtitle').textContent = cleanName || 'منظّم مهامك وملاحظاتك';
-
+      document.getElementById('headerUserSubtitle').textContent = cleanName || 'منظّم مهامك ومذكراتك';
       document.getElementById('greetingTitle').textContent = cleanName ? `مرحباً، ${cleanName}` : 'مرحباً بك';
+
       document.getElementById('profileNameDisplay').textContent = cleanName || 'لم يتم تحديد الاسم بعد';
       document.getElementById('profileEmailDisplay').textContent = cleanEmail || 'لم يتم إدخال بريد إلكتروني';
 
@@ -809,8 +923,7 @@
         document.getElementById('profileEmailInput').value = cleanEmail;
       }
 
-      const now = new Date();
-      document.getElementById('todayDateLabel').textContent = now.toLocaleDateString('ar-EG', {
+      document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('ar-EG', {
         weekday: 'long',
         day: 'numeric',
         month: 'long',
@@ -821,33 +934,35 @@
       const doneTasks = state.tasks.filter(t => t.done).length;
       const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
-      const progressCard = document.getElementById('progressRing').closest('.card');
-      progressCard.style.display = state.dailySummary ? 'block' : 'none';
       document.getElementById('progressRing').style.setProperty('--pct', `${pct}%`);
       document.getElementById('progressPct').textContent = `${pct}%`;
       document.getElementById('progressSummary').textContent = `${doneTasks} مكتملة من أصل ${totalTasks} مهام`;
 
       document.getElementById('homeTasksCount').textContent = totalTasks;
       document.getElementById('homeNotesCount').textContent = state.notes.length;
+      document.getElementById('homeFilesCount').textContent = state.books.length;
       document.getElementById('homeEventsCount').textContent = state.events.length;
-      document.getElementById('homeFilesCount').textContent = state.files.length;
 
+      document.getElementById('ownerStatsSummary').textContent =
+        `المهام: ${totalTasks} | المذكرات: ${state.notes.length} | الملفات/الكتب: ${state.books.length} | المواعيد: ${state.events.length}`;
+
+      buildLinks();
       renderTasks();
       renderNotes();
       renderEvents();
-      renderFiles();
+      renderBooks();
     }
 
     function renderTasks() {
       const container = document.getElementById('tasksList');
       if (!state.tasks.length) {
-        container.innerHTML = '<div class="empty-state">لا توجد مهام بعد. أضف مهمتك الأولى بالأعلى.</div>';
+        container.innerHTML = '<div class="empty-state">لا توجد مهام بعد.</div>';
         return;
       }
       container.innerHTML = state.tasks.map(task => `
         <div class="list-item">
           <div class="list-item-main">
-            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" style="width:18px;height:18px;cursor:pointer;" />
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" style="width:18px;height:18px;cursor:pointer;margin-top:2px;" />
             <div>
               <div class="item-title ${task.done ? 'done' : ''}">${escapeHtml(task.title)}</div>
               ${task.date ? `<div class="item-meta">📅 ${escapeHtml(task.date)}</div>` : ''}
@@ -861,14 +976,16 @@
     function renderNotes() {
       const container = document.getElementById('notesList');
       if (!state.notes.length) {
-        container.innerHTML = '<div class="empty-state">لا توجد ملاحظات محفوظة.</div>';
+        container.innerHTML = '<div class="empty-state">لا توجد مذكرات محفوظة بعد.</div>';
         return;
       }
       container.innerHTML = state.notes.map(note => `
         <div class="list-item">
           <div class="list-item-main">
-            <div>
-              <div class="item-title">${escapeHtml(note.text)}</div>
+            <div style="width:100%;">
+              <div class="note-banner">رتّب</div>
+              <div class="item-title">${escapeHtml(note.title || 'مذكرة رتّب')}</div>
+              <div class="item-body">${escapeHtml(note.text)}</div>
               <div class="item-meta">${escapeHtml(note.createdAt || '')}</div>
             </div>
           </div>
@@ -896,21 +1013,21 @@
       `).join('');
     }
 
-    function renderFiles() {
-      const container = document.getElementById('filesList');
-      if (!state.files.length) {
-        container.innerHTML = '<div class="empty-state">لا توجد ملفات أو مراجع مضافة.</div>';
+    function renderBooks() {
+      const container = document.getElementById('booksList');
+      if (!state.books.length) {
+        container.innerHTML = '<div class="empty-state">لم يتم حفظ أي ملف أو كتاب بعد.</div>';
         return;
       }
-      container.innerHTML = state.files.map(f => `
+      container.innerHTML = state.books.map(b => `
         <div class="list-item">
           <div class="list-item-main">
             <div>
-              <div class="item-title">📄 ${escapeHtml(f.name)}</div>
-              ${f.note ? `<div class="item-meta">${escapeHtml(f.note)}</div>` : ''}
+              <div class="item-title">📚 ${escapeHtml(b.name)}</div>
+              <div class="item-meta">${escapeHtml(b.summaryPreview || '')}</div>
             </div>
           </div>
-          <button class="btn btn-danger btn-sm" onclick="deleteFile('${f.id}')">حذف</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteBook('${b.id}')">حذف</button>
         </div>
       `).join('');
     }
@@ -919,42 +1036,93 @@
       state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
       saveState();
     };
-
     window.deleteTask = function(id) {
       state.tasks = state.tasks.filter(t => t.id !== id);
       saveState();
       showToast('تم حذف المهمة');
     };
-
     window.deleteNote = function(id) {
       state.notes = state.notes.filter(n => n.id !== id);
       saveState();
-      showToast('تم حذف الملاحظة');
+      showToast('تم حذف المذكرة');
     };
-
     window.deleteEvent = function(id) {
       state.events = state.events.filter(e => e.id !== id);
       saveState();
       showToast('تم حذف الموعد');
     };
-
-    window.deleteFile = function(id) {
-      state.files = state.files.filter(f => f.id !== id);
+    window.deleteBook = function(id) {
+      state.books = state.books.filter(b => b.id !== id);
       saveState();
-      showToast('تم حذف السجل');
+      showToast('تم حذف الملف');
     };
 
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => switchView(btn.dataset.target));
     });
-
     document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-    document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
     document.getElementById('quickSettingsBtn').addEventListener('click', () => switchView('view-settings'));
 
-    document.getElementById('dailySummaryToggle').addEventListener('change', e => {
-      state.dailySummary = e.target.checked;
+    document.getElementById('bookFileInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const content = String(reader.result || '');
+        document.getElementById('docTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
+        document.getElementById('docTextInput').value = content;
+        state.books.unshift({
+          id: String(Date.now()),
+          name: file.name,
+          summaryPreview: `تم تحميل الملف (${content.length} حرف)`
+        });
+        saveState();
+        showToast('تم تحميل الملف بنجاح');
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('summarizeAndOrganizeBtn').addEventListener('click', () => {
+      const title = document.getElementById('docTitleInput').value.trim();
+      const raw = document.getElementById('docTextInput').value.trim();
+      if (!raw) return showToast('أدخل نصاً أو اختر ملفاً أولاً');
+      lastOrganizedText = buildOrganizedSummary(title, raw);
+      document.getElementById('aiResultBox').textContent = lastOrganizedText;
+      showToast('تم التلخيص والتنظيم');
+    });
+
+    document.getElementById('createRattibNoteBtn').addEventListener('click', () => {
+      const title = document.getElementById('docTitleInput').value.trim() || 'ملخص منظّم';
+      const raw = document.getElementById('docTextInput').value.trim();
+      const body = lastOrganizedText || buildOrganizedSummary(title, raw);
+      if (!body) return showToast('أدخل محتوى أولاً لإنشاء مذكرة');
+      state.notes.unshift({
+        id: String(Date.now()),
+        title,
+        text: body,
+        createdAt: new Date().toLocaleDateString('ar-EG')
+      });
       saveState();
+      switchView('view-notes');
+      showToast('تم حفظ المذكرة باسم رتّب');
+    });
+
+    document.getElementById('extractTasksFromDocBtn').addEventListener('click', () => {
+      const raw = document.getElementById('docTextInput').value.trim();
+      if (!raw) return showToast('أدخل نصاً لاستخراج المهام');
+      const lines = raw.split(/\n+/).map(l => l.trim()).filter(l => l.length > 5).slice(0, 4);
+      if (!lines.length) return showToast('لا توجد نقاط كافية للمهام');
+      lines.forEach((line, idx) => {
+        state.tasks.unshift({
+          id: String(Date.now() + idx),
+          title: line.slice(0, 90),
+          date: '',
+          done: false
+        });
+      });
+      saveState();
+      showToast(`تمت إضافة ${lines.length} مهام`);
     });
 
     document.getElementById('addTaskBtn').addEventListener('click', () => {
@@ -962,12 +1130,7 @@
       const dateInput = document.getElementById('taskDateInput');
       const title = input.value.trim();
       if (!title) return showToast('اكتب عنوان المهمة أولاً');
-      state.tasks.unshift({
-        id: String(Date.now()),
-        title,
-        date: dateInput.value,
-        done: false
-      });
+      state.tasks.unshift({ id: String(Date.now()), title, date: dateInput.value, done: false });
       input.value = '';
       dateInput.value = '';
       saveState();
@@ -975,17 +1138,20 @@
     });
 
     document.getElementById('addNoteBtn').addEventListener('click', () => {
-      const textarea = document.getElementById('noteInput');
-      const text = textarea.value.trim();
-      if (!text) return showToast('اكتب ملاحظة أولاً');
+      const titleEl = document.getElementById('noteTitleInput');
+      const areaEl = document.getElementById('noteInput');
+      const text = areaEl.value.trim();
+      if (!text) return showToast('اكتب نص المذكرة أولاً');
       state.notes.unshift({
         id: String(Date.now()),
+        title: titleEl.value.trim() || 'مذكرة رتّب',
         text,
         createdAt: new Date().toLocaleDateString('ar-EG')
       });
-      textarea.value = '';
+      titleEl.value = '';
+      areaEl.value = '';
       saveState();
-      showToast('تم حفظ الملاحظة');
+      showToast('تم حفظ المذكرة');
     });
 
     document.getElementById('addEventBtn').addEventListener('click', () => {
@@ -993,39 +1159,44 @@
       const dateEl = document.getElementById('eventDateInput');
       const title = titleEl.value.trim();
       if (!title) return showToast('اكتب عنوان الموعد أولاً');
-      state.events.unshift({
-        id: String(Date.now()),
-        title,
-        date: dateEl.value
-      });
+      state.events.unshift({ id: String(Date.now()), title, date: dateEl.value });
       titleEl.value = '';
       dateEl.value = '';
       saveState();
       showToast('تمت إضافة الموعد');
     });
 
-    document.getElementById('addFileBtn').addEventListener('click', () => {
-      const nameEl = document.getElementById('fileNameInput');
-      const noteEl = document.getElementById('fileNoteInput');
-      const name = nameEl.value.trim();
-      if (!name) return showToast('اكتب اسم الملف أولاً');
-      state.files.unshift({
-        id: String(Date.now()),
-        name,
-        note: noteEl.value.trim()
-      });
-      nameEl.value = '';
-      noteEl.value = '';
-      saveState();
-      showToast('تمت إضافة السجل');
-    });
-
     document.getElementById('saveProfileBtn').addEventListener('click', () => {
-      const nameVal = document.getElementById('profileNameInput').value.trim();
-      const emailVal = document.getElementById('profileEmailInput').value.trim();
-      state.profile = { name: nameVal, email: emailVal };
+      state.profile = {
+        name: document.getElementById('profileNameInput').value.trim(),
+        email: document.getElementById('profileEmailInput').value.trim()
+      };
       saveState();
       showToast('تم حفظ بياناتك');
+    });
+
+    document.getElementById('copyUserLinkBtn').addEventListener('click', () => {
+      const { base } = buildLinks();
+      navigator.clipboard?.writeText(base).catch(() => {});
+      showToast('تم نسخ رابط المستخدم');
+    });
+
+    document.getElementById('copyOwnerLinkBtn').addEventListener('click', () => {
+      const { ownerUrl } = buildLinks();
+      navigator.clipboard?.writeText(ownerUrl).catch(() => {});
+      showToast('تم نسخ رابط المالك');
+    });
+
+    document.getElementById('toggleOwnerSessionBtn').addEventListener('click', () => {
+      state.isOwner = !state.isOwner;
+      saveState();
+      showToast(state.isOwner ? 'تم تفعيل وضع المالك' : 'تم إيقاف وضع المالك');
+    });
+
+    document.getElementById('ownerResetBrandBtn').addEventListener('click', () => {
+      state.profile = { name: '', email: '' };
+      saveState();
+      showToast('تم تفريغ بيانات الحساب الافتراضية');
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
@@ -1047,13 +1218,9 @@
         try {
           const imported = JSON.parse(reader.result);
           const def = getDefaultState();
-          state = {
-            ...def,
-            ...imported,
-            profile: { ...def.profile, ...(imported.profile || {}) }
-          };
+          state = { ...def, ...imported, profile: { ...def.profile, ...(imported.profile || {}) } };
           saveState();
-          showToast('تم استيراد البيانات بنجاح');
+          showToast('تم استيراد البيانات');
         } catch (err) {
           showToast('ملف JSON غير صالح');
         }
@@ -1063,9 +1230,10 @@
     });
 
     document.getElementById('clearAllDataBtn').addEventListener('click', () => {
-      state = getDefaultState();
+      const keepOwner = state.isOwner;
+      state = { ...getDefaultState(), isOwner: keepOwner };
       saveState();
-      showToast('تم مسح جميع البيانات المحلية');
+      showToast('تم مسح البيانات المحلية');
     });
 
     renderAll();
