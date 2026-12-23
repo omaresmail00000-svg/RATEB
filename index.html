@@ -1,325 +1,2588 @@
 
+
+===== FILE: .env.example =====
+
+# The settings Whacka's build gave this app. None is a secret: every visitor's browser
+# already has them. They point at Whacka's servers, which stop on December 16, 2026.
+VITE_PROJECT_ID=fc46781c-ac2e-400e-a73e-9ce74ad45a08
+VITE_API_BASE=https://whacka.app
+VITE_APP_URL=https://smart-assist-yudw.whacka.app
+VITE_APP_OWNER_ID=7eff2528-0475-45c8-ad46-e0cbe885773b
+VITE_SUPABASE_URL=https://api.whacka.app
+VITE_SUPABASE_ANON_KEY=sb_publishable_jqxmgd3LUC8XclVJr8qE5g_nv76nV_z
+
+
+===== FILE: README.md =====
+
+# رتّب Rattib
+
+The complete source code of this Whacka app, downloaded on 2026-12-10.
+Nothing is taken out: your own files exactly as they are, and the Whacka platform code
+the app is built with, the same files Whacka uses when it publishes it.
+
+## What is inside
+
+- `src/`: your app's own code (`src/App.jsx`, pages, components, hooks and the rest).
+- `src/lib/`: the Whacka library the app uses for data, sign-in, files, AI, payments,
+  push messages and more.
+- `src/main.jsx` and `index.html`: how the app starts.
+- `package.json`, `package-lock.json`, `vite.config.js`, `tailwind.config.js`,
+  `postcss.config.js`: the build setup. `npm ci` then `npm run build` builds it.
+- `.env.example`: the settings Whacka's build gives the app.
+
+## Will it run somewhere else?
+
+This code calls Whacka's servers for its data, sign-in, files, AI and payments.
+Those servers stop on December 16, 2026, so after that the app will not run as it is.
+The complete code, together with your data, is enough for a developer or another AI
+tool to rebuild the app on another service.
+
+Your records and stored files are not in this download. To get everything, open the
+App tab, then Developer, and choose Download everything.
+
+
+===== FILE: index.html =====
+
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0a12">
-<title>RATEB | رتّب يومك</title>
-<style>
-:root{
---bg:#0b0a12;--card:#151421;--border:#292638;
---purple:#895cf6;--cyan:#32c9e9;--text:#f5f2ff;
---muted:#9995aa;--green:#42d6a4;
-}
-*{box-sizing:border-box}
-body{
-margin:0;background:radial-gradient(ellipse at 90% 0%,#302052 0%,transparent 42%),radial-gradient(ellipse at 5% 100%,#07343b 0%,transparent 35%),var(--bg);
-color:var(--text);font-family:Arial,sans-serif;padding-bottom:95px;
-}
-header{
-height:75px;padding:15px 20px;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid var(--border);
-background:#11101bdc;position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:bold;color:#b69aff}
-.logo small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-.avatar{background:linear-gradient(135deg,var(--purple),var(--cyan));padding:12px;border-radius:15px;font-weight:bold}
-main{max-width:700px;margin:auto;padding:22px 16px}
-h1{font-size:27px;margin:12px 0}
-p{color:var(--muted);line-height:1.8}
-.page{display:none}
-.page.active{display:block}
-.card{
-background:rgba(22,21,34,.94);border:1px solid var(--border);
-border-radius:25px;padding:20px;margin-bottom:16px;
-}
-.hero{background:linear-gradient(135deg,#34205b,#151421 65%,#07343b)}
-.progress{font-size:43px;font-weight:bold;margin:12px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#11101b;border:1px solid var(--border);padding:17px;border-radius:20px}
-.stat b{display:block;font-size:27px;margin-top:12px}
-button{
-border:0;background:linear-gradient(120deg,#895cf6,#6740bd);
-color:white;padding:13px 19px;border-radius:13px;
-font-size:15px;font-weight:bold;cursor:pointer;
-}
-input,textarea,select{
-width:100%;background:#100f19;color:white;
-border:1px solid #373346;border-radius:13px;
-padding:15px;margin:8px 0;font-size:15px;
-}
-textarea{min-height:110px;resize:vertical}
-.row{display:flex;gap:9px;align-items:center}
-.row input{flex:1;min-width:0}
-.task{
-background:#11101b;border:1px solid var(--border);
-border-radius:16px;padding:14px;margin:10px 0;
-display:flex;align-items:center;gap:10px;
-}
-.task span{flex:1;overflow-wrap:anywhere}
-.task.done span{text-decoration:line-through;color:#777}
-.task input{width:20px;margin:0;accent-color:#895cf6}
-.delete{background:#743747;padding:9px 12px}
-.small{font-size:12px;color:var(--muted)}
-.tag{color:#b69aff;font-size:12px}
-.nav{
-position:fixed;bottom:0;left:0;right:0;z-index:10;
-background:#13121eee;border-top:1px solid var(--border);
-display:flex;justify-content:space-around;padding:12px 3px 17px;
-}
-.nav button{
-background:transparent;color:#9995aa;padding:8px 5px;
-font-size:12px;flex:1;
-}
-.nav button.active{color:#b69aff}
-.nav button span{display:block;font-size:21px;margin-bottom:5px}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-</style>
-</head>
-<body>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- Block Google Translate: it rewrites React-owned DOM text nodes, which
+         crashes reconciliation (removeChild on replaced nodes) → white screen.
+         Apps are generated in the builder's own language; a crash is strictly
+         worse than no in-place translation. -->
+    <meta name="google" content="notranslate" />
+    <title>My App</title>
+    <meta name="theme-color" content="#3B82F6" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <style>
+      :root {
+        --sat: env(safe-area-inset-top, 0px);
+        --sab: env(safe-area-inset-bottom, 0px);
+        --sal: env(safe-area-inset-left, 0px);
+        --sar: env(safe-area-inset-right, 0px);
+      }
+      html {
+        min-height: calc(100% + var(--sat));
+        -webkit-tap-highlight-color: transparent;
+        -webkit-overflow-scrolling: touch;
+        touch-action: manipulation;
+      }
+      html, body { overscroll-behavior: none; margin: 0; }
+      body { min-height: 100dvh; overflow: hidden; background: rgb(var(--color-bg, 255 255 255)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+      input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
+      /* Platform shell lives on #app-shell so AI-authored `#root { ... }` rules
+         can't override platform positioning. #app-shell > #root is (0,2,0) which
+         beats AI's (0,1,0) #root selectors via specificity. */
+      #app-shell { display: contents; }
+      #app-shell > #root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
+      /* DELETED 2026-07-26 — do not re-add. Same rule, same reason as the
+         phone shell (see preview-template/index.html for the full note); it hit
+         responsive-era apps ~10x harder (9.6% vs 1.0%) because this era's
+         aside+content+nav sibling layout leaves the fixed bar's position among
+         the children arbitrary. docs/_deadtap-shell38-audit-2026-07-26.md */
+      /* RESPONSIVE-ERA SHELL (experiment / ship reference).
+         The phone-era shell clamped #app-shell to a centered 390px bezel at
+         >=480px. This variant removes that clamp entirely: #root fills the
+         viewport at every width and the app's own responsive layout (its
+         sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
+         resolve to 0 on desktop, harmless). Nothing else changes. */
+    </style>
+  </head>
+  <body>
+    <div id="app-shell"><div id="root"></div></div>
+    <script>
+    // ── Error capture ──
+    // Runs BEFORE module scripts so it catches ESM linking errors
+    // (e.g. "does not provide an export named 'X'") that would otherwise
+    // kill the module graph before any in-module listeners are registered.
+    ;(function() {
+      var seen = new Set()
+      window.__whackaErrors = window.__whackaErrors || []
+      // Vite HMR transport noise (C8): the preview proxy never forwards the HMR
+      // websocket, so the injected vite client fails to connect on EVERY load
+      // and console.errors about it. Pure environment noise — never an app
+      // error. Mirror of PREVIEW_NOISE_RE in src/lib/preview/noise-filter.ts
+      // (the chat route filters server-side with the same list); keep the two
+      // literals identical — scripts/_test-preview-noise-filter.ts pins them.
+      // Anchored to the "[vite] " prefix so an app's own websocket errors are
+      // never swallowed.
+      var NOISE_RE = /^\[vite\] (?:failed to connect to websocket|server connection lost|direct websocket connection fallback)/i
+      function report(msg, source) {
+        if (!msg) return
+        // Drop non-actionable noise before it costs a round-trip or a seen-slot:
+        // the opaque cross-origin "Script error." (browser redacts all detail)
+        // and library INFO:/DEBUG:/LOG: console lines (e.g. TFLite XNNPACK, routed
+        // to console.error by Emscripten). Mirrors the server-side guard in
+        // app-health.ts so old + new apps stay consistent.
+        var _m = String(msg).trim()
+        if (/^script error\.?$/i.test(_m) || /^(INFO|DEBUG|LOG):/i.test(_m)) return
+        if (NOISE_RE.test(_m)) return
+        if (seen.has(msg)) return
+        seen.add(msg)
+        if (seen.size > 50) seen.clear()
+        try {
+          window.parent.postMessage({ type: 'preview-error', error: { message: msg, source: source } }, '*')
+        } catch(e) {}
+        // Buffer for the published-app server reporter (_client-report.js), which
+        // loads as a module afterwards and drains this; also forward live if it's
+        // already installed. Caught here even if it happened before module load.
+        try {
+          window.__whackaErrors.push({ message: msg, source: source })
+          if (window.__whackaErrors.length > 50) window.__whackaErrors.shift()
+        } catch(e) {}
+        try { if (window.__whackaReportToServer) window.__whackaReportToServer(msg, source) } catch(e) {}
+      }
+      window.__previewReport = report
 
-<header>
-<div class="logo">RATEB <small>نظّم يومك وحقق أهدافك</small></div>
-<div class="avatar">R</div>
-</header>
+      window.addEventListener('error', function(e) {
+        report(e.message, e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : undefined)
+      })
 
-<main>
+      window.addEventListener('unhandledrejection', function(e) {
+        var reason = e.reason
+        report(reason && reason.message ? reason.message : String(reason), 'unhandledrejection')
+      })
 
-<section id="home" class="page active">
-<p id="today"></p>
-<h1>مساء الخير 👋</h1>
-<p>هذه نظرة سريعة على يومك.</p>
+      window.addEventListener('vite:error', function(e) {
+        var err = e.detail && e.detail.err
+        if (err) {
+          var msg = err.message || String(err)
+          var frame = (err.frame || err.loc) ? ((err.id || '') + ':' + ((err.loc && err.loc.line) || '')) : err.id
+          report(msg, frame || 'vite:error')
+        }
+      })
 
-<div class="card hero">
-<p>إنجاز اليوم</p>
-<div class="progress" id="percent">0%</div>
-<div class="small" id="progressText">0 مكتملة · 0 متبقية</div>
-<div style="background:#302b40;height:9px;border-radius:20px;margin-top:18px;overflow:hidden">
-<div id="bar" style="height:100%;width:0%;background:linear-gradient(90deg,#895cf6,#32c9e9)"></div>
-</div>
-</div>
+      // Vite 5+ shows transform errors via a <vite-error-overlay> custom element
+      // in Shadow DOM — no console.error, no vite:error CustomEvent. Watch for
+      // it being mounted and pluck the message out.
+      function _reportOverlay(el) {
+        try {
+          var sr = el.shadowRoot
+          if (!sr) return
+          var msgEl = sr.querySelector('.message-body') || sr.querySelector('pre.message') || sr.querySelector('pre') || sr
+          var fileEl = sr.querySelector('.file-link') || sr.querySelector('.file')
+          var msg = (msgEl && msgEl.textContent || '').trim()
+          var file = fileEl && fileEl.textContent && fileEl.textContent.trim()
+          if (msg) report(msg.slice(0, 2000), file || 'vite:overlay')
+        } catch(e) {}
+      }
+      function _watchOverlay(el) {
+        // shadowRoot may not be attached yet; poll briefly.
+        var tries = 0
+        var tick = function() {
+          if (el.shadowRoot && el.shadowRoot.textContent && el.shadowRoot.textContent.length) _reportOverlay(el)
+          else if (tries++ < 20) setTimeout(tick, 50)
+        }
+        tick()
+      }
+      try {
+        new MutationObserver(function(muts) {
+          for (var i = 0; i < muts.length; i++) {
+            var added = muts[i].addedNodes
+            for (var j = 0; j < added.length; j++) {
+              var n = added[j]
+              if (n && n.nodeType === 1 && String(n.tagName).toLowerCase() === 'vite-error-overlay') _watchOverlay(n)
+            }
+          }
+        }).observe(document.documentElement, { childList: true, subtree: true })
+      } catch(e) {}
 
-<div class="stats">
-<div class="stat">📅 مهام اليوم<b id="todayCount">0</b></div>
-<div class="stat">⚠️ مهام متأخرة<b id="lateCount">0</b></div>
-<div class="stat">📝 ملاحظات<b id="noteCount">0</b></div>
-<div class="stat">✅ مكتملة<b id="doneCount">0</b></div>
-</div>
-
-<div class="card" style="margin-top:16px">
-<div class="section-title"><b>آخر المهام</b><span class="tag" onclick="showPage('tasks')">عرض الكل</span></div>
-<div id="recentTasks"></div>
-</div>
-
-<div class="card">
-<b>اختصارات سريعة</b>
-<div class="stats" style="margin-top:15px">
-<button onclick="showPage('tasks')">☑ المهام</button>
-<button onclick="showPage('notes')">📝 الملاحظات</button>
-<button onclick="showPage('calendar')">📅 التقويم</button>
-<button onclick="showPage('assistant')">✨ المساعد</button>
-</div>
-</div>
-</section>
-
-<section id="tasks" class="page">
-<h1>المهام</h1>
-<p>رتّب أولوياتك وتابع إنجازك.</p>
-<div class="card">
-<input id="taskInput" placeholder="اكتب مهمة جديدة...">
-<div class="row">
-<select id="priority">
-<option value="عادية">أولوية عادية</option>
-<option value="عالية">أولوية عالية</option>
-<option value="عاجلة">عاجلة</option>
-</select>
-<input id="taskDate" type="date">
-</div>
-<button onclick="addTask()">+ إضافة مهمة</button>
-</div>
-<div class="card">
-<input id="taskSearch" placeholder="ابحث في المهام..." oninput="renderTasks()">
-<div class="section-title"><b>قائمة مهامي</b><span class="tag" id="taskTotal">0 مهام</span></div>
-<div id="taskList"></div>
-</div>
-</section>
-
-<section id="notes" class="page">
-<h1>الملاحظات</h1>
-<p>أفكارك ومعلوماتك في مكان واحد.</p>
-<div class="card">
-<input id="noteTitle" placeholder="عنوان الملاحظة">
-<textarea id="noteBody" placeholder="اكتب ملاحظتك هنا..."></textarea>
-<button onclick="addNote()">+ حفظ الملاحظة</button>
-</div>
-<div id="noteList"></div>
-</section>
-
-<section id="calendar" class="page">
-<h1>التقويم</h1>
-<p>نظّم مواعيدك وتابع ارتباطاتك.</p>
-<div class="card">
-<b>إضافة موعد جديد</b>
-<input id="eventTitle" placeholder="اسم الموعد">
-<input id="eventDate" type="date">
-<input id="eventTime" type="time">
-<button onclick="addEvent()">+ إضافة موعد</button>
-</div>
-<div class="card">
-<b>مواعيدي القادمة</b>
-<div id="eventList"></div>
-</div>
-</section>
-
-<section id="assistant" class="page">
-<h1>المساعد الذكي ✨</h1>
-<p>مساعدك لتنظيم يومك وترتيب أولوياتك.</p>
-<div class="card">
-<h3>كيف أساعدك اليوم؟</h3>
-<button onclick="suggestPlan()">اقترح خطة ليومي</button>
-<div id="suggestion" style="line-height:2;margin-top:15px"></div>
-<p class="small">هذه نسخة أولية من واجهة المساعد. ربط الذكاء الاصطناعي الفعلي يحتاج خدمة خارجية.</p>
-</div>
-</section>
-
-<section id="settings" class="page">
-<h1>الإعدادات</h1>
-<p>خصّص RATEB كما يناسبك.</p>
-<div class="card">
-<b>المظهر</b>
-<p>الوضع الحالي: ليلي</p>
-<button onclick="toggleTheme()">تغيير المظهر</button>
-</div>
-<div class="card">
-<b>بيانات التطبيق</b>
-<p>يتم حفظ بياناتك على هذا المتصفح.</p>
-<button class="delete" onclick="clearData()">مسح جميع البيانات</button>
-</div>
-<div class="card">
-<b>RATEB</b>
-<p>الإصدار الأول 1.0</p>
-</div>
-</section>
-
-</main>
-
-<nav class="nav">
-<button class="active" onclick="showPage('home',this)"><span>⌂</span>الرئيسية</button>
-<button onclick="showPage('tasks',this)"><span>☷</span>المهام</button>
-<button onclick="showPage('assistant',this)"><span>✧</span>المساعد</button>
-<button onclick="showPage('notes',this)"><span>▤</span>الملاحظات</button>
-<button onclick="showPage('settings',this)"><span>•••</span>المزيد</button>
-</nav>
-
-<script>
-let tasks=JSON.parse(localStorage.getItem('rateb_tasks')||'[]');
-let notes=JSON.parse(localStorage.getItem('rateb_notes')||'[]');
-let events=JSON.parse(localStorage.getItem('rateb_events')||'[]');
-
-function save(){
-localStorage.setItem('rateb_tasks',JSON.stringify(tasks));
-localStorage.setItem('rateb_notes',JSON.stringify(notes));
-localStorage.setItem('rateb_events',JSON.stringify(events));
-update();
-}
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('.nav button').forEach(b=>{
-if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
-});
-if(id==='tasks')renderTasks();
-if(id==='notes')renderNotes();
-if(id==='calendar')renderEvents();
-}
-function addTask(){
-let name=document.getElementById('taskInput').value.trim();
-if(!name)return alert('اكتب اسم المهمة أولاً');
-tasks.unshift({id:Date.now(),name,priority:document.getElementById('priority').value,date:document.getElementById('taskDate').value,done:false});
-document.getElementById('taskInput').value='';
-save();renderTasks();
-}
-function renderTasks(){
-let q=document.getElementById('taskSearch').value.toLowerCase();
-let list=tasks.filter(t=>t.name.toLowerCase().includes(q));
-document.getElementById('taskTotal').textContent=tasks.length+' مهام';
-document.getElementById('taskList').innerHTML=list.length?list.map(t=>`
-<div class="task ${t.done?'done':''}">
-<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
-<span>${escapeHTML(t.name)}<br><small class="small">${t.priority} ${t.date?' · '+t.date:''}</small></span>
-<button class="delete" onclick="deleteTask(${t.id})">حذف</button>
-</div>`).join(''):'<div class="empty">لا توجد مهام بعد</div>';
-}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save();renderTasks()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save();renderTasks()}
-function addNote(){
-let title=document.getElementById('noteTitle').value.trim();
-let body=document.getElementById('noteBody').value.trim();
-if(!title&&!body)return alert('اكتب الملاحظة أولاً');
-notes.unshift({id:Date.now(),title,body});
-document.getElementById('noteTitle').value='';
-document.getElementById('noteBody').value='';
-save();renderNotes();
-}
-function renderNotes(){
-document.getElementById('noteList').innerHTML=notes.length?notes.map(n=>`
-<div class="card"><b>${escapeHTML(n.title||'ملاحظة')}</b><p>${escapeHTML(n.body)}</p><button class="delete" onclick="deleteNote(${n.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ملاحظات بعد</div>';
-}
-function deleteNote(id){notes=notes.filter(n=>n.id!==id);save();renderNotes()}
-function addEvent(){
-let title=document.getElementById('eventTitle').value.trim();
-let date=document.getElementById('eventDate').value;
-let time=document.getElementById('eventTime').value;
-if(!title||!date)return alert('اكتب اسم الموعد وتاريخه');
-events.push({id:Date.now(),title,date,time});
-save();renderEvents();
-document.getElementById('eventTitle').value='';
-}
-function renderEvents(){
-events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-document.getElementById('eventList').innerHTML=events.length?events.map(e=>`
-<div class="task"><span>${escapeHTML(e.title)}<br><small class="small">${e.date} ${e.time||''}</small></span><button class="delete" onclick="deleteEvent(${e.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مواعيد قادمة</div>';
-}
-function deleteEvent(id){events=events.filter(e=>e.id!==id);save();renderEvents()}
-function update(){
-let done=tasks.filter(t=>t.done).length;
-let total=tasks.length;
-let pct=total?Math.round(done/total*100):0;
-document.getElementById('percent').textContent=pct+'%';
-document.getElementById('bar').style.width=pct+'%';
-document.getElementById('progressText').textContent=done+' مكتملة · '+(total-done)+' متبقية';
-document.getElementById('todayCount').textContent=tasks.filter(t=>t.date===today()).length;
-document.getElementById('lateCount').textContent=tasks.filter(t=>!t.done&&t.date&&t.date<today()).length;
-document.getElementById('noteCount').textContent=notes.length;
-document.getElementById('doneCount').textContent=done;
-document.getElementById('recentTasks').innerHTML=tasks.slice(0,4).map(t=>`<div class="task ${t.done?'done':''}"><span>${escapeHTML(t.name)}</span></div>`).join('')||'<div class="empty">ابدأ بإضافة أول مهمة</div>';
-}
-function today(){
-let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-function suggestPlan(){
-let pending=tasks.filter(t=>!t.done);
-document.getElementById('suggestion').innerHTML=pending.length?
-'مهامك المتبقية:<br>'+pending.map((t,i)=>(i+1)+'. '+escapeHTML(t.name)+' ('+t.priority+')').join('<br>')+'<br><br>ابدأ بالمهمة العاجلة ثم العالية الأولوية.':
-'ممتاز! لا توجد مهام متبقية. أضف مهامك الجديدة لنرتبها معًا.';
-}
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function toggleTheme(){
-document.body.style.filter=document.body.style.filter?'':'brightness(1.2)';
-}
-function clearData(){
-if(confirm('هل أنت متأكد من مسح جميع بيانات RATEB؟')){
-tasks=[];notes=[];events=[];save();renderTasks();renderNotes();renderEvents();
-}
-}
-document.getElementById('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-update();
-</script>
-</body>
+      var _origError = console.error
+      console.error = function() {
+        var msg = ''
+        try {
+          var parts = []
+          for (var i = 0; i < arguments.length; i++) parts.push(String(arguments[i]))
+          msg = parts.join(' ')
+        } catch (e) { /* unstringifiable arg (null-proto object, revoked proxy) — pass through below */ }
+        // HMR transport noise: keep it out of the error console too (a red
+        // "failed" line is what users screenshot), but stay findable at the
+        // verbose level for anyone actually debugging the preview plumbing.
+        if (NOISE_RE.test(msg.trim())) {
+          try { console.debug.apply(console, arguments) } catch (e) {}
+          return
+        }
+        _origError.apply(console, arguments)
+        if (msg.indexOf('Warning:') === 0) return
+        // [vite]-prefixed lines: keep actual errors (Pre-transform, Internal
+        // server error, Failed to resolve import, …), drop info/HMR spam.
+        var isVite = /^\[vite\]/i.test(msg)
+        if (isVite && !/error|failed|invalid|cannot/i.test(msg)) return
+        if (!isVite && /^\[\w+\]/.test(msg)) return
+        report(msg, 'console.error')
+      }
+    })()
+    </script>
+    <script>
+    // ── Google sign-in return — consumed BEFORE any module evaluates ──
+    // /auth/app-callback lands here with #wk_code=<one-time>&wk_to=<page>
+    // (or ?wk_auth_error=1#wk_to=<page> when the sign-in failed). The app's
+    // own modules evaluate before main.jsx's handler, and some normalise the
+    // address at module scope (a hand-rolled route restore, a stray-hash
+    // sanitiser) — that used to erase the one-time code (visitor comes back
+    // signed OUT → asked to sign in again → loop) or the page. So the shell
+    // consumes the fragment first, where nothing can run before it: stash the
+    // pair on window.__wkOAuth and put the page back in the address bar.
+    // main.jsx exchanges the code from the stash. Shape rule = safeReturnPath
+    // in src/lib/_oauth-return.js (root-anchored "/?…" / "/#…", ≤512, no C0).
+    ;(function() {
+      try {
+        var h = location.hash || ''
+        if (!/(^#|&)wk_(code|to)=/.test(h)) return
+        var p = new URLSearchParams(h.slice(1))
+        var code = p.get('wk_code') || null
+        var to = p.get('wk_to')
+        var ok = typeof to === 'string' && to.length <= 512 && to.charAt(0) === '/'
+          && (to.charAt(1) === '?' || to.charAt(1) === '#') && !/[\u0000-\u001f\u007f]/.test(to)
+        window.__wkOAuth = { code: code, to: ok ? to : null }
+        history.replaceState(null, '', ok ? to : location.pathname + location.search)
+      } catch (e) { /* main.jsx falls back to reading the fragment itself */ }
+    })()
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
+
+
+===== FILE: package.json =====
+
+{
+  "name": "whacka-pwa-template",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.21.0",
+    "qrcode.react": "^4.2.0",
+    "lucide-react": "^0.563.0",
+    "date-fns": "^3.0.0",
+    "html-to-image": "^1.11.13",
+    "@supabase/supabase-js": "^2.39.0",
+    "phaser": "^3.90.0",
+    "three": "^0.185.0",
+    "leaflet": "^1.9.4",
+    "react-leaflet": "^4.2.1",
+    "@vitejs/plugin-react": "^4.2.0",
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.32",
+    "tailwindcss": "^3.4.0",
+    "vite": "^5.0.0"
+  }
+}
+
+
+===== FILE: postcss.config.js =====
+
+import tailwindcss from 'tailwindcss'
+import autoprefixer from 'autoprefixer'
+
+// An app's stylesheet never makes Tailwind run a file of its own (2026-10-30):
+// `@config "./x.js"` (and Tailwind 4's `@plugin`) names a JS file that Tailwind
+// loads as code — on our servers, inside the preview and the publish build. The
+// platform's tailwind.config.js is the only config: the at-rule is dropped
+// before Tailwind reads the sheet. src/lib/preview/build-config.ts keeps this
+// file in every workdir; scripts/_test-stylesheet-config.ts pins it.
+const noStylesheetConfig = {
+  postcssPlugin: 'whacka-no-stylesheet-config',
+  Once(root) {
+    root.walkAtRules((rule) => {
+      const name = rule.name.toLowerCase()
+      if (name === 'config' || name === 'plugin') rule.remove()
+    })
+  },
+}
+
+export default {
+  plugins: [noStylesheetConfig, tailwindcss, autoprefixer],
+}
+
+
+===== FILE: src/App.jsx =====
+
+import { useEffect } from 'react'
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { PrefsProvider, usePrefs } from './hooks/usePrefs'
+import { translate } from './i18n'
+import Shell from './components/Shell'
+import Landing from './pages/Landing'
+import Dashboard from './pages/Dashboard'
+import Tasks from './pages/Tasks'
+import Notes from './pages/Notes'
+import Files from './pages/Files'
+import CalendarPage from './pages/CalendarPage'
+import Stats from './pages/Stats'
+import Assistant from './pages/Assistant'
+import Settings from './pages/Settings'
+
+function Root() {
+  const { user, ready, lang } = usePrefs()
+
+  useEffect(() => {
+    document.title = `${translate('appName', lang)} — ${translate('tagline', lang)}`
+  }, [lang])
+
+  if (!ready) return <div className="h-full bg-[rgb(var(--color-bg))]" />
+  if (!user) return <Landing />
+
+  return (
+    <Shell>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/assistant" element={<Assistant />} />
+        <Route path="/tasks" element={<Tasks />} />
+        <Route path="/notes" element={<Notes />} />
+        <Route path="/files" element={<Files />} />
+        <Route path="/calendar" element={<CalendarPage />} />
+        <Route path="/stats" element={<Stats />} />
+        <Route path="/settings" element={<Settings />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Shell>
+  )
+}
+
+export default function App() {
+  return (
+    <PrefsProvider>
+      <HashRouter>
+        <Root />
+      </HashRouter>
+    </PrefsProvider>
+  )
+}
+
+
+===== FILE: src/components/BarcodeScanner.jsx =====
+
+/**
+ * BarcodeScanner — camera barcode/QR scanning component.
+ * Native BarcodeDetector where available, ZXing WASM fallback elsewhere
+ * (handled inside lib/barcode). Renders the live feed with a scan frame,
+ * flashes green on a successful read, and fires onScan once per code.
+ */
+
+import React, { useEffect, useRef, useState } from 'react'
+import { barcode } from '../lib/barcode'
+import { deviceWords, deviceProgressText, deviceFailureText } from '../lib/_device-words.js'
+
+/**
+ * @param {object} props
+ * @param {function} props.onScan - Called once per newly seen code: ({ value, format })
+ * @param {'front'|'back'} [props.camera='back'] - Which camera to use
+ * @param {string[]} [props.formats] - Barcode formats to look for (default: common retail + QR)
+ * @param {boolean} [props.overlay=true] - Draw the scan-frame overlay
+ * @param {string} [props.className] - CSS class for the container
+ * @param {object} [props.style] - Inline styles for the container
+ */
+export default function BarcodeScanner({
+  onScan,
+  camera = 'back',
+  formats,
+  overlay = true,
+  className = '',
+  style = {},
+}) {
+  const containerRef = useRef(null)
+  const detectorRef = useRef(null)
+  const callbackRef = useRef(onScan)
+
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState(null)
+  const [statusText, setStatusText] = useState('Preparing…')
+  const [flash, setFlash] = useState(false)
+  const [retryCount, setRetryCount] = useState(0)
+
+  useEffect(() => { callbackRef.current = onScan }, [onScan])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function init() {
+      setStatus('loading')
+      setError(null)
+
+      try {
+        const det = await barcode.scan({
+          camera,
+          ...(formats ? { formats } : {}),
+          onProgress: (text) => { if (!cancelled) setStatusText(text) },
+        })
+
+        if (cancelled) { det.stop(); return }
+
+        detectorRef.current = det
+        const videoEl = det.video
+        videoEl.style.width = '100%'
+        videoEl.style.height = '100%'
+        videoEl.style.objectFit = 'cover'
+        videoEl.style.display = 'block'
+
+        if (containerRef.current) {
+          const wrapper = containerRef.current.querySelector('[data-barcode-video]')
+          if (wrapper) { wrapper.innerHTML = ''; wrapper.appendChild(videoEl) }
+        }
+
+        setStatus('ready')
+
+        det.onResult((scan) => {
+          if (cancelled) return
+          setFlash(true)
+          setTimeout(() => setFlash(false), 250)
+          if (callbackRef.current) callbackRef.current(scan)
+        })
+      } catch (err) {
+        if (cancelled) return
+        console.error('[BarcodeScanner] init error:', err)
+        setStatus('error')
+        setError(err.message || 'Failed to start the scanner')
+      }
+    }
+
+    init()
+    return () => {
+      cancelled = true
+      if (detectorRef.current) { detectorRef.current.stop(); detectorRef.current = null }
+    }
+  }, [camera, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const containerStyle = {
+    position: 'relative', width: '100%', height: '300px',
+    borderRadius: '12px', overflow: 'hidden', backgroundColor: '#111',
+    ...style,
+  }
+
+  const mediaStyle = {
+    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+  }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      <div data-barcode-video style={mediaStyle} />
+      {overlay && status === 'ready' && (
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 5,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+        }}>
+          <div style={{
+            width: '70%', height: '45%',
+            border: flash ? '3px solid rgba(34,197,94,0.95)' : '2px solid rgba(255,255,255,0.7)',
+            borderRadius: '12px',
+            boxShadow: '0 0 0 9999px rgba(0,0,0,0.25)',
+            transition: 'border-color 120ms ease',
+          }} />
+        </div>
+      )}
+      {status === 'loading' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.7)', color: '#fff', gap: '12px', zIndex: 10,
+        }}>
+          <div style={{
+            width: '32px', height: '32px', border: '3px solid rgba(255,255,255,0.3)',
+            borderTopColor: '#fff', borderRadius: '50%',
+            animation: 'barcode-spin 0.8s linear infinite',
+          }} />
+          <span style={{ fontSize: '14px', opacity: 0.9 }}>{deviceProgressText(statusText)}</span>
+          <style>{`@keyframes barcode-spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
+      {status === 'error' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff', padding: '20px',
+          textAlign: 'center', zIndex: 10,
+        }}>
+          <span style={{ fontSize: '24px', marginBottom: '8px' }}>&#128247;</span>
+          <span style={{ fontSize: '14px', opacity: 0.9, marginBottom: '16px' }}>{deviceFailureText(error)}</span>
+          <button
+            onClick={() => setRetryCount((c) => c + 1)}
+            style={{
+              padding: '8px 20px', borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              backgroundColor: 'rgba(255,255,255,0.15)', color: '#fff',
+              fontSize: '14px', cursor: 'pointer',
+            }}
+          >{deviceWords().retry}</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/Chart.jsx =====
+
+/**
+ * Chart — platform SVG chart component for generated apps.
+ * Renders a ChartSpec (the same grammar as docs.pdf `{ type: 'chart', chart }`
+ * sections) as a responsive vector SVG. Pass DATA — the engine owns the layout
+ * (axes, tick density, legends, label truncation), so an illegible chart can't
+ * be produced by hand-tuning.
+ *
+ * @param {object} props
+ * @param {object} props.spec - ChartSpec:
+ *   { kind: 'bar'|'hbar'|'line'|'pie'|'donut',
+ *     series: [{ name?: string, data: number[], color?: '#hex' }],
+ *     labels?: string[],
+ *     options?: { title?: string, stacked?: boolean, yMax?: number } }
+ * @param {string} [props.className] - CSS class for the wrapper div
+ * @param {object} [props.style] - Inline styles for the wrapper div
+ */
+
+import React, { useMemo } from 'react'
+import { chartSvg } from '../lib/svg-charts'
+
+// The engine plots MAGNITUDES: it clamps values to ≥0 (a bar/line can't go
+// below the axis) and pie slices can't be negative. So a signed series
+// (profit/loss, temperature delta) would render as a confidently-wrong
+// flat-zero chart. Detect that and say so instead of drawing a lie. Also cap
+// the point count — a runaway series makes a multi-MB SVG (and used to crash
+// the engine before the fold-max fix).
+const MAX_POINTS = 4000
+
+function specIssue(spec) {
+  const series = Array.isArray(spec?.series) ? spec.series : []
+  let points = 0
+  let hasNegative = false
+  for (const s of series) {
+    const data = Array.isArray(s?.data) ? s.data : []
+    points += data.length
+    for (const v of data) { if (Number(v) < 0) { hasNegative = true; break } }
+  }
+  if (hasNegative) return "This chart shows magnitudes and can't plot negative values — split the sign into a separate field, or show the data in a table."
+  if (points > MAX_POINTS) return `Too many points to chart clearly (${points} > ${MAX_POINTS}). Aggregate first (db.groupBy) or chart a summary.`
+  return null
+}
+
+export default function Chart({ spec, className = '', style = {} }) {
+  const issue = useMemo(() => specIssue(spec), [spec])
+
+  // chartSvg XML-escapes every text value (titles, labels, series names) and
+  // sanitizes colors to hex literals, so the SVG string is injection-safe by
+  // construction — nothing from a spec can break out of the markup.
+  const svg = useMemo(() => {
+    if (issue) return ''
+    try {
+      return chartSvg(spec || {})
+    } catch {
+      return ''
+    }
+  }, [spec, issue])
+
+  if (issue) {
+    return (
+      <div className={className} style={{ width: '100%', padding: '12px', fontSize: '13px', color: '#6b7280', textAlign: 'center', ...style }}>
+        {issue}
+      </div>
+    )
+  }
+
+  if (!svg) return null
+
+  return (
+    <div
+      className={className}
+      style={{ width: '100%', ...style }}
+      dangerouslySetInnerHTML={{ __html: svg }}
+    />
+  )
+}
+
+
+===== FILE: src/components/FaceCamera.jsx =====
+
+/**
+ * FaceCamera — MediaPipe face detection / landmarks component.
+ * Renders a live camera feed with real-time face detection and
+ * optional overlay (bounding boxes or face mesh). Uses MediaPipe WASM.
+ */
+
+import React, { useEffect, useRef, useState, useCallback } from 'react'
+import { face } from '../lib/face'
+import { deviceWords, deviceProgressText, deviceFailureText } from '../lib/_device-words.js'
+
+// Simplified face mesh connections for overlay (outer contour + key features)
+const FACE_OVAL = [
+  10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,
+  377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109,10,
+]
+const LEFT_EYE = [33,246,161,160,159,158,157,173,133,155,154,153,145,144,163,7,33]
+const RIGHT_EYE = [362,398,384,385,386,387,388,466,263,249,390,373,374,380,381,382,362]
+const LIPS_OUTER = [61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185,61]
+
+/**
+ * @param {object} props
+ * @param {'detect'|'landmarks'} [props.mode='detect'] - Detection mode
+ * @param {'front'|'back'} [props.camera='front'] - Which camera to use
+ * @param {number} [props.maxFaces=1] - Maximum faces to detect
+ * @param {number} [props.minConfidence=0.5] - Minimum detection confidence
+ * @param {function} [props.onFaces] - Called with array of detected faces (only when ≥1 present)
+ * @param {function} [props.onPresence] - Called true when a face appears, false (debounced) when it leaves
+ * @param {boolean} [props.overlay=true] - Draw face overlay on canvas
+ * @param {boolean} [props.mirrored=true] - Mirror the camera feed
+ * @param {string} [props.className] - CSS class for the container
+ * @param {object} [props.style] - Inline styles for the container
+ */
+export default function FaceCamera({
+  mode = 'detect',
+  camera = 'front',
+  maxFaces = 1,
+  minConfidence = 0.5,
+  onFaces,
+  onPresence,
+  overlay = true,
+  mirrored = true,
+  className = '',
+  style = {},
+}) {
+  const containerRef = useRef(null)
+  const videoRef = useRef(null)
+  const canvasRef = useRef(null)
+  const detectorRef = useRef(null)
+  const callbackRef = useRef(onFaces)
+  const presenceCbRef = useRef(onPresence)
+  const presentRef = useRef(null)
+  const emptyFramesRef = useRef(0)
+
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState(null)
+  const [statusText, setStatusText] = useState('Preparing…')
+  const [retryCount, setRetryCount] = useState(0)
+
+  useEffect(() => { callbackRef.current = onFaces }, [onFaces])
+  useEffect(() => { presenceCbRef.current = onPresence }, [onPresence])
+
+  // Draw overlay for detect mode (bounding boxes)
+  const drawDetectOverlay = useCallback((faces, vw, vh, ctx) => {
+    ctx.strokeStyle = 'rgba(34, 197, 94, 0.8)'
+    ctx.lineWidth = 2
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.9)'
+
+    for (const f of faces) {
+      // Bounding box
+      ctx.strokeRect(f.x, f.y, f.width, f.height)
+
+      // Keypoints
+      for (const key of Object.keys(f.keypoints)) {
+        const kp = f.keypoints[key]
+        ctx.beginPath()
+        ctx.arc(kp.x * vw, kp.y * vh, 4, 0, 2 * Math.PI)
+        ctx.fill()
+      }
+    }
+  }, [])
+
+  // Draw overlay for landmarks mode (face mesh)
+  const drawLandmarksOverlay = useCallback((faces, vw, vh, ctx) => {
+    for (const f of faces) {
+      const pts = f.landmarks
+
+      function drawPath(indices, color) {
+        ctx.strokeStyle = color
+        ctx.lineWidth = 1.5
+        ctx.beginPath()
+        for (let i = 0; i < indices.length; i++) {
+          const p = pts[indices[i]]
+          if (!p) continue
+          if (i === 0) ctx.moveTo(p.x * vw, p.y * vh)
+          else ctx.lineTo(p.x * vw, p.y * vh)
+        }
+        ctx.stroke()
+      }
+
+      drawPath(FACE_OVAL, 'rgba(168, 162, 158, 0.5)')
+      drawPath(LEFT_EYE, 'rgba(71, 85, 105, 0.8)')
+      drawPath(RIGHT_EYE, 'rgba(71, 85, 105, 0.8)')
+      drawPath(LIPS_OUTER, 'rgba(244, 63, 94, 0.7)')
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function init() {
+      setStatus('loading')
+      setError(null)
+
+      try {
+        const startFn = mode === 'landmarks' ? face.landmarks : face.detect
+        const det = await startFn({
+          camera, maxFaces, minConfidence,
+          onProgress: (text) => { if (!cancelled) setStatusText(text) },
+        })
+
+        if (cancelled) { det.stop(); return }
+
+        detectorRef.current = det
+        const videoEl = det.video
+        videoEl.style.width = '100%'
+        videoEl.style.height = '100%'
+        videoEl.style.objectFit = 'cover'
+        videoEl.style.display = 'block'
+        videoRef.current = videoEl
+
+        if (containerRef.current) {
+          const wrapper = containerRef.current.querySelector('[data-face-video]')
+          if (wrapper) { wrapper.innerHTML = ''; wrapper.appendChild(videoEl) }
+        }
+
+        setStatus('ready')
+
+        det.onResult((result) => {
+          if (cancelled) return
+          if (result.faces.length > 0) {
+            emptyFramesRef.current = 0
+            if (presentRef.current !== true) { presentRef.current = true; if (presenceCbRef.current) presenceCbRef.current(true) }
+            if (callbackRef.current) callbackRef.current(result.faces)
+          } else {
+            emptyFramesRef.current += 1
+            // fire absence once after a short gap (≈6 frames) so a single dropped frame doesn't flicker
+            if (emptyFramesRef.current >= 6 && presentRef.current !== false) {
+              presentRef.current = false
+              if (presenceCbRef.current) presenceCbRef.current(false)
+            }
+          }
+          if (overlay && canvasRef.current && videoRef.current) {
+            const vw = videoRef.current.videoWidth
+            const vh = videoRef.current.videoHeight
+            const canvas = canvasRef.current
+            if (canvas.width !== vw) canvas.width = vw
+            if (canvas.height !== vh) canvas.height = vh
+            const ctx = canvas.getContext('2d')
+            ctx.clearRect(0, 0, vw, vh)
+            if (mode === 'landmarks') drawLandmarksOverlay(result.faces, vw, vh, ctx)
+            else drawDetectOverlay(result.faces, vw, vh, ctx)
+          }
+        })
+      } catch (err) {
+        if (cancelled) return
+        console.error('[FaceCamera] init error:', err)
+        setStatus('error')
+        setError(err.message || 'Failed to start face detection')
+      }
+    }
+
+    init()
+    return () => {
+      cancelled = true
+      if (detectorRef.current) { detectorRef.current.stop(); detectorRef.current = null }
+    }
+  }, [mode, camera, maxFaces, minConfidence, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const shouldMirror = mirrored && camera === 'front'
+
+  const containerStyle = {
+    position: 'relative', width: '100%', height: '300px',
+    borderRadius: '12px', overflow: 'hidden', backgroundColor: '#111',
+    ...style,
+  }
+
+  const mediaStyle = {
+    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+    transform: shouldMirror ? 'scaleX(-1)' : 'none',
+  }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      <div data-face-video style={mediaStyle} />
+      {overlay && (
+        <canvas ref={canvasRef} style={{ ...mediaStyle, pointerEvents: 'none', objectFit: 'cover' }} />
+      )}
+      {status === 'loading' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.7)', color: '#fff', gap: '12px', zIndex: 10,
+        }}>
+          <div style={{
+            width: '32px', height: '32px', border: '3px solid rgba(255,255,255,0.3)',
+            borderTopColor: '#fff', borderRadius: '50%',
+            animation: 'face-spin 0.8s linear infinite',
+          }} />
+          <span style={{ fontSize: '14px', opacity: 0.9 }}>{deviceProgressText(statusText)}</span>
+          <style>{`@keyframes face-spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
+      {status === 'error' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff', padding: '20px',
+          textAlign: 'center', zIndex: 10,
+        }}>
+          <span style={{ fontSize: '24px', marginBottom: '8px' }}>&#128247;</span>
+          <span style={{ fontSize: '14px', opacity: 0.9, marginBottom: '16px' }}>{deviceFailureText(error)}</span>
+          <button
+            onClick={() => setRetryCount((c) => c + 1)}
+            style={{
+              padding: '8px 20px', borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              backgroundColor: 'rgba(255,255,255,0.15)', color: '#fff',
+              fontSize: '14px', cursor: 'pointer',
+            }}
+          >{deviceWords().retry}</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/GameCanvas.jsx =====
+
+/**
+ * GameCanvas — React bridge for Phaser games.
+ * Manages Phaser.Game lifecycle (create on mount, destroy on unmount),
+ * handles loading/error states, and bridges events via EventBus.
+ *
+ * Play-check contract (games track): like GameCanvas3D, the bridge publishes
+ * window.__whackaPlayCheck = { ready, start(), state(), input(action), stats(), kind: '2d' }
+ * so the platform's delivery check can PLAY a 2D game after done(). It is the
+ * check's, not a way into the game: game code never calls it (React and the
+ * scenes talk through EventBus or a scene kept from onSceneReady). The game declares its run
+ * through the same conventions the game skill teaches — the play scene's
+ * startRun() (idempotent: begin/restart a run) and EventBus 'score-update' /
+ * 'game-over' — and the bridge derives the rest: state().running turns true
+ * once startRun() ran, a score arrived, the scene set changed, or the scene
+ * set a registry 'running' flag; state().declared tells the play-check whether
+ * the game exposed a run at all (undeclared 2D games are never judged as
+ * "not started", only for crashes and a stuck frame loop).
+ */
+
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createGame, EventBus } from '../lib/game'
+import { installSceneHelpers } from '../lib/game/helpers'
+import { sound } from '../lib/sound'
+
+// ── Play-check contract ──────────────────────────────────────────────────────
+// The platform's play-check (src/lib/preview/play-check.ts) drives start() +
+// input() and reads state() + stats() — the same shape GameCanvas3D publishes.
+// Keys are dispatched on window (Phaser's KeyboardManager listens there);
+// taps are real mouse events on the canvas (Phaser's MouseManager listens on
+// the canvas, and a tap is what most 2D title screens start on).
+const KEYS = {
+  jump: [{ key: ' ', code: 'Space', keyCode: 32 }, { key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 }],
+  fire: [{ key: ' ', code: 'Space', keyCode: 32 }, { key: 'Enter', code: 'Enter', keyCode: 13 }],
+  left: [{ key: 'ArrowLeft', code: 'ArrowLeft', keyCode: 37 }, { key: 'a', code: 'KeyA', keyCode: 65 }],
+  right: [{ key: 'ArrowRight', code: 'ArrowRight', keyCode: 39 }, { key: 'd', code: 'KeyD', keyCode: 68 }],
+  up: [{ key: 'ArrowUp', code: 'ArrowUp', keyCode: 38 }, { key: 'w', code: 'KeyW', keyCode: 87 }],
+  down: [{ key: 'ArrowDown', code: 'ArrowDown', keyCode: 40 }, { key: 's', code: 'KeyS', keyCode: 83 }],
+  dash: [{ key: 'Shift', code: 'ShiftLeft', keyCode: 16 }],
+}
+const START_BUTTON_RE = /\b(start|play|go|begin|restart|retry|again|tap)\b|ابدأ|إبدأ|ابدا|بدء|العب|إلعب|العَب|انطلق|جرب|jouer|jugar|começar|iniciar/i
+
+// The bus's listeners at one moment, per event.
+function busSnapshot() {
+  const snap = new Map()
+  for (const name of EventBus.eventNames()) snap.set(name, new Set(EventBus.listeners(name)))
+  return snap
+}
+// A canvas takes away the listeners added while it lived (its scenes', its own) and leaves the
+// app's. React StrictMode (the editor preview) mounts a canvas twice; a full wipe there removed
+// the 'game-start' / 'score-update' listeners the app registered before its canvas mounted, and
+// the start screen never left in the preview.
+function removeListenersSince(snap) {
+  for (const name of EventBus.eventNames()) {
+    const kept = snap.get(name)
+    for (const fn of EventBus.listeners(name)) if (!kept || !kept.has(fn)) EventBus.off(name, fn)
+  }
+}
+
+function installPlayContract(game, container) {
+  let frames = 0
+  let t = 0
+  let started = false
+  let score = 0
+  let gameOver = false
+  let initialScenes = null
+  const canvas = () => game.canvas || container.querySelector('canvas')
+
+  const activeScenes = () => { try { return game.scene.getScenes(true) } catch { return [] } }
+  const sceneKeys = () => activeScenes().map((s) => s.scene.key).sort().join(',')
+  const declared = () => activeScenes().some((s) => typeof s.startRun === 'function' || (s.registry && s.registry.has && s.registry.has('running')))
+
+  const onStep = (_time, delta) => {
+    frames++
+    t += Math.min(0.05, Math.max(0, (delta || 0) / 1000))
+    if (initialScenes === null && frames > 2) initialScenes = sceneKeys()
+  }
+  game.events.on('step', onStep)
+  const onScore = (v) => { const n = typeof v === 'number' ? v : Number(v && v.score) || 0; if (n > score) started = true; score = n; if (n > 0) started = true }
+  const onOver = () => { gameOver = true; started = true }
+  const onStart = () => { started = true; gameOver = false }
+  EventBus.on('score-update', onScore)
+  EventBus.on('game-over', onOver)
+  EventBus.on('game-start', onStart)
+
+  const fireKey = (spec, type) => {
+    const ev = new KeyboardEvent(type, { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, bubbles: true, cancelable: true })
+    window.dispatchEvent(ev)
+    const c = canvas(); if (c) c.dispatchEvent(new KeyboardEvent(type, { key: spec.key, code: spec.code, keyCode: spec.keyCode, which: spec.keyCode, bubbles: true, cancelable: true }))
+  }
+  const press = (action) => {
+    const specs = KEYS[action]; if (!specs) return
+    for (const s of specs) fireKey(s, 'keydown')
+    setTimeout(() => { for (const s of specs) fireKey(s, 'keyup') }, 90)
+  }
+  const tapCanvas = (fx = 0.5, fy = 0.5) => {
+    const c = canvas(); if (!c) return
+    const r = c.getBoundingClientRect()
+    const x = r.left + r.width * fx; const y = r.top + r.height * fy
+    const init = { clientX: x, clientY: y, screenX: x, screenY: y, button: 0, buttons: 1, bubbles: true, cancelable: true, view: window }
+    c.dispatchEvent(new MouseEvent('mousedown', init))
+    c.dispatchEvent(new MouseEvent('mouseup', { ...init, buttons: 0 }))
+    c.dispatchEvent(new MouseEvent('click', { ...init, buttons: 0 }))
+  }
+  const clickStartButton = () => {
+    const btns = Array.from(document.querySelectorAll('button, [role="button"]'))
+    const hit = btns.find((b) => b.offsetParent !== null && START_BUTTON_RE.test((b.textContent || '').trim()))
+    if (hit) { try { hit.click() } catch { /* ignore */ } return true }
+    return false
+  }
+
+  const api = {
+    ready: false,
+    kind: '2d',
+    start() {
+      try { if (game.sound && typeof game.sound.unlock === 'function') game.sound.unlock() } catch { /* no audio */ }
+      let ran = false
+      for (const s of activeScenes()) {
+        if (typeof s.startRun === 'function') { try { s.startRun(); ran = true; started = true } catch (err) { setTimeout(() => { throw err }, 0) } }
+      }
+      EventBus.emit('game-start')
+      if (!ran) clickStartButton()
+      tapCanvas()
+      press('jump')
+    },
+    state() {
+      const keys = sceneKeys()
+      const sceneChanged = initialScenes !== null && keys !== initialScenes
+      const reg = game.registry
+      const regRunning = reg && reg.has && reg.has('running') ? !!reg.get('running') : undefined
+      const regScore = reg && reg.has && reg.has('score') ? Number(reg.get('score')) || 0 : undefined
+      const regOver = reg && reg.has && reg.has('gameOver') ? !!reg.get('gameOver') : undefined
+      const running = regRunning !== undefined ? regRunning : (started || sceneChanged) && !gameOver
+      return { running, score: regScore !== undefined ? Math.max(regScore, score) : score, gameOver: regOver !== undefined ? regOver : gameOver, timeSec: t, frames, kind: '2d', declared: declared(), scenes: keys }
+    },
+    input(action) {
+      if (action === 'tap') { tapCanvas(); return }
+      const m = /^(hold|release):(\w+)$/.exec(action)
+      if (m) { const specs = KEYS[m[2]] || []; for (const s of specs) fireKey(s, m[1] === 'hold' ? 'keydown' : 'keyup'); return }
+      press(action)
+    },
+    // Read-only geometry of the pictures on screen, for the delivery check (games review 12, step 3a): for each ordinary
+    // one-frame image in an active scene, where its whole picture lands on the page in CSS pixels, how its on-screen
+    // proportions compare with the picture's own, and what it does there. Facts only: nothing is changed or judged here.
+    displayFacts() {
+      const c = canvas()
+      if (!c) return null
+      const box = c.getBoundingClientRect()
+      const cssX = box.width / (c.width || 1), cssY = box.height / (c.height || 1)
+      const out = { viewport: { w: window.innerWidth, h: window.innerHeight }, canvas: { left: box.left, top: box.top, w: box.width, h: box.height }, images: [], unsupported: [] }
+      const opaque = {}
+      const isOpaque = (tex) => {
+        const key = tex.key
+        if (key in opaque) return opaque[key]
+        let v = null
+        try {
+          const src = tex.getSourceImage()
+          const k = document.createElement('canvas'); k.width = 24; k.height = 24
+          const x = k.getContext('2d'); x.drawImage(src, 0, 0, 24, 24)
+          const d = x.getImageData(0, 0, 24, 24).data
+          v = true
+          for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { v = false; break }
+        } catch { v = null }
+        opaque[key] = v
+        return v
+      }
+      for (const s of activeScenes()) {
+        const key = s.scene.key
+        const cams = (s.cameras && s.cameras.cameras) || []
+        const cam = s.cameras && s.cameras.main
+        if (!cam) continue
+        if (cams.length > 1 || cam.rotation) { out.unsupported.push({ scene: key, why: cams.length > 1 ? 'several cameras' : 'rotated camera' }); continue }
+        const zx = cam.zoomX || cam.zoom || 1, zy = cam.zoomY || cam.zoom || 1
+        const ox = cam.width * cam.originX, oy = cam.height * cam.originY
+        // render order: the display list sorted by depth, as Phaser draws it
+        const list = ((s.sys.displayList && s.sys.displayList.list) || []).slice()
+        const order = list.map((o, i) => [o, i]).sort((a, b) => (a[0].depth || 0) - (b[0].depth || 0) || a[1] - b[1]).map((p) => p[0])
+        const shown = order.filter((o) => o.visible && (o.alpha === undefined || o.alpha > 0.05))
+        shown.forEach((o, rank) => {
+          if (o.type !== 'Image' && o.type !== 'Sprite') return
+          const tex = o.texture
+          if (!tex || !o.frame || (tex.frameTotal || 0) > 2) return
+          let m
+          try { m = o.getWorldTransformMatrix() } catch { return }
+          if (Math.abs(m.b) > 1e-6 || Math.abs(m.c) > 1e-6) { out.unsupported.push({ scene: key, key: tex.key, why: 'rotated or skewed' }); return }
+          const sx = Math.abs(m.a), sy = Math.abs(m.d)
+          const w = o.width, h = o.height
+          if (!w || !h || !sx || !sy) return
+          let top = o
+          while (top.parentContainer) top = top.parentContainer
+          const sfx = top.scrollFactorX === undefined ? 1 : top.scrollFactorX, sfy = top.scrollFactorY === undefined ? 1 : top.scrollFactorY
+          // the whole picture's corners in world space, then through the camera and the canvas's CSS size
+          const x0 = m.tx + m.a * (-o.displayOriginX), y0 = m.ty + m.d * (-o.displayOriginY)
+          const x1 = x0 + m.a * w, y1 = y0 + m.d * h
+          const sxPage = (wx) => box.left + (cam.x + ox + zx * (wx - cam.scrollX * sfx - ox)) * cssX
+          const syPage = (wy) => box.top + (cam.y + oy + zy * (wy - cam.scrollY * sfy - oy)) * cssY
+          const L = Math.min(sxPage(x0), sxPage(x1)), R = Math.max(sxPage(x0), sxPage(x1))
+          const T = Math.min(syPage(y0), syPage(y1)), B = Math.max(syPage(y0), syPage(y1))
+          let alpha = o.alpha === undefined ? 1 : o.alpha
+          for (let p = o.parentContainer; p; p = p.parentContainer) alpha *= p.alpha === undefined ? 1 : p.alpha
+          out.images.push({
+            scene: key, key: tex.key, rank, behindAll: rank === 0,
+            ratio: (sx * zx * cssX) / (sy * zy * cssY),
+            page: { left: L, top: T, right: R, bottom: B },
+            interactive: !!(o.input && o.input.enabled), body: !!o.body, blend: o.blendMode || 0, alpha,
+            scroll: [sfx, sfy], opaque: isOpaque(tex), source: [o.frame.realWidth || w, o.frame.realHeight || h],
+          })
+        })
+      }
+      return out
+    },
+    stats() {
+      const c = canvas()
+      let objects = 0
+      for (const s of activeScenes()) { try { objects += (s.sys.displayList && s.sys.displayList.length) || 0 } catch { /* ignore */ } }
+      const fps = game.loop ? Math.round(game.loop.actualFps || 0) : 0
+      return { fps, frames, objects, width: c ? c.width : 0, height: c ? c.height : 0, kind: '2d' }
+    },
+    destroy() {
+      try { game.events.off('step', onStep) } catch { /* ignore */ }
+      EventBus.off('score-update', onScore); EventBus.off('game-over', onOver); EventBus.off('game-start', onStart)
+      if (window.__whackaPlayCheck === api) delete window.__whackaPlayCheck
+    },
+  }
+  const markReady = () => { api.ready = true }
+  if (game.isBooted) markReady(); else game.events.once('ready', markReady)
+  EventBus.once('scene-ready', markReady)
+  window.__whackaPlayCheck = api
+  return api
+}
+
+/**
+ * @param {object} props
+ * @param {object} [props.config={}] - Phaser GameConfig (scene, physics, backgroundColor, etc.)
+ * @param {function} [props.onSceneReady] - Called with the active Phaser.Scene when it emits 'scene-ready'
+ * @param {string} [props.className] - CSS class for the outer container
+ * @param {object} [props.style] - Inline styles for the outer container
+ * @param {'inline'|'fullscreen'} [props.mode='inline'] - 'fullscreen' makes the canvas cover the whole viewport (position: fixed). React HUD components should use position: fixed with z-index >= 10 to sit above.
+ */
+export default function GameCanvas({
+  config = {},
+  onSceneReady,
+  className = '',
+  style = {},
+  mode = 'inline',
+}) {
+  const containerRef = useRef(null)
+  const gameRef = useRef(null)
+  const callbackRef = useRef(onSceneReady)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => { callbackRef.current = onSceneReady }, [onSceneReady])
+
+  useLayoutEffect(() => {
+    let cancelled = false
+    const el = containerRef.current
+    if (!el) return
+    const appListeners = busSnapshot()
+    const releaseSound = sound.claim() // this canvas's music and pending sounds end with it (games item 10)
+
+    let api = null
+    try {
+      installSceneHelpers()
+      const game = createGame(el, config)
+      gameRef.current = game
+
+      const handleSceneReady = (scene) => {
+        if (cancelled) return
+        setLoading(false)
+        if (callbackRef.current) callbackRef.current(scene)
+      }
+
+      EventBus.on('scene-ready', handleSceneReady)
+
+      game.events.once('ready', () => {
+        if (!cancelled) setLoading(false)
+      })
+
+      api = installPlayContract(game, el)
+    } catch (err) {
+      if (!cancelled) {
+        console.error('[GameCanvas] init error:', err)
+        setError(err.message || 'Failed to start game')
+        setLoading(false)
+      }
+    }
+
+    return () => {
+      cancelled = true
+      if (api) api.destroy()
+      removeListenersSince(appListeners)
+      if (gameRef.current) {
+        gameRef.current.destroy(true)
+        gameRef.current = null
+      }
+      releaseSound()
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const containerStyle = mode === 'fullscreen'
+    ? {
+        position: 'fixed',
+        inset: 0,
+        overflow: 'hidden',
+        backgroundColor: '#000',
+        touchAction: 'none',
+        zIndex: 0,
+        ...style,
+      }
+    : {
+        position: 'relative',
+        width: '100%',
+        height: '100%',
+        overflow: 'hidden',
+        backgroundColor: '#000',
+        touchAction: 'none',
+        ...style,
+      }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      {loading && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff', zIndex: 10,
+        }}>
+          <div style={{
+            width: 32, height: 32, border: '3px solid rgba(255,255,255,0.3)',
+            borderTopColor: '#fff', borderRadius: '50%',
+            animation: 'gc-spin 0.8s linear infinite',
+          }} />
+          <style>{`@keyframes gc-spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
+      {error && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff',
+          padding: 20, textAlign: 'center', zIndex: 10,
+        }}>
+          <span style={{ fontSize: 24, marginBottom: 8 }}>&#127918;</span>
+          <span style={{ fontSize: 14, opacity: 0.9 }}>{error}</span>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/GameCanvas3D.jsx =====
+
+/**
+ * GameCanvas3D — React bridge for Three.js games (platform component, read-only).
+ *
+ *   import GameCanvas3D from '../components/GameCanvas3D'
+ *   import { setup } from '../game/Game'
+ *   <GameCanvas3D setup={setup} touchControls={{ joystick: true, buttons: [{ action: 'jump', label: 'JUMP' }] }} onFrame={setHud}>
+ *     <Hud ... />            // React HUD on top of the canvas (pointer-events: none; give buttons pointer-events-auto)
+ *   </GameCanvas3D>
+ *
+ * setup(ctx) runs once on mount and returns the game object. ctx:
+ *   { THREE, renderer, canvas, input, size: { width, height, aspect, dpr }, isTouch, safeArea }
+ * The game object:
+ *   scene, camera                      rendered every frame
+ *   update(dt, t)                      dt in seconds (clamped to 50 ms), t seconds since mount; read ctx.input here
+ *   resize?({ width, height, aspect })  called on resize/rotation — re-frame the camera (frameShortAxis)
+ *   start?()                           begin a run; call it from your own tap-to-start, the play-check calls it too
+ *   state?() → { running, score, gameOver, ... }   what the HUD shows; the play-check reads it
+ *   dispose?()                         extra cleanup (the bridge disposes the renderer + scene tree)
+ *
+ * The bridge owns: WebGLRenderer (antialias, DPR ≤ 2, fills its container), the rAF loop (paused while the tab is
+ * hidden), resize/rotation, input.endFrame() after every update, error surfacing, and the play-check contract
+ * window.__whackaPlayCheck = { ready, start(), state(), input(action), stats() } (the delivery check's; game code never calls it).
+ */
+
+import { useEffect, useRef, useState } from 'react'
+import * as THREE from 'three'
+import { createInput } from '../lib/game3d/input'
+import { disposeTree, sfx } from '../lib/game3d'
+import { sound } from '../lib/sound'
+import { isRtlLang, resolveFaceLang } from '../lib/_lang.js'
+import TouchControls from './TouchControls'
+
+const DPR_CAP = 2
+const MAX_DT = 0.05
+const FRAME_CB_HZ = 12
+
+// What a player reads when the device cannot open 3D at all, in place of the renderer's own error.
+const NO_3D_WORDS = {
+  en: { title: "This game can't run on this device", detail: 'Try another phone or computer.' },
+  ar: { title: 'لا يمكن تشغيل هذه اللعبة على هذا الجهاز', detail: 'جرّب هاتفًا أو كمبيوترًا آخر.' },
+  pt: { title: 'Este jogo não roda neste dispositivo', detail: 'Tente outro celular ou computador.' },
+  es: { title: 'Este juego no funciona en este dispositivo', detail: 'Prueba con otro celular o computadora.' },
+}
+// The title over any other error (its detail is the error itself, for the owner).
+const GAME_ERROR_TITLE = { en: 'The game hit an error', ar: 'حدث خطأ في اللعبة', pt: 'O jogo encontrou um erro', es: 'El juego tuvo un error' }
+
+function readSafeArea() {
+  try {
+    const cs = getComputedStyle(document.documentElement)
+    const px = (v) => parseFloat(cs.getPropertyValue(v)) || 0
+    return { top: px('--sat'), bottom: px('--sab'), left: px('--sal'), right: px('--sar') }
+  } catch { return { top: 0, bottom: 0, left: 0, right: 0 } }
+}
+
+export default function GameCanvas3D({
+  setup,
+  mode = 'fullscreen',
+  touchControls = null,
+  onFrame,
+  onReady,
+  className = '',
+  style = {},
+  children,
+}) {
+  const containerRef = useRef(null)
+  const canvasRef = useRef(null)
+  const inputRef = useRef(null)
+  const onFrameRef = useRef(onFrame)
+  const onReadyRef = useRef(onReady)
+  const [error, setError] = useState(null)
+  const [no3dLang, setNo3dLang] = useState(null)
+  const [inputReady, setInputReady] = useState(false)
+
+  useEffect(() => { onFrameRef.current = onFrame }, [onFrame])
+  useEffect(() => { onReadyRef.current = onReady }, [onReady])
+
+  useEffect(() => {
+    const container = containerRef.current
+    const canvas = canvasRef.current
+    if (!container || !canvas || typeof setup !== 'function') return
+    const releaseSound = sound.claim() // this canvas's music and pending sounds end with it (games item 10)
+
+    let renderer = null
+    let game = null
+    let raf = 0
+    let last = performance.now()
+    let t = 0
+    let hidden = document.hidden
+    let stopped = false
+    let frames = 0
+    let fps = 0
+    let fpsFrames = 0
+    let fpsT = performance.now()
+    let lastCb = 0
+    const input = createInput(canvas)
+    inputRef.current = input
+    setInputReady(true)
+
+    const fail = (err, where) => {
+      if (stopped) return
+      stopped = true
+      cancelAnimationFrame(raf)
+      console.error(`[GameCanvas3D] ${where} error:`, err)
+      setError((err && err.message) || `Game ${where} failed`)
+      // Re-throw out of band so the platform's error hook sees a real
+      // uncaught error (the boot/play-check judges those), not a swallowed one.
+      setTimeout(() => { throw err }, 0)
+    }
+
+    const size = () => {
+      const r = container.getBoundingClientRect()
+      const width = Math.max(1, Math.round(r.width || window.innerWidth))
+      const height = Math.max(1, Math.round(r.height || window.innerHeight))
+      return { width, height, aspect: width / height, dpr: Math.min(window.devicePixelRatio || 1, DPR_CAP) }
+    }
+
+    const applySize = () => {
+      if (!renderer) return
+      const s = size()
+      renderer.setPixelRatio(s.dpr)
+      renderer.setSize(s.width, s.height, true)
+      if (game) {
+        if (typeof game.resize === 'function') {
+          try { game.resize(s) } catch (err) { fail(err, 'resize') }
+        } else if (game.camera) {
+          if (game.camera.isPerspectiveCamera) { game.camera.aspect = s.aspect; game.camera.updateProjectionMatrix() }
+        }
+      }
+    }
+
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' })
+      renderer.outputColorSpace = THREE.SRGBColorSpace
+      const s = size()
+      renderer.setPixelRatio(s.dpr)
+      renderer.setSize(s.width, s.height, true)
+      game = setup({ THREE, renderer, canvas, input, size: s, isTouch: input.isTouch, safeArea: readSafeArea() }) || {}
+      if (!game.scene || !game.camera) throw new Error('setup() must return { scene, camera, update }')
+      applySize()
+    } catch (err) {
+      // No renderer = the device could not open 3D: its limit, not the game's bug. It is still reported.
+      if (!renderer) setNo3dLang(resolveFaceLang())
+      fail(err, 'setup')
+      return () => { input.destroy(); if (renderer) renderer.dispose(); releaseSound() }
+    }
+
+    // Play-check / automation contract. Keep the shape stable: the platform's
+    // play-check drives start() + input() and reads state() + stats().
+    const api = {
+      ready: true,
+      start() {
+        try { sfx.unlock() } catch { /* no audio */ }
+        if (game && typeof game.start === 'function') game.start()
+      },
+      state() {
+        const s = game && typeof game.state === 'function' ? (game.state() || {}) : {}
+        return { running: false, score: 0, gameOver: false, ...s, timeSec: t, frames }
+      },
+      input(action) {
+        if (!input) return
+        if (action === 'tap') { input.tapped = true; return }
+        const m = /^(hold|release):(\w+)$/.exec(action)
+        if (m) { input.press(m[2], m[1] === 'hold'); return }
+        input.tap(action)
+      },
+      stats() {
+        const info = renderer ? renderer.info.render : { triangles: 0, calls: 0 }
+        return { fps, frames, triangles: info.triangles, calls: info.calls, width: canvas.width, height: canvas.height }
+      },
+    }
+    window.__whackaPlayCheck = api
+
+    const loop = (now) => {
+      if (stopped) return
+      raf = requestAnimationFrame(loop)
+      if (hidden) { last = now; return }
+      const dt = Math.min(MAX_DT, Math.max(0, (now - last) / 1000))
+      last = now
+      t += dt
+      try {
+        game.update(dt, t)
+        input.endFrame()
+        renderer.render(game.scene, game.camera)
+      } catch (err) {
+        fail(err, 'update')
+        return
+      }
+      frames++
+      fpsFrames++
+      if (now - fpsT >= 1000) { fps = Math.round((fpsFrames * 1000) / (now - fpsT)); fpsFrames = 0; fpsT = now }
+      if (onFrameRef.current && now - lastCb >= 1000 / FRAME_CB_HZ) {
+        lastCb = now
+        try { onFrameRef.current(api.state()) } catch (err) { console.error('[GameCanvas3D] onFrame error:', err) }
+      }
+    }
+
+    const onVis = () => { hidden = document.hidden; last = performance.now() }
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => applySize()) : null
+    if (ro) ro.observe(container)
+    window.addEventListener('resize', applySize)
+    window.addEventListener('orientationchange', applySize)
+    document.addEventListener('visibilitychange', onVis)
+
+    if (onReadyRef.current) { try { onReadyRef.current(game, api) } catch (err) { console.error('[GameCanvas3D] onReady error:', err) } }
+    raf = requestAnimationFrame(loop)
+
+    return () => {
+      stopped = true
+      cancelAnimationFrame(raf)
+      if (ro) ro.disconnect()
+      window.removeEventListener('resize', applySize)
+      window.removeEventListener('orientationchange', applySize)
+      document.removeEventListener('visibilitychange', onVis)
+      if (window.__whackaPlayCheck === api) delete window.__whackaPlayCheck
+      try { if (game && typeof game.dispose === 'function') game.dispose() } catch { /* ignore */ }
+      try { if (game && game.scene) disposeTree(game.scene) } catch { /* ignore */ }
+      input.destroy()
+      inputRef.current = null
+      if (renderer) renderer.dispose()
+      releaseSound()
+    }
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const containerStyle = mode === 'fullscreen'
+    ? { position: 'fixed', inset: 0, overflow: 'hidden', backgroundColor: '#000', touchAction: 'none', zIndex: 0, ...style }
+    : { position: 'relative', width: '100%', height: '100%', overflow: 'hidden', backgroundColor: '#000', touchAction: 'none', ...style }
+  const words = no3dLang ? NO_3D_WORDS[no3dLang] : { title: GAME_ERROR_TITLE[resolveFaceLang()] || GAME_ERROR_TITLE.en, detail: error }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      <canvas ref={canvasRef} style={{ display: 'block', width: '100%', height: '100%', touchAction: 'none' }} />
+      <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 10 }}>
+        {children}
+      </div>
+      {inputReady && touchControls && inputRef.current && (
+        <TouchControls input={inputRef.current} {...(typeof touchControls === 'object' ? touchControls : {})} />
+      )}
+      {error && (
+        <div dir={isRtlLang(no3dLang) ? 'rtl' : undefined} style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', background: no3dLang ? '#000' : 'rgba(0,0,0,.85)', padding: 24, textAlign: 'center', fontFamily: 'system-ui, sans-serif', zIndex: 20 }}>
+          <div>
+            <div style={{ fontSize: 15, fontWeight: 600 }}>{words.title}</div>
+            <div style={{ fontSize: 12, opacity: .7, marginTop: 8, wordBreak: 'break-word' }}>{words.detail}</div>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/GateLock.jsx =====
+
+/**
+ * GateLock — the lock screen shown by a PRIVATE published app before any content
+ * renders. Platform-injected (not app code): the app boots into this when the
+ * server says it's gated and this device isn't unlocked. Self-contained inline
+ * styles + the app's own theme color, so it never depends on the app's CSS.
+ *
+ * The real enforcement is server-side (withRuntimeGuard); this is the UX. On a
+ * correct code we store the device pass and reload into a clean app boot.
+ *
+ * L2 pass (2026-09-27): a failed attempt is told apart by what the server (or
+ * the network) said — a wrong code (403), too many tries (429), no answer at
+ * all (TIMEOUT / NETWORK: no status) and anything else — instead of every
+ * failure reading "Wrong code" to someone whose code was right.
+ */
+
+import React, { useState } from 'react'
+import { submitGateCode } from '../lib/_gate'
+import { resolveFaceLang, isRtlLang } from '../lib/_lang.js'
+
+// Every edition (ar, en, pt, es). Which one shows is decided when the lock MOUNTS (2026-09-28,
+// same cascade as every other platform face) — it used to be decided when this
+// module was evaluated, i.e. before anything could have set <html dir/lang>,
+// so every private app's lock screen followed the device language alone.
+const STRINGS = {
+  ar: {
+    private: 'تطبيق خاص',
+    title: 'هذا التطبيق خاص',
+    desc: 'أدخل رمز الدخول للمتابعة',
+    placeholder: 'رمز الدخول',
+    enter: 'دخول',
+    wrong: 'رمز غير صحيح. حاول مرة أخرى.',
+    tooMany: 'محاولات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.',
+    offline: 'تعذّر الوصول إلى الخادم. تحقّق من اتصالك بالإنترنت.',
+    failed: 'حدث خطأ ما. حاول مرة أخرى.',
+    welcome: 'أهلاً بك',
+    remembered: 'سنتذكّر هذا الجهاز.',
+    opening: 'جارٍ الفتح…',
+    hint: 'لا تملك رمزًا؟ اسأل المالك.',
+    stealthTitle: 'تطبيق خاص',
+  },
+  en: {
+    private: 'Private',
+    title: 'This app is private',
+    desc: 'Enter your access code',
+    placeholder: 'Access code',
+    enter: 'Enter',
+    wrong: 'Wrong code. Try again.',
+    tooMany: 'Too many tries. Wait a minute and try again.',
+    offline: "Can't reach the server. Check your connection.",
+    failed: 'Something went wrong. Try again.',
+    welcome: "You're in",
+    remembered: "We'll remember this device.",
+    opening: 'Opening…',
+    hint: 'Need a code? Ask the owner.',
+    stealthTitle: 'Private app',
+  },
+  pt: {
+    private: 'Privado',
+    title: 'Este app é privado',
+    desc: 'Digite seu código de acesso',
+    placeholder: 'Código de acesso',
+    enter: 'Entrar',
+    wrong: 'Código errado. Tente de novo.',
+    tooMany: 'Muitas tentativas. Espere um minuto e tente de novo.',
+    offline: 'Não foi possível conectar ao servidor. Verifique sua conexão.',
+    failed: 'Algo deu errado. Tente de novo.',
+    welcome: 'Você entrou',
+    remembered: 'Vamos lembrar deste dispositivo.',
+    opening: 'Abrindo…',
+    hint: 'Precisa de um código? Peça ao dono.',
+    stealthTitle: 'App privado',
+  },
+  es: {
+    private: 'Privada',
+    title: 'Esta app es privada',
+    desc: 'Escribe tu código de acceso',
+    placeholder: 'Código de acceso',
+    enter: 'Entrar',
+    wrong: 'Código incorrecto. Inténtalo de nuevo.',
+    tooMany: 'Demasiados intentos. Espera un minuto e inténtalo de nuevo.',
+    offline: 'No se puede conectar con el servidor. Revisa tu conexión.',
+    failed: 'Algo salió mal. Inténtalo de nuevo.',
+    welcome: 'Ya entraste',
+    remembered: 'Recordaremos este dispositivo.',
+    opening: 'Abriendo…',
+    hint: '¿Necesitas un código? Pídeselo al dueño.',
+    stealthTitle: 'App privada',
+  },
+}
+
+// Which message a failed submitGateCode() result gets. Exported for the
+// contract test; pure.
+export function gateFailureKey(r) {
+  if (!r) return 'failed'
+  if (r.status === 403 || r.code === 'INVALID_CODE' || r.code === 'FORBIDDEN') return 'wrong'
+  if (r.status === 429 || r.code === 'RATE_LIMITED' || r.code === 'DAILY_LIMIT') return 'tooMany'
+  if (!r.status && (r.code === 'TIMEOUT' || r.code === 'NETWORK')) return 'offline'
+  return 'failed'
+}
+
+export default function GateLock({ status = {} }) {
+  // Fixed at mount: nothing flips <html dir/lang> while the lock is up (the
+  // app has not booted).
+  const [lang] = useState(resolveFaceLang)
+  const T = STRINGS[lang] || STRINGS.en
+  const rtl = isRtlLang(lang)
+  const stealth = !!status.stealth
+  const brand = status.themeColor && /^#?[0-9a-fA-F]{3,8}$/.test(status.themeColor)
+    ? (status.themeColor[0] === '#' ? status.themeColor : `#${status.themeColor}`)
+    : '#4F46E5'
+  const dark = '#1c1a17'
+
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [done, setDone] = useState(false)
+  const [err, setErr] = useState('')
+
+  async function submit(e) {
+    e.preventDefault()
+    if (busy || !code.trim()) return
+    setBusy(true)
+    setErr('')
+    let r
+    try { r = await submitGateCode(code.trim()) } catch (ex) { r = { ok: false, code: (ex && ex.code) || 'NETWORK' } }
+    if (r && r.ok) {
+      setDone(true)
+      // Clean reboot: token is stored, gate/status will report unlocked → app.
+      setTimeout(() => window.location.reload(), 650)
+    } else {
+      setErr(T[gateFailureKey(r)])
+      setBusy(false)
+    }
+  }
+
+  const accent = stealth ? dark : brand
+  const wrap = {
+    position: 'fixed', inset: 0, display: 'flex', flexDirection: 'column',
+    alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+    padding: '24px 28px', boxSizing: 'border-box',
+    direction: rtl ? 'rtl' : 'ltr',
+    background: stealth
+      ? '#ffffff'
+      : `radial-gradient(130% 70% at 50% 6%, ${hexA(brand, 0.13)} 0%, #ffffff 62%)`,
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    color: '#1a1613',
+  }
+  const iconBox = {
+    width: 64, height: 64, borderRadius: 17, display: 'grid', placeItems: 'center',
+    marginBottom: 14, color: '#fff', fontWeight: 750, fontSize: 26, overflow: 'hidden',
+    background: accent, boxShadow: `0 12px 26px -10px ${hexA(accent, 0.55)}`,
+  }
+  const input = {
+    width: '100%', maxWidth: 280, height: 50, borderRadius: 13, boxSizing: 'border-box',
+    border: `1.5px solid ${err ? '#dc2626' : '#e7e4dd'}`,
+    background: err ? '#fbe9e9' : '#fff', textAlign: 'center',
+    fontSize: 17, fontWeight: 650, letterSpacing: '0.12em', color: '#1a1613', outline: 'none',
+  }
+  const button = {
+    width: '100%', maxWidth: 280, height: 50, marginTop: 12, border: 'none', borderRadius: 13,
+    background: accent, color: '#fff', fontSize: 15, fontWeight: 680, cursor: 'pointer',
+    opacity: busy ? 0.7 : 1, boxShadow: `0 10px 22px -10px ${hexA(accent, 0.7)}`,
+  }
+
+  if (done) {
+    return (
+      <div style={wrap}>
+        <Spinner color={accent} />
+        <p style={{ fontSize: 18, fontWeight: 720, margin: '0 0 5px' }}>{T.welcome}</p>
+        <p style={{ fontSize: 13, color: '#78746c', margin: 0 }}>{T.remembered}</p>
+      </div>
+    )
+  }
+
+  return (
+    <div style={wrap}>
+      {stealth ? (
+        <div style={iconBox} aria-hidden>🔒</div>
+      ) : status.appIcon ? (
+        <img src={status.appIcon} alt="" style={iconBox} />
+      ) : (
+        <div style={iconBox} aria-hidden>{(status.appName || 'A').charAt(0).toUpperCase()}</div>
+      )}
+
+      {!stealth && status.appName && (
+        <p style={{ fontSize: 16, fontWeight: 700, margin: '0 0 22px' }}>{status.appName}</p>
+      )}
+      {!stealth && (
+        <span style={{
+          display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 12, color: '#78746c',
+          background: 'rgba(255,255,255,0.7)', border: '1px solid #e7e4dd', borderRadius: 999,
+          padding: '4px 11px', marginBottom: 16,
+        }}>🔒 {T.private}</span>
+      )}
+
+      <p style={{ fontSize: 18, fontWeight: 720, margin: '0 0 5px' }}>{stealth ? T.stealthTitle : T.title}</p>
+      <p style={{ fontSize: 13, color: '#78746c', margin: '0 0 22px' }}>{T.desc}</p>
+
+      <form onSubmit={submit} style={{ width: '100%', maxWidth: 280, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+        <input
+          value={code}
+          onChange={(e) => { setCode(e.target.value); if (err) setErr('') }}
+          placeholder={T.placeholder}
+          autoCapitalize="characters"
+          autoCorrect="off"
+          spellCheck={false}
+          style={input}
+          aria-label={T.placeholder}
+        />
+        {err && <p style={{ color: '#dc2626', fontSize: 12.5, margin: '8px 0 0' }}>{err}</p>}
+        <button type="submit" disabled={busy || !code.trim()} style={button}>
+          {busy ? T.opening : T.enter}
+        </button>
+      </form>
+
+      {!stealth && (
+        <p style={{ fontSize: 11.5, color: '#a8a399', marginTop: 20, maxWidth: 240, lineHeight: 1.45 }}>{T.hint}</p>
+      )}
+    </div>
+  )
+}
+
+function Spinner({ color }) {
+  return (
+    <div
+      style={{
+        width: 34, height: 34, borderRadius: '50%', marginBottom: 18,
+        border: `3px solid ${hexA(color, 0.2)}`, borderTopColor: color,
+        animation: 'wk-gate-spin 0.8s linear infinite',
+      }}
+    >
+      <style>{'@keyframes wk-gate-spin{to{transform:rotate(360deg)}}'}</style>
+    </div>
+  )
+}
+
+// hex (#rgb / #rrggbb) → rgba() string with the given alpha.
+function hexA(hex, a) {
+  try {
+    let h = hex.replace('#', '')
+    if (h.length === 3) h = h.split('').map((c) => c + c).join('')
+    const n = parseInt(h.slice(0, 6), 16)
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
+  } catch {
+    return `rgba(79,70,229,${a})`
+  }
+}
+
+
+===== FILE: src/components/GestureCamera.jsx =====
+
+/**
+ * GestureCamera — MediaPipe hand gesture recognition component.
+ * Renders a live camera feed with real-time gesture detection and
+ * optional hand landmark overlay. Uses MediaPipe WASM (runs in browser).
+ */
+
+import React, { useEffect, useRef, useState, useCallback } from 'react'
+import { gesture } from '../lib/gesture'
+import { deviceWords, deviceProgressText, deviceFailureText } from '../lib/_device-words.js'
+
+// Hand landmark connections for drawing skeleton overlay
+const HAND_CONNECTIONS = [
+  [0,1],[1,2],[2,3],[3,4],       // thumb
+  [0,5],[5,6],[6,7],[7,8],       // index
+  [0,9],[9,10],[10,11],[11,12],  // middle
+  [0,13],[13,14],[14,15],[15,16],// ring
+  [0,17],[17,18],[18,19],[19,20],// pinky
+  [5,9],[9,13],[13,17],          // palm
+]
+
+/**
+ * @param {object} props
+ * @param {'front'|'back'} [props.camera='front'] - Which camera to use
+ * @param {number} [props.maxHands=2] - Maximum number of hands to detect
+ * @param {number} [props.minConfidence=0.5] - Minimum detection confidence (0-1)
+ * @param {function} [props.onGesture] - Called with array of gestures: [{ name, confidence, handedness }]
+ * @param {function} [props.onHands] - Called with array of hands: [{ landmarks, handedness }]
+ * @param {function} [props.onPresence] - Called true when a hand appears, false (debounced) when it leaves
+ * @param {boolean} [props.overlay=true] - Draw hand landmark skeleton on canvas
+ * @param {boolean} [props.mirrored=true] - Mirror the camera feed (recommended for front camera)
+ * @param {string} [props.className] - CSS class for the container
+ * @param {object} [props.style] - Inline styles for the container
+ */
+export default function GestureCamera({
+  camera = 'front',
+  maxHands = 2,
+  minConfidence = 0.5,
+  onGesture,
+  onHands,
+  onPresence,
+  overlay = true,
+  mirrored = true,
+  className = '',
+  style = {},
+}) {
+  const containerRef = useRef(null)
+  const videoRef = useRef(null)
+  const canvasRef = useRef(null)
+  const detectorRef = useRef(null)
+  const callbacksRef = useRef({ onGesture, onHands, onPresence })
+  const presentRef = useRef(null)
+  const emptyFramesRef = useRef(0)
+
+  const [status, setStatus] = useState('idle') // idle | loading | ready | error
+  const [error, setError] = useState(null)
+  const [statusText, setStatusText] = useState('Preparing…')
+  const [retryCount, setRetryCount] = useState(0)
+
+  // Keep callback refs up-to-date without restarting detector
+  useEffect(() => {
+    callbacksRef.current = { onGesture, onHands, onPresence }
+  }, [onGesture, onHands, onPresence])
+
+  // Draw hand landmarks on canvas
+  const drawOverlay = useCallback((hands, videoEl, canvasEl) => {
+    const ctx = canvasEl.getContext('2d')
+    const w = videoEl.videoWidth
+    const h = videoEl.videoHeight
+
+    if (canvasEl.width !== w) canvasEl.width = w
+    if (canvasEl.height !== h) canvasEl.height = h
+
+    ctx.clearRect(0, 0, w, h)
+
+    for (const hand of hands) {
+      const pts = hand.landmarks
+
+      // Draw connections
+      ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)'
+      ctx.lineWidth = 3
+      for (const [a, b] of HAND_CONNECTIONS) {
+        if (!pts[a] || !pts[b]) continue
+        ctx.beginPath()
+        ctx.moveTo(pts[a].x * w, pts[a].y * h)
+        ctx.lineTo(pts[b].x * w, pts[b].y * h)
+        ctx.stroke()
+      }
+
+      // Draw points
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
+      for (const pt of pts) {
+        ctx.beginPath()
+        ctx.arc(pt.x * w, pt.y * h, 4, 0, 2 * Math.PI)
+        ctx.fill()
+      }
+    }
+  }, [])
+
+  // Start/stop detector on mount/unmount or when camera changes
+  useEffect(() => {
+    let cancelled = false
+
+    async function init() {
+      setStatus('loading')
+      setError(null)
+
+      try {
+        const det = await gesture.start({
+          camera, maxHands, minConfidence,
+          onProgress: (text) => { if (!cancelled) setStatusText(text) },
+        })
+
+        if (cancelled) {
+          det.stop()
+          return
+        }
+
+        detectorRef.current = det
+
+        // Attach the video element to our container
+        const videoEl = det.video
+        videoEl.style.width = '100%'
+        videoEl.style.height = '100%'
+        videoEl.style.objectFit = 'cover'
+        videoEl.style.display = 'block'
+        videoRef.current = videoEl
+
+        if (containerRef.current) {
+          const wrapper = containerRef.current.querySelector('[data-gesture-video]')
+          if (wrapper) {
+            wrapper.innerHTML = ''
+            wrapper.appendChild(videoEl)
+          }
+        }
+
+        setStatus('ready')
+
+        // Wire up result callback
+        det.onResult((result) => {
+          if (cancelled) return
+
+          const { onGesture: gCb, onHands: hCb, onPresence: pCb } = callbacksRef.current
+
+          if (gCb && result.gestures.length > 0) {
+            gCb(result.gestures)
+          }
+
+          if (hCb && result.hands.length > 0) {
+            hCb(result.hands)
+          }
+
+          // Presence (hands in frame), debounced so a dropped frame doesn't flicker
+          if (result.hands.length > 0) {
+            emptyFramesRef.current = 0
+            if (presentRef.current !== true) { presentRef.current = true; if (pCb) pCb(true) }
+          } else {
+            emptyFramesRef.current += 1
+            if (emptyFramesRef.current >= 6 && presentRef.current !== false) {
+              presentRef.current = false
+              if (pCb) pCb(false)
+            }
+          }
+
+          // Draw overlay
+          if (overlay && canvasRef.current && videoRef.current) {
+            drawOverlay(result.hands, videoRef.current, canvasRef.current)
+          }
+        })
+      } catch (err) {
+        if (cancelled) return
+        console.error('[GestureCamera] init error:', err)
+        setStatus('error')
+        setError(err.message || 'Failed to start gesture detection')
+      }
+    }
+
+    init()
+
+    return () => {
+      cancelled = true
+      if (detectorRef.current) {
+        detectorRef.current.stop()
+        detectorRef.current = null
+      }
+    }
+  }, [camera, maxHands, minConfidence, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const shouldMirror = mirrored && camera === 'front'
+
+  const containerStyle = {
+    position: 'relative',
+    width: '100%',
+    height: '300px',
+    borderRadius: '12px',
+    overflow: 'hidden',
+    backgroundColor: '#111',
+    ...style,
+  }
+
+  const mediaStyle = {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    transform: shouldMirror ? 'scaleX(-1)' : 'none',
+  }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      {/* Video container */}
+      <div data-gesture-video style={mediaStyle} />
+
+      {/* Canvas overlay for hand skeleton */}
+      {overlay && (
+        <canvas
+          ref={canvasRef}
+          style={{
+            ...mediaStyle,
+            pointerEvents: 'none',
+            objectFit: 'cover',
+          }}
+        />
+      )}
+
+      {/* Loading state */}
+      {status === 'loading' && (
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.7)',
+          color: '#fff',
+          gap: '12px',
+          zIndex: 10,
+        }}>
+          <div style={{
+            width: '32px',
+            height: '32px',
+            border: '3px solid rgba(255,255,255,0.3)',
+            borderTopColor: '#fff',
+            borderRadius: '50%',
+            animation: 'gesture-spin 0.8s linear infinite',
+          }} />
+          <span style={{ fontSize: '14px', opacity: 0.9 }}>{deviceProgressText(statusText)}</span>
+          <style>{`@keyframes gesture-spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
+
+      {/* Error state */}
+      {status === 'error' && (
+        <div style={{
+          position: 'absolute',
+          inset: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)',
+          color: '#fff',
+          padding: '20px',
+          textAlign: 'center',
+          zIndex: 10,
+        }}>
+          <span style={{ fontSize: '24px', marginBottom: '8px' }}>&#128247;</span>
+          <span style={{ fontSize: '14px', opacity: 0.9, marginBottom: '16px' }}>{deviceFailureText(error)}</span>
+          <button
+            onClick={() => setRetryCount((c) => c + 1)}
+            style={{
+              padding: '8px 20px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              backgroundColor: 'rgba(255,255,255,0.15)',
+              color: '#fff',
+              fontSize: '14px',
+              cursor: 'pointer',
+            }}
+          >
+            {deviceWords().retry}
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/Logo.jsx =====
+
+// App logo mark. To use an uploaded image instead of the drawn mark,
+// put its URL in LOGO_URL (e.g. '/logo.png' or a storage URL).
+export const LOGO_URL = ''
+
+export default function Logo({ size = 40, className = '' }) {
+  const radius = Math.round(size * 0.32)
+  const pad = Math.max(2, Math.round(size * 0.075))
+
+  if (LOGO_URL) {
+    return (
+      <img
+        src={LOGO_URL}
+        alt=""
+        aria-hidden="true"
+        style={{ width: size, height: size, borderRadius: radius }}
+        className={`shrink-0 object-cover ${className}`}
+      />
+    )
+  }
+
+  return (
+    <div
+      className={`shrink-0 relative flex items-center justify-center ${className}`}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: radius,
+        background: 'linear-gradient(140deg, #a78bfa 0%, #7c3aed 52%, #22d3ee 138%)',
+        boxShadow: '0 12px 26px -14px rgba(139,92,246,.95)',
+      }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        style={{ width: size - pad * 2, height: size - pad * 2 }}
+      >
+        <path
+          d="M4.2 7.4h7.2M4.2 16.6h7.2"
+          stroke="white"
+          strokeOpacity=".5"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <path
+          d="M12.6 15.2l2.9 2.9 4.5-4.7"
+          stroke="white"
+          strokeWidth="2.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="17.6" cy="7.2" r="2.3" fill="white" fillOpacity=".9" />
+      </svg>
+      <span
+        className="absolute inset-0 pointer-events-none"
+        style={{ borderRadius: radius, border: '1px solid rgba(255,255,255,.22)' }}
+      />
+    </div>
+  )
+}
+
+
+===== FILE: src/components/MapView.jsx =====
+
+/**
+ * MapView — Leaflet map component for generated apps.
+ * Renders an interactive map with markers, popups, and event handlers.
+ * Uses OpenStreetMap tiles (free, no API key needed).
+ */
+
+import React, { useEffect, useRef, useState } from 'react'
+import { deviceWords } from '../lib/_device-words.js'
+
+// Leaflet CSS must be loaded for the map to render correctly
+const LEAFLET_CSS = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
+
+let cssLoaded = false
+function ensureLeafletCSS() {
+  if (cssLoaded) return
+  if (document.querySelector(`link[href="${LEAFLET_CSS}"]`)) {
+    cssLoaded = true
+    return
+  }
+  const link = document.createElement('link')
+  link.rel = 'stylesheet'
+  link.href = LEAFLET_CSS
+  document.head.appendChild(link)
+  cssLoaded = true
+}
+
+/**
+ * @param {object} props
+ * @param {[number, number]} [props.center=[51.505, -0.09]] - Map center [lat, lng]
+ * @param {number} [props.zoom=13] - Initial zoom level (1-18)
+ * @param {Array<{ lat: number, lng: number, label?: string, popup?: string }>} [props.markers] - Map markers
+ * @param {function} [props.onMarkerClick] - Called with marker object when a marker is clicked
+ * @param {function} [props.onMapClick] - Called with { lat, lng } when the map is clicked
+ * @param {boolean} [props.showUserLocation=false] - Show the user's current location
+ * @param {string} [props.className] - CSS class for the map container
+ * @param {object} [props.style] - Inline styles for the map container
+ */
+export default function MapView({
+  center = [51.505, -0.09],
+  zoom = 13,
+  markers = [],
+  onMarkerClick,
+  onMapClick,
+  showUserLocation = false,
+  className = '',
+  style = {},
+}) {
+  const mapRef = useRef(null)
+  const mapInstanceRef = useRef(null)
+  const markersLayerRef = useRef(null)
+  const [L, setL] = useState(null)
+
+  // Load Leaflet dynamically
+  useEffect(() => {
+    ensureLeafletCSS()
+    import('leaflet').then((mod) => {
+      setL(mod.default || mod)
+    })
+  }, [])
+
+  // Initialize map
+  useEffect(() => {
+    if (!L || !mapRef.current || mapInstanceRef.current) return
+
+    const map = L.map(mapRef.current).setView(center, zoom)
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>',
+      maxZoom: 19,
+    }).addTo(map)
+
+    // Fix Leaflet's default icon path issue with bundlers
+    delete L.Icon.Default.prototype._getIconUrl
+    L.Icon.Default.mergeOptions({
+      iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+      iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+      shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    })
+
+    if (onMapClick) {
+      map.on('click', (e) => {
+        onMapClick({ lat: e.latlng.lat, lng: e.latlng.lng })
+      })
+    }
+
+    mapInstanceRef.current = map
+    markersLayerRef.current = L.layerGroup().addTo(map)
+
+    // Show user location
+    if (showUserLocation && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const userLatLng = [pos.coords.latitude, pos.coords.longitude]
+          L.circleMarker(userLatLng, {
+            radius: 8,
+            fillColor: '#3B82F6',
+            color: '#fff',
+            weight: 2,
+            fillOpacity: 1,
+          }).addTo(map).bindPopup(deviceWords().youAreHere)
+        },
+        () => {}, // Silently ignore geolocation errors
+        { enableHighAccuracy: true }
+      )
+    }
+
+    return () => {
+      map.remove()
+      mapInstanceRef.current = null
+      markersLayerRef.current = null
+    }
+  }, [L]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Update center/zoom
+  useEffect(() => {
+    if (!mapInstanceRef.current) return
+    mapInstanceRef.current.setView(center, zoom)
+  }, [center[0], center[1], zoom]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Update markers
+  useEffect(() => {
+    if (!L || !markersLayerRef.current) return
+
+    markersLayerRef.current.clearLayers()
+
+    markers.forEach((m) => {
+      if (m.lat == null || m.lng == null) return
+
+      const marker = L.marker([m.lat, m.lng])
+
+      if (m.popup || m.label) {
+        marker.bindPopup(m.popup || m.label)
+      }
+
+      if (onMarkerClick) {
+        marker.on('click', () => onMarkerClick(m))
+      }
+
+      markersLayerRef.current.addLayer(marker)
+    })
+  }, [L, markers, onMarkerClick])
+
+  const defaultStyle = {
+    width: '100%',
+    height: '300px',
+    borderRadius: '12px',
+    overflow: 'hidden',
+    ...style,
+  }
+
+  return (
+    <div
+      ref={mapRef}
+      className={className}
+      style={defaultStyle}
+    />
+  )
+}
+
+
+===== FILE: src/components/Modal.jsx =====
+
+import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { X } from 'lucide-react'
+import { usePrefs } from '../hooks/usePrefs'
+
+function Portal({ children }) {
+  const host = typeof document !== 'undefined' ? document.getElementById('app-shell') : null
+  return createPortal(children, host || document.body)
+}
+
+export function Modal({ open, onClose, title, subtitle, children, footer, size = 'md' }) {
+  const { t } = usePrefs()
+
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => { if (e.key === 'Escape') onClose && onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
+  if (!open) return null
+
+  const width = size === 'lg' ? 'md:max-w-2xl' : size === 'sm' ? 'md:max-w-sm' : 'md:max-w-lg'
+
+  return (
+    <Portal>
+      <div
+        className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-black/65 backdrop-blur-sm md:p-6"
+        style={{ height: 'var(--visual-height, 100dvh)' }}
+        onMouseDown={(e) => { if (e.target === e.currentTarget && onClose) onClose() }}
+      >
+        <div
+          className={`sheet-in w-full ${width} flex flex-col bg-[rgb(var(--surface))] border border-[rgb(var(--line))] rounded-t-[26px] md:rounded-[26px] shadow-2xl`}
+          style={{ maxHeight: 'calc(var(--visual-height, 100dvh) - 0.5rem)' }}
+        >
+          <div className="flex items-start gap-3 px-5 pt-4 pb-3 md:px-6">
+            <div className="flex-1 min-w-0">
+              <h2 className="font-display text-lg font-semibold leading-tight">{title}</h2>
+              {subtitle ? <p className="text-sm muted mt-1">{subtitle}</p> : null}
+            </div>
+            <button type="button" onClick={onClose} className="btn-icon" aria-label={t('close')}>
+              <X size={18} />
+            </button>
+          </div>
+          <div className="px-5 md:px-6 pb-5 overflow-y-auto flex-1 min-h-0">{children}</div>
+          {footer ? (
+            <div className="px-5 md:px-6 py-3 border-t border-[rgb(var(--line))] flex items-center justify-end gap-2 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] md:pb-3">
+              {footer}
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </Portal>
+  )
+}
+
+export function Confirm({ open, onClose, onConfirm, title, message, confirmLabel, busy = false }) {
+  const { t } = usePrefs()
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={title || t('delete')}
+      size="sm"
+      footer={(
+        <>
+          <button type="button" className="btn btn-ghost" onClick={onClose}>{t('cancel')}</button>
+          <button type="button" className="btn btn-danger" onClick={onConfirm} disabled={busy}>
+            {confirmLabel || t('delete')}
+          </button>
+        </>
+      )}
+    >
+      <p className="text-sm muted leading-relaxed">{message}</p>
+    </Modal>
+  )
+}
+
+export function Sheet({ open, onClose, title, children }) {
+  const { t } = usePrefs()
+  if (!open) return null
+  return (
+    <Portal>
+      <div
+        className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-black/65 backdrop-blur-sm md:p-6"
+        style={{ height: 'var(--visual-height, 100dvh)' }}
+        onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}
+      >
+        <div
+          className="sheet-in w-full md:max-w-md bg-[rgb(var(--surface))] border border-[rgb(var(--line))] rounded-t-[26px] md:rounded-[26px] p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] md:pb-5"
+          style={{ maxHeight: 'calc(var(--visual-height, 100dvh) - 0.5rem)', overflowY: 'auto' }}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-display text-lg font-semibold">{title || t('quickMenu')}</h2>
+            <button type="button" onClick={onClose} className="btn-icon" aria-label={t('close')}>
+              <X size={18} />
+            </button>
+          </div>
+          {children}
+        </div>
+      </div>
+    </Portal>
+  )
+}
+
+export default Modal
+
+
+===== FILE: src/components/PoseCamera.jsx =====
+
+/**
+ * PoseCamera — MediaPipe pose detection component.
+ * Renders a live camera feed with real-time body pose detection and
+ * optional skeleton overlay. Uses MediaPipe WASM (runs in browser).
+ */
+
+import React, { useEffect, useRef, useState, useCallback } from 'react'
+import { pose } from '../lib/pose'
+import { deviceWords, deviceProgressText, deviceFailureText } from '../lib/_device-words.js'
+
+// Skeleton connections for overlay
+const POSE_CONNECTIONS = pose.connections
+
+// Color groups for overlay
+const TORSO_INDICES = [[11,12],[11,23],[12,24],[23,24]]
+const LEFT_ARM = [[11,13],[13,15]]
+const RIGHT_ARM = [[12,14],[14,16]]
+const LEFT_LEG = [[23,25],[25,27],[27,29],[27,31]]
+const RIGHT_LEG = [[24,26],[26,28],[28,30],[28,32]]
+
+/**
+ * @param {object} props
+ * @param {'front'|'back'} [props.camera='front'] - Which camera to use
+ * @param {number} [props.maxPoses=1] - Maximum poses to detect
+ * @param {number} [props.minConfidence=0.5] - Minimum detection confidence
+ * @param {function} [props.onPose] - Called with array of detected poses (only when ≥1 present)
+ * @param {function} [props.onPresence] - Called true when a body appears, false (debounced) when it leaves
+ * @param {boolean} [props.overlay=true] - Draw body skeleton on canvas
+ * @param {boolean} [props.mirrored=true] - Mirror the camera feed
+ * @param {string} [props.className] - CSS class for the container
+ * @param {object} [props.style] - Inline styles for the container
+ */
+export default function PoseCamera({
+  camera = 'front',
+  maxPoses = 1,
+  minConfidence = 0.5,
+  onPose,
+  onPresence,
+  overlay = true,
+  mirrored = true,
+  className = '',
+  style = {},
+}) {
+  const containerRef = useRef(null)
+  const videoRef = useRef(null)
+  const canvasRef = useRef(null)
+  const detectorRef = useRef(null)
+  const callbackRef = useRef(onPose)
+  const presenceCbRef = useRef(onPresence)
+  const presentRef = useRef(null)
+  const emptyFramesRef = useRef(0)
+
+  const [status, setStatus] = useState('idle')
+  const [error, setError] = useState(null)
+  const [statusText, setStatusText] = useState('Preparing…')
+  const [retryCount, setRetryCount] = useState(0)
+
+  useEffect(() => { callbackRef.current = onPose }, [onPose])
+  useEffect(() => { presenceCbRef.current = onPresence }, [onPresence])
+
+  const drawOverlay = useCallback((poses, vw, vh, ctx) => {
+    function isConn(pair, list) {
+      return list.some(([a,b]) => a === pair[0] && b === pair[1])
+    }
+
+    for (const p of poses) {
+      const pts = p.raw
+
+      // Draw connections with color coding
+      for (const [a, b] of POSE_CONNECTIONS) {
+        const pa = pts[a]
+        const pb = pts[b]
+        if (!pa || !pb || pa.visibility < 0.3 || pb.visibility < 0.3) continue
+
+        const pair = [a, b]
+        if (isConn(pair, TORSO_INDICES)) ctx.strokeStyle = 'rgba(168, 162, 158, 0.7)'
+        else if (isConn(pair, LEFT_ARM)) ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)'
+        else if (isConn(pair, RIGHT_ARM)) ctx.strokeStyle = 'rgba(34, 197, 94, 0.8)'
+        else if (isConn(pair, LEFT_LEG)) ctx.strokeStyle = 'rgba(71, 85, 105, 0.8)'
+        else if (isConn(pair, RIGHT_LEG)) ctx.strokeStyle = 'rgba(34, 197, 94, 0.8)'
+        else ctx.strokeStyle = 'rgba(168, 162, 158, 0.5)'
+
+        ctx.lineWidth = 3
+        ctx.beginPath()
+        ctx.moveTo(pa.x * vw, pa.y * vh)
+        ctx.lineTo(pb.x * vw, pb.y * vh)
+        ctx.stroke()
+      }
+
+      // Draw points
+      for (const pt of pts) {
+        if (pt.visibility < 0.3) continue
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.9)'
+        ctx.beginPath()
+        ctx.arc(pt.x * vw, pt.y * vh, 5, 0, 2 * Math.PI)
+        ctx.fill()
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+
+    async function init() {
+      setStatus('loading')
+      setError(null)
+
+      try {
+        const det = await pose.start({
+          camera, maxPoses, minConfidence,
+          onProgress: (text) => { if (!cancelled) setStatusText(text) },
+        })
+
+        if (cancelled) { det.stop(); return }
+
+        detectorRef.current = det
+        const videoEl = det.video
+        videoEl.style.width = '100%'
+        videoEl.style.height = '100%'
+        videoEl.style.objectFit = 'cover'
+        videoEl.style.display = 'block'
+        videoRef.current = videoEl
+
+        if (containerRef.current) {
+          const wrapper = containerRef.current.querySelector('[data-pose-video]')
+          if (wrapper) { wrapper.innerHTML = ''; wrapper.appendChild(videoEl) }
+        }
+
+        setStatus('ready')
+
+        det.onResult((result) => {
+          if (cancelled) return
+          if (result.poses.length > 0) {
+            emptyFramesRef.current = 0
+            if (presentRef.current !== true) { presentRef.current = true; if (presenceCbRef.current) presenceCbRef.current(true) }
+            if (callbackRef.current) callbackRef.current(result.poses)
+          } else {
+            emptyFramesRef.current += 1
+            // fire absence once after a short gap (≈6 frames) so a single dropped frame doesn't flicker
+            if (emptyFramesRef.current >= 6 && presentRef.current !== false) {
+              presentRef.current = false
+              if (presenceCbRef.current) presenceCbRef.current(false)
+            }
+          }
+          if (overlay && canvasRef.current && videoRef.current) {
+            const vw = videoRef.current.videoWidth
+            const vh = videoRef.current.videoHeight
+            const canvas = canvasRef.current
+            if (canvas.width !== vw) canvas.width = vw
+            if (canvas.height !== vh) canvas.height = vh
+            const ctx = canvas.getContext('2d')
+            ctx.clearRect(0, 0, vw, vh)
+            drawOverlay(result.poses, vw, vh, ctx)
+          }
+        })
+      } catch (err) {
+        if (cancelled) return
+        console.error('[PoseCamera] init error:', err)
+        setStatus('error')
+        setError(err.message || 'Failed to start pose detection')
+      }
+    }
+
+    init()
+    return () => {
+      cancelled = true
+      if (detectorRef.current) { detectorRef.current.stop(); detectorRef.current = null }
+    }
+  }, [camera, maxPoses, minConfidence, retryCount]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const shouldMirror = mirrored && camera === 'front'
+
+  const containerStyle = {
+    position: 'relative', width: '100%', height: '300px',
+    borderRadius: '12px', overflow: 'hidden', backgroundColor: '#111',
+    ...style,
+  }
+
+  const mediaStyle = {
+    position: 'absolute', top: 0, left: 0, width: '100%', height: '100%',
+    transform: shouldMirror ? 'scaleX(-1)' : 'none',
+  }
+
+  return (
+    <div ref={containerRef} className={className} style={containerStyle}>
+      <div data-pose-video style={mediaStyle} />
+      {overlay && (
+        <canvas ref={canvasRef} style={{ ...mediaStyle, pointerEvents: 'none', objectFit: 'cover' }} />
+      )}
+      {status === 'loading' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.7)', color: '#fff', gap: '12px', zIndex: 10,
+        }}>
+          <div style={{
+            width: '32px', height: '32px', border: '3px solid rgba(255,255,255,0.3)',
+            borderTopColor: '#fff', borderRadius: '50%',
+            animation: 'pose-spin 0.8s linear infinite',
+          }} />
+          <span style={{ fontSize: '14px', opacity: 0.9 }}>{deviceProgressText(statusText)}</span>
+          <style>{`@keyframes pose-spin { to { transform: rotate(360deg) } }`}</style>
+        </div>
+      )}
+      {status === 'error' && (
+        <div style={{
+          position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column',
+          alignItems: 'center', justifyContent: 'center',
+          backgroundColor: 'rgba(0,0,0,0.8)', color: '#fff', padding: '20px',
+          textAlign: 'center', zIndex: 10,
+        }}>
+          <span style={{ fontSize: '24px', marginBottom: '8px' }}>&#128247;</span>
+          <span style={{ fontSize: '14px', opacity: 0.9, marginBottom: '16px' }}>{deviceFailureText(error)}</span>
+          <button
+            onClick={() => setRetryCount((c) => c + 1)}
+            style={{
+              padding: '8px 20px', borderRadius: '8px',
+              border: '1px solid rgba(255,255,255,0.3)',
+              backgroundColor: 'rgba(255,255,255,0.15)', color: '#fff',
+              fontSize: '14px', cursor: 'pointer',
+            }}
+          >{deviceWords().retry}</button>
+        </div>
+      )}
+    </div>
+  )
+}
+
+
+===== FILE: src/components/Shell.jsx =====
+
+import { useState } from 'react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import {
+  Home, Sparkles, ListChecks, StickyNote, FolderOpen, CalendarDays,
+  Settings as Cog, MoreHorizontal, Moon, Sun, Languages, LogIn, ChevronRight, BarChart3,
+} from 'lucide-react'
+import { usePrefs } from '../hooks/usePrefs'
+import { auth } from '../lib/auth'
+import { Sheet } from './Modal'
+import WelcomeName from './WelcomeName'
+import Logo from './Logo'
+
+export function Brand({ small = false }) {
+  const { t, lang } = usePrefs()
+  return (
+    <div className="flex items-center gap-2.5 min-w-0">
+      <Logo size={small ? 32 : 40} />
+      <div className="min-w-0">
+        <div className={`font-display font-bold truncate ${small ? 'text-[13px]' : 'text-[15px]'} ${lang === 'ar' ? 'tracking-normal' : 'tracking-[0.14em]'}`}>
+          {t('appName')}
+        </div>
+        <div className="text-[10px] muted truncate">{t('tagline')}</div>
+      </div>
+    </div>
+  )
+}
+
+function NavRow({ to, icon: Ico
