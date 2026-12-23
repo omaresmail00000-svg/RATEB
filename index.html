@@ -4,158 +4,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RATEB | نظم يومك</title>
+<meta name="theme-color" content="#0b0a12">
+<title>RATEB | رتّب يومك</title>
 <style>
+:root{
+--bg:#0b0a12;--card:#151421;--border:#292638;
+--purple:#895cf6;--cyan:#32c9e9;--text:#f5f2ff;
+--muted:#9995aa;--green:#42d6a4;
+}
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#10131c;
- color:#fff;
+margin:0;background:radial-gradient(ellipse at 90% 0%,#302052 0%,transparent 42%),radial-gradient(ellipse at 5% 100%,#07343b 0%,transparent 35%),var(--bg);
+color:var(--text);font-family:Arial,sans-serif;padding-bottom:95px;
 }
 header{
- padding:25px 20px;
- background:#191e2b;
- border-bottom:1px solid #303747;
+height:75px;padding:15px 20px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid var(--border);
+background:#11101bdc;position:sticky;top:0;z-index:5;
 }
-header h1{margin:0;color:#b9a0ff}
-header p{color:#aab1c2}
-main{max-width:650px;margin:30px auto;padding:15px}
+.logo{font-size:23px;font-weight:bold;color:#b69aff}
+.logo small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
+.avatar{background:linear-gradient(135deg,var(--purple),var(--cyan));padding:12px;border-radius:15px;font-weight:bold}
+main{max-width:700px;margin:auto;padding:22px 16px}
+h1{font-size:27px;margin:12px 0}
+p{color:var(--muted);line-height:1.8}
+.page{display:none}
+.page.active{display:block}
 .card{
- background:#191e2b;
- padding:20px;
- border:1px solid #303747;
- border-radius:15px;
- margin-bottom:18px;
+background:rgba(22,21,34,.94);border:1px solid var(--border);
+border-radius:25px;padding:20px;margin-bottom:16px;
 }
-input{
- width:100%;
- padding:15px;
- border-radius:9px;
- border:1px solid #424b60;
- background:#10131c;
- color:white;
- font-size:16px;
- margin:10px 0;
-}
+.hero{background:linear-gradient(135deg,#34205b,#151421 65%,#07343b)}
+.progress{font-size:43px;font-weight:bold;margin:12px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#11101b;border:1px solid var(--border);padding:17px;border-radius:20px}
+.stat b{display:block;font-size:27px;margin-top:12px}
 button{
- padding:12px 18px;
- border:0;
- border-radius:9px;
- background:#8061d9;
- color:white;
- font-size:15px;
- cursor:pointer;
+border:0;background:linear-gradient(120deg,#895cf6,#6740bd);
+color:white;padding:13px 19px;border-radius:13px;
+font-size:15px;font-weight:bold;cursor:pointer;
 }
-.stats{color:#c5b3ff}
+input,textarea,select{
+width:100%;background:#100f19;color:white;
+border:1px solid #373346;border-radius:13px;
+padding:15px;margin:8px 0;font-size:15px;
+}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:9px;align-items:center}
+.row input{flex:1;min-width:0}
 .task{
- display:flex;
- align-items:center;
- gap:10px;
- padding:13px 0;
- border-bottom:1px solid #303747;
+background:#11101b;border:1px solid var(--border);
+border-radius:16px;padding:14px;margin:10px 0;
+display:flex;align-items:center;gap:10px;
 }
 .task span{flex:1;overflow-wrap:anywhere}
-.task.done span{
- text-decoration:line-through;
- color:#8992a5;
+.task.done span{text-decoration:line-through;color:#777}
+.task input{width:20px;margin:0;accent-color:#895cf6}
+.delete{background:#743747;padding:9px 12px}
+.small{font-size:12px;color:var(--muted)}
+.tag{color:#b69aff;font-size:12px}
+.nav{
+position:fixed;bottom:0;left:0;right:0;z-index:10;
+background:#13121eee;border-top:1px solid var(--border);
+display:flex;justify-content:space-around;padding:12px 3px 17px;
 }
-.delete{background:#a94353}
-footer{text-align:center;color:#8992a5;padding:25px}
+.nav button{
+background:transparent;color:#9995aa;padding:8px 5px;
+font-size:12px;flex:1;
+}
+.nav button.active{color:#b69aff}
+.nav button span{display:block;font-size:21px;margin-bottom:5px}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.empty{text-align:center;padding:25px;color:var(--muted)}
 </style>
 </head>
 <body>
 
 <header>
- <h1>RATEB</h1>
- <p>نظم يومك، وحقق أهدافك.</p>
+<div class="logo">RATEB <small>نظّم يومك وحقق أهدافك</small></div>
+<div class="avatar">R</div>
 </header>
 
 <main>
- <section class="card">
-  <h2>أهلاً بك 👋</h2>
-  <p>ابدأ بتنظيم مهامك اليومية.</p>
-  <p class="stats" id="stats">0 مهام مكتملة</p>
- </section>
 
- <section class="card">
-  <h3>إضافة مهمة جديدة</h3>
-  <input id="taskInput" placeholder="اكتب المهمة هنا...">
-  <button onclick="addTask()">+ إضافة مهمة</button>
- </section>
+<section id="home" class="page active">
+<p id="today"></p>
+<h1>مساء الخير 👋</h1>
+<p>هذه نظرة سريعة على يومك.</p>
 
- <section class="card">
-  <h3>قائمة مهامي</h3>
-  <div id="taskList"></div>
- </section>
+<div class="card hero">
+<p>إنجاز اليوم</p>
+<div class="progress" id="percent">0%</div>
+<div class="small" id="progressText">0 مكتملة · 0 متبقية</div>
+<div style="background:#302b40;height:9px;border-radius:20px;margin-top:18px;overflow:hidden">
+<div id="bar" style="height:100%;width:0%;background:linear-gradient(90deg,#895cf6,#32c9e9)"></div>
+</div>
+</div>
+
+<div class="stats">
+<div class="stat">📅 مهام اليوم<b id="todayCount">0</b></div>
+<div class="stat">⚠️ مهام متأخرة<b id="lateCount">0</b></div>
+<div class="stat">📝 ملاحظات<b id="noteCount">0</b></div>
+<div class="stat">✅ مكتملة<b id="doneCount">0</b></div>
+</div>
+
+<div class="card" style="margin-top:16px">
+<div class="section-title"><b>آخر المهام</b><span class="tag" onclick="showPage('tasks')">عرض الكل</span></div>
+<div id="recentTasks"></div>
+</div>
+
+<div class="card">
+<b>اختصارات سريعة</b>
+<div class="stats" style="margin-top:15px">
+<button onclick="showPage('tasks')">☑ المهام</button>
+<button onclick="showPage('notes')">📝 الملاحظات</button>
+<button onclick="showPage('calendar')">📅 التقويم</button>
+<button onclick="showPage('assistant')">✨ المساعد</button>
+</div>
+</div>
+</section>
+
+<section id="tasks" class="page">
+<h1>المهام</h1>
+<p>رتّب أولوياتك وتابع إنجازك.</p>
+<div class="card">
+<input id="taskInput" placeholder="اكتب مهمة جديدة...">
+<div class="row">
+<select id="priority">
+<option value="عادية">أولوية عادية</option>
+<option value="عالية">أولوية عالية</option>
+<option value="عاجلة">عاجلة</option>
+</select>
+<input id="taskDate" type="date">
+</div>
+<button onclick="addTask()">+ إضافة مهمة</button>
+</div>
+<div class="card">
+<input id="taskSearch" placeholder="ابحث في المهام..." oninput="renderTasks()">
+<div class="section-title"><b>قائمة مهامي</b><span class="tag" id="taskTotal">0 مهام</span></div>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="notes" class="page">
+<h1>الملاحظات</h1>
+<p>أفكارك ومعلوماتك في مكان واحد.</p>
+<div class="card">
+<input id="noteTitle" placeholder="عنوان الملاحظة">
+<textarea id="noteBody" placeholder="اكتب ملاحظتك هنا..."></textarea>
+<button onclick="addNote()">+ حفظ الملاحظة</button>
+</div>
+<div id="noteList"></div>
+</section>
+
+<section id="calendar" class="page">
+<h1>التقويم</h1>
+<p>نظّم مواعيدك وتابع ارتباطاتك.</p>
+<div class="card">
+<b>إضافة موعد جديد</b>
+<input id="eventTitle" placeholder="اسم الموعد">
+<input id="eventDate" type="date">
+<input id="eventTime" type="time">
+<button onclick="addEvent()">+ إضافة موعد</button>
+</div>
+<div class="card">
+<b>مواعيدي القادمة</b>
+<div id="eventList"></div>
+</div>
+</section>
+
+<section id="assistant" class="page">
+<h1>المساعد الذكي ✨</h1>
+<p>مساعدك لتنظيم يومك وترتيب أولوياتك.</p>
+<div class="card">
+<h3>كيف أساعدك اليوم؟</h3>
+<button onclick="suggestPlan()">اقترح خطة ليومي</button>
+<div id="suggestion" style="line-height:2;margin-top:15px"></div>
+<p class="small">هذه نسخة أولية من واجهة المساعد. ربط الذكاء الاصطناعي الفعلي يحتاج خدمة خارجية.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<h1>الإعدادات</h1>
+<p>خصّص RATEB كما يناسبك.</p>
+<div class="card">
+<b>المظهر</b>
+<p>الوضع الحالي: ليلي</p>
+<button onclick="toggleTheme()">تغيير المظهر</button>
+</div>
+<div class="card">
+<b>بيانات التطبيق</b>
+<p>يتم حفظ بياناتك على هذا المتصفح.</p>
+<button class="delete" onclick="clearData()">مسح جميع البيانات</button>
+</div>
+<div class="card">
+<b>RATEB</b>
+<p>الإصدار الأول 1.0</p>
+</div>
+</section>
+
 </main>
 
-<footer>RATEB © 2026</footer>
+<nav class="nav">
+<button class="active" onclick="showPage('home',this)"><span>⌂</span>الرئيسية</button>
+<button onclick="showPage('tasks',this)"><span>☷</span>المهام</button>
+<button onclick="showPage('assistant',this)"><span>✧</span>المساعد</button>
+<button onclick="showPage('notes',this)"><span>▤</span>الملاحظات</button>
+<button onclick="showPage('settings',this)"><span>•••</span>المزيد</button>
+</nav>
 
 <script>
-let tasks=JSON.parse(localStorage.getItem("ratebTasks")||"[]");
+let tasks=JSON.parse(localStorage.getItem('rateb_tasks')||'[]');
+let notes=JSON.parse(localStorage.getItem('rateb_notes')||'[]');
+let events=JSON.parse(localStorage.getItem('rateb_events')||'[]');
 
 function save(){
- localStorage.setItem("ratebTasks",JSON.stringify(tasks));
- render();
+localStorage.setItem('rateb_tasks',JSON.stringify(tasks));
+localStorage.setItem('rateb_notes',JSON.stringify(notes));
+localStorage.setItem('rateb_events',JSON.stringify(events));
+update();
 }
-
-function addTask(){
- const input=document.getElementById("taskInput");
- const name=input.value.trim();
- if(!name)return;
- tasks.push({name,done:false});
- input.value="";
- save();
-}
-
-function toggleTask(index){
- tasks[index].done=!tasks[index].done;
- save();
-}
-
-function deleteTask(index){
- tasks.splice(index,1);
- save();
-}
-
-function render(){
- const list=document.getElementById("taskList");
- list.innerHTML="";
- let completed=tasks.filter(t=>t.done).length;
- document.getElementById("stats").textContent=
- completed+" من "+tasks.length+" مهام مكتملة";
-
- tasks.forEach((task,index)=>{
-  const row=document.createElement("div");
-  row.className="task"+(task.done?" done":"");
-
-  const check=document.createElement("input");
-  check.type="checkbox";
-  check.checked=task.done;
-  check.style.width="20px";
-  check.style.margin="0";
-  check.onchange=()=>toggleTask(index);
-
-  const name=document.createElement("span");
-  name.textContent=task.name;
-
-  const del=document.createElement("button");
-  del.className="delete";
-  del.textContent="حذف";
-  del.onclick=()=>deleteTask(index);
-
-  row.append(check,name,del);
-  list.appendChild(row);
- });
-}
-
-document.getElementById("taskInput")
-.addEventListener("keydown",e=>{
- if(e.key==="Enter")addTask();
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('.nav button').forEach(b=>{
+if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
 });
-
-render();
+if(id==='tasks')renderTasks();
+if(id==='notes')renderNotes();
+if(id==='calendar')renderEvents();
+}
+function addTask(){
+let name=document.getElementById('taskInput').value.trim();
+if(!name)return alert('اكتب اسم المهمة أولاً');
+tasks.unshift({id:Date.now(),name,priority:document.getElementById('priority').value,date:document.getElementById('taskDate').value,done:false});
+document.getElementById('taskInput').value='';
+save();renderTasks();
+}
+function renderTasks(){
+let q=document.getElementById('taskSearch').value.toLowerCase();
+let list=tasks.filter(t=>t.name.toLowerCase().includes(q));
+document.getElementById('taskTotal').textContent=tasks.length+' مهام';
+document.getElementById('taskList').innerHTML=list.length?list.map(t=>`
+<div class="task ${t.done?'done':''}">
+<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+<span>${escapeHTML(t.name)}<br><small class="small">${t.priority} ${t.date?' · '+t.date:''}</small></span>
+<button class="delete" onclick="deleteTask(${t.id})">حذف</button>
+</div>`).join(''):'<div class="empty">لا توجد مهام بعد</div>';
+}
+function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save();renderTasks()}
+function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save();renderTasks()}
+function addNote(){
+let title=document.getElementById('noteTitle').value.trim();
+let body=document.getElementById('noteBody').value.trim();
+if(!title&&!body)return alert('اكتب الملاحظة أولاً');
+notes.unshift({id:Date.now(),title,body});
+document.getElementById('noteTitle').value='';
+document.getElementById('noteBody').value='';
+save();renderNotes();
+}
+function renderNotes(){
+document.getElementById('noteList').innerHTML=notes.length?notes.map(n=>`
+<div class="card"><b>${escapeHTML(n.title||'ملاحظة')}</b><p>${escapeHTML(n.body)}</p><button class="delete" onclick="deleteNote(${n.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ملاحظات بعد</div>';
+}
+function deleteNote(id){notes=notes.filter(n=>n.id!==id);save();renderNotes()}
+function addEvent(){
+let title=document.getElementById('eventTitle').value.trim();
+let date=document.getElementById('eventDate').value;
+let time=document.getElementById('eventTime').value;
+if(!title||!date)return alert('اكتب اسم الموعد وتاريخه');
+events.push({id:Date.now(),title,date,time});
+save();renderEvents();
+document.getElementById('eventTitle').value='';
+}
+function renderEvents(){
+events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+document.getElementById('eventList').innerHTML=events.length?events.map(e=>`
+<div class="task"><span>${escapeHTML(e.title)}<br><small class="small">${e.date} ${e.time||''}</small></span><button class="delete" onclick="deleteEvent(${e.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مواعيد قادمة</div>';
+}
+function deleteEvent(id){events=events.filter(e=>e.id!==id);save();renderEvents()}
+function update(){
+let done=tasks.filter(t=>t.done).length;
+let total=tasks.length;
+let pct=total?Math.round(done/total*100):0;
+document.getElementById('percent').textContent=pct+'%';
+document.getElementById('bar').style.width=pct+'%';
+document.getElementById('progressText').textContent=done+' مكتملة · '+(total-done)+' متبقية';
+document.getElementById('todayCount').textContent=tasks.filter(t=>t.date===today()).length;
+document.getElementById('lateCount').textContent=tasks.filter(t=>!t.done&&t.date&&t.date<today()).length;
+document.getElementById('noteCount').textContent=notes.length;
+document.getElementById('doneCount').textContent=done;
+document.getElementById('recentTasks').innerHTML=tasks.slice(0,4).map(t=>`<div class="task ${t.done?'done':''}"><span>${escapeHTML(t.name)}</span></div>`).join('')||'<div class="empty">ابدأ بإضافة أول مهمة</div>';
+}
+function today(){
+let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function suggestPlan(){
+let pending=tasks.filter(t=>!t.done);
+document.getElementById('suggestion').innerHTML=pending.length?
+'مهامك المتبقية:<br>'+pending.map((t,i)=>(i+1)+'. '+escapeHTML(t.name)+' ('+t.priority+')').join('<br>')+'<br><br>ابدأ بالمهمة العاجلة ثم العالية الأولوية.':
+'ممتاز! لا توجد مهام متبقية. أضف مهامك الجديدة لنرتبها معًا.';
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function toggleTheme(){
+document.body.style.filter=document.body.style.filter?'':'brightness(1.2)';
+}
+function clearData(){
+if(confirm('هل أنت متأكد من مسح جميع بيانات RATEB؟')){
+tasks=[];notes=[];events=[];save();renderTasks();renderNotes();renderEvents();
+}
+}
+document.getElementById('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+update();
 </script>
 </body>
 </html>
