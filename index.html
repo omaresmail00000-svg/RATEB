@@ -1,325 +1,2080 @@
-
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b0a12">
-<title>RATEB | رتّب يومك</title>
-<style>
-:root{
---bg:#0b0a12;--card:#151421;--border:#292638;
---purple:#895cf6;--cyan:#32c9e9;--text:#f5f2ff;
---muted:#9995aa;--green:#42d6a4;
-}
-*{box-sizing:border-box}
-body{
-margin:0;background:radial-gradient(ellipse at 90% 0%,#302052 0%,transparent 42%),radial-gradient(ellipse at 5% 100%,#07343b 0%,transparent 35%),var(--bg);
-color:var(--text);font-family:Arial,sans-serif;padding-bottom:95px;
-}
-header{
-height:75px;padding:15px 20px;display:flex;align-items:center;
-justify-content:space-between;border-bottom:1px solid var(--border);
-background:#11101bdc;position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:bold;color:#b69aff}
-.logo small{display:block;font-size:11px;color:var(--muted);margin-top:5px}
-.avatar{background:linear-gradient(135deg,var(--purple),var(--cyan));padding:12px;border-radius:15px;font-weight:bold}
-main{max-width:700px;margin:auto;padding:22px 16px}
-h1{font-size:27px;margin:12px 0}
-p{color:var(--muted);line-height:1.8}
-.page{display:none}
-.page.active{display:block}
-.card{
-background:rgba(22,21,34,.94);border:1px solid var(--border);
-border-radius:25px;padding:20px;margin-bottom:16px;
-}
-.hero{background:linear-gradient(135deg,#34205b,#151421 65%,#07343b)}
-.progress{font-size:43px;font-weight:bold;margin:12px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#11101b;border:1px solid var(--border);padding:17px;border-radius:20px}
-.stat b{display:block;font-size:27px;margin-top:12px}
-button{
-border:0;background:linear-gradient(120deg,#895cf6,#6740bd);
-color:white;padding:13px 19px;border-radius:13px;
-font-size:15px;font-weight:bold;cursor:pointer;
-}
-input,textarea,select{
-width:100%;background:#100f19;color:white;
-border:1px solid #373346;border-radius:13px;
-padding:15px;margin:8px 0;font-size:15px;
-}
-textarea{min-height:110px;resize:vertical}
-.row{display:flex;gap:9px;align-items:center}
-.row input{flex:1;min-width:0}
-.task{
-background:#11101b;border:1px solid var(--border);
-border-radius:16px;padding:14px;margin:10px 0;
-display:flex;align-items:center;gap:10px;
-}
-.task span{flex:1;overflow-wrap:anywhere}
-.task.done span{text-decoration:line-through;color:#777}
-.task input{width:20px;margin:0;accent-color:#895cf6}
-.delete{background:#743747;padding:9px 12px}
-.small{font-size:12px;color:var(--muted)}
-.tag{color:#b69aff;font-size:12px}
-.nav{
-position:fixed;bottom:0;left:0;right:0;z-index:10;
-background:#13121eee;border-top:1px solid var(--border);
-display:flex;justify-content:space-around;padding:12px 3px 17px;
-}
-.nav button{
-background:transparent;color:#9995aa;padding:8px 5px;
-font-size:12px;flex:1;
-}
-.nav button.active{color:#b69aff}
-.nav button span{display:block;font-size:21px;margin-bottom:5px}
-.section-title{display:flex;justify-content:space-between;align-items:center}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رتّب RATTIB — AURA AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #09080f;
+      --bg-gradient: radial-gradient(circle at 80% 0%, rgba(124, 92, 255, 0.24), transparent 45%),
+                     radial-gradient(circle at 15% 25%, rgba(67, 56, 202, 0.16), transparent 40%),
+                     #09080f;
+      --surface: #14121d;
+      --surface-2: #1c1928;
+      --surface-hover: #231f33;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(139, 108, 255, 0.45);
+      --text-primary: #f6f5fb;
+      --text-secondary: #a39eb8;
+      --text-muted: #6f6a85;
+      --accent: #7c5cff;
+      --accent-2: #9b7dff;
+      --accent-soft: rgba(124, 92, 255, 0.16);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --nav-bg: rgba(16, 14, 24, 0.92);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    [data-theme="light"] {
+      --bg-main: #f5f4fa;
+      --bg-gradient: radial-gradient(circle at 85% 0%, rgba(124, 92, 255, 0.14), transparent 45%),
+                     #f5f4fa;
+      --surface: #ffffff;
+      --surface-2: #efedf7;
+      --surface-hover: #e6e3f3;
+      --border: rgba(20, 18, 29, 0.09);
+      --border-accent: rgba(124, 92, 255, 0.45);
+      --text-primary: #151221;
+      --text-secondary: #585270;
+      --text-muted: #86809e;
+      --accent: #6c47ff;
+      --accent-2: #7c5cff;
+      --accent-soft: rgba(108, 71, 255, 0.12);
+      --nav-bg: rgba(255, 255, 255, 0.94);
+      --shadow: 0 10px 25px rgba(21, 18, 33, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 96px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .app-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 28px;
+    }
+
+    /* Splash Screen */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      background: #0c0a12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      animation: pulseIn 0.7s ease;
+    }
+
+    .splash-logo-box {
+      width: 78px;
+      height: 78px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #8b6cff, #5b38e8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 34px rgba(124, 92, 255, 0.45);
+    }
+
+    .splash-title {
+      font-size: 42px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.05;
+      letter-spacing: -0.5px;
+    }
+
+    .splash-sub {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 3.5px;
+      color: #b7a6ff;
+      margin-top: 4px;
+    }
+
+    @keyframes pulseIn {
+      from { transform: scale(0.92); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Top Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-text {
+      text-align: right;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .brand-tagline {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .avatar-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #7c5cff, #5a38e0);
+      color: #fff;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-2);
+      border-color: var(--border-accent);
+    }
+
+    /* Typography & Cards */
+    .date-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .page-header-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .plus-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #8768ff, #6541f5);
+      border: none;
+      color: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35);
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    /* Home Progress Card */
+    .progress-card {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(20, 18, 29, 0.95) 65%);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    [data-theme="light"] .progress-card {
+      background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), #ffffff 70%);
+    }
+
+    .progress-percent {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 4px 0 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 96px;
+      height: 96px;
+    }
+
+    /* 2x2 Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .stat-box:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-1px);
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent-2);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Chart Card */
+    .chart-box {
+      background: #f8f7fc;
+      color: #1f1b33;
+      border-radius: var(--radius-md);
+      padding: 14px 12px 8px;
+      margin-top: 8px;
+    }
+
+    /* Inputs & Filters */
+    .input-field {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 10px;
+      transition: 0.2s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--accent);
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .pills-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .progress-bar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7c5cff, #22c55e);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* List Items */
+    .item-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #fff;
+      font-size: 12px;
+    }
+
+    .check-circle.done {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .item-title.done {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.12);
+      color: #f87171;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 34px 20px;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .empty-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #8768ff, #6541f5);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .secondary-btn {
+      background: var(--surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* AI Assistant View */
+    .ai-hero {
+      text-align: center;
+      padding: 18px 8px 12px;
+    }
+
+    .ai-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #4cc9f0, #7c5cff);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 28px rgba(124, 92, 255, 0.35);
+      color: #fff;
+    }
+
+    .prompt-chip {
+      width: 100%;
+      text-align: right;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.2s ease;
+    }
+
+    .prompt-chip:hover {
+      border-color: var(--border-accent);
+      background: var(--surface-2);
+    }
+
+    .chat-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .msg.user {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.bot {
+      align-self: flex-end;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-bar {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 508px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      z-index: 40;
+      box-shadow: var(--shadow);
+    }
+
+    .chat-input-bar input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      padding: 6px 8px;
+    }
+
+    .send-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Settings & Data Cards */
+    .segment-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .seg-btn {
+      padding: 11px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .seg-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #4b4663;
+      border-radius: 999px;
+      transition: 0.25s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      right: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.25s;
+    }
+
+    input:checked + .slider {
+      background: var(--accent);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(-20px);
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .data-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .data-stat.full {
+      grid-column: span 2;
+    }
+
+    .data-stat .num {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .data-stat .lbl {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-align: left;
+    }
+
+    /* Quick Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .sheet-modal {
+      width: 100%;
+      max-width: 540px;
+      background: var(--surface);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border: 1px solid var(--border);
+      padding: 20px 18px 28px;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0.6; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-item {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      color: var(--text-primary);
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      z-index: 60;
+      padding: 0 6px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 58px;
+    }
+
+    .nav-item.active {
+      color: var(--accent-2);
+    }
+
+    .nav-ai-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #56ccf2, #7c5cff);
+      border: 4px solid var(--bg-main);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-10px);
+      box-shadow: 0 10px 24px rgba(124, 92, 255, 0.45);
+      cursor: pointer;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-<div class="logo">RATEB <small>نظّم يومك وحقق أهدافك</small></div>
-<div class="avatar">R</div>
-</header>
+  <!-- Splash Screen -->
+  <div id="splash-screen">
+    <div class="splash-brand">
+      <div class="splash-logo-box">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+          <circle cx="5.5" cy="6.5" r="2.2" fill="#fff"/>
+          <rect x="10" y="5" width="10" height="3" rx="1.5" fill="#fff"/>
+          <rect x="6" y="11" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.85)"/>
+          <rect x="6" y="16.5" width="9.5" height="3" rx="1.5" fill="rgba(255,255,255,0.6)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="splash-title">رتّب</div>
+        <div class="splash-sub">RATTIB</div>
+      </div>
+    </div>
+  </div>
 
-<main>
+  <div id="toast" class="toast"></div>
 
-<section id="home" class="page active">
-<p id="today"></p>
-<h1>مساء الخير 👋</h1>
-<p>هذه نظرة سريعة على يومك.</p>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-actions">
+        <button class="icon-btn" onclick="navigate('settings')" title="الإعدادات">⚙️</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="تبديل الوضع">☀️</button>
+      </div>
 
-<div class="card hero">
-<p>إنجاز اليوم</p>
-<div class="progress" id="percent">0%</div>
-<div class="small" id="progressText">0 مكتملة · 0 متبقية</div>
-<div style="background:#302b40;height:9px;border-radius:20px;margin-top:18px;overflow:hidden">
-<div id="bar" style="height:100%;width:0%;background:linear-gradient(90deg,#895cf6,#32c9e9)"></div>
-</div>
-</div>
+      <div class="brand-block" onclick="navigate('home')">
+        <div class="brand-text">
+          <div class="brand-name">AURA AI</div>
+          <div class="brand-tagline">مساعدك الشخصي الذكي</div>
+        </div>
+        <div class="avatar-badge" id="header-avatar">A</div>
+      </div>
+    </header>
 
-<div class="stats">
-<div class="stat">📅 مهام اليوم<b id="todayCount">0</b></div>
-<div class="stat">⚠️ مهام متأخرة<b id="lateCount">0</b></div>
-<div class="stat">📝 ملاحظات<b id="noteCount">0</b></div>
-<div class="stat">✅ مكتملة<b id="doneCount">0</b></div>
-</div>
+    <!-- 1. HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="date-label" id="today-date-label"></div>
+      <h1 class="page-title" id="greeting-title">مساء الخير</h1>
+      <p class="page-subtitle">هذه نظرة سريعة على يومك.</p>
 
-<div class="card" style="margin-top:16px">
-<div class="section-title"><b>آخر المهام</b><span class="tag" onclick="showPage('tasks')">عرض الكل</span></div>
-<div id="recentTasks"></div>
-</div>
+      <div id="due-alert-banner" class="card-soft" style="display:none; border-color: var(--warning); margin-top: 12px;">
+        ⚠️ لديك مهام مستحقة أو متأخرة تتطلب المتابعة اليوم.
+      </div>
 
-<div class="card">
-<b>اختصارات سريعة</b>
-<div class="stats" style="margin-top:15px">
-<button onclick="showPage('tasks')">☑ المهام</button>
-<button onclick="showPage('notes')">📝 الملاحظات</button>
-<button onclick="showPage('calendar')">📅 التقويم</button>
-<button onclick="showPage('assistant')">✨ المساعد</button>
-</div>
-</div>
-</section>
+      <div class="progress-card" style="margin-top: 14px;">
+        <div>
+          <div style="font-size:14px; color:var(--text-secondary); font-weight:700;">إنجاز اليوم</div>
+          <div class="progress-percent" id="home-percent">0%</div>
+          <div class="progress-meta">
+            <span id="home-done-count">✓ 0 مكتملة</span>
+            <span id="home-rem-count">◔ 0 متبقية</span>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(124,92,255,0.2)" stroke-width="9"></circle>
+            <circle id="home-ring" cx="50" cy="50" r="40" fill="none" stroke="#22c55e" stroke-width="9"
+              stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+          </svg>
+        </div>
+      </div>
 
-<section id="tasks" class="page">
-<h1>المهام</h1>
-<p>رتّب أولوياتك وتابع إنجازك.</p>
-<div class="card">
-<input id="taskInput" placeholder="اكتب مهمة جديدة...">
-<div class="row">
-<select id="priority">
-<option value="عادية">أولوية عادية</option>
-<option value="عالية">أولوية عالية</option>
-<option value="عاجلة">عاجلة</option>
-</select>
-<input id="taskDate" type="date">
-</div>
-<button onclick="addTask()">+ إضافة مهمة</button>
-</div>
-<div class="card">
-<input id="taskSearch" placeholder="ابحث في المهام..." oninput="renderTasks()">
-<div class="section-title"><b>قائمة مهامي</b><span class="tag" id="taskTotal">0 مهام</span></div>
-<div id="taskList"></div>
-</div>
-</section>
+      <div class="grid-2">
+        <div class="stat-box" onclick="navigate('tasks', 'overdue')">
+          <div class="stat-top"><span>⚠️ متأخرة</span></div>
+          <div class="stat-num" id="stat-overdue">0</div>
+        </div>
+        <div class="stat-box" onclick="navigate('tasks', 'today')">
+          <div class="stat-top"><span>📅 مهام اليوم</span></div>
+          <div class="stat-num" id="stat-today">0</div>
+        </div>
+        <div class="stat-box" onclick="navigate('files')">
+          <div class="stat-top"><span>📁 ملفات</span></div>
+          <div class="stat-num" id="stat-files">0</div>
+        </div>
+        <div class="stat-box" onclick="navigate('notes')">
+          <div class="stat-top"><span>📝 ملاحظات</span></div>
+          <div class="stat-num" id="stat-notes">0</div>
+        </div>
+      </div>
 
-<section id="notes" class="page">
-<h1>الملاحظات</h1>
-<p>أفكارك ومعلوماتك في مكان واحد.</p>
-<div class="card">
-<input id="noteTitle" placeholder="عنوان الملاحظة">
-<textarea id="noteBody" placeholder="اكتب ملاحظتك هنا..."></textarea>
-<button onclick="addNote()">+ حفظ الملاحظة</button>
-</div>
-<div id="noteList"></div>
-</section>
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">المهام المكتملة — آخر 7 أيام</span>
+          <button class="link-btn" onclick="navigate('stats')">عرض الكل</button>
+        </div>
+        <div class="chart-box">
+          <canvas id="weeklyChart" height="140"></canvas>
+        </div>
+      </div>
 
-<section id="calendar" class="page">
-<h1>التقويم</h1>
-<p>نظّم مواعيدك وتابع ارتباطاتك.</p>
-<div class="card">
-<b>إضافة موعد جديد</b>
-<input id="eventTitle" placeholder="اسم الموعد">
-<input id="eventDate" type="date">
-<input id="eventTime" type="time">
-<button onclick="addEvent()">+ إضافة موعد</button>
-</div>
-<div class="card">
-<b>مواعيدي القادمة</b>
-<div id="eventList"></div>
-</div>
-</section>
+      <div class="card" id="daily-summary-card">
+        <div class="section-head">
+          <span class="section-title">✨ ملخص اليوم</span>
+        </div>
+        <div id="daily-summary-text" style="font-size:13.5px; color:var(--text-secondary);"></div>
+      </div>
 
-<section id="assistant" class="page">
-<h1>المساعد الذكي ✨</h1>
-<p>مساعدك لتنظيم يومك وترتيب أولوياتك.</p>
-<div class="card">
-<h3>كيف أساعدك اليوم؟</h3>
-<button onclick="suggestPlan()">اقترح خطة ليومي</button>
-<div id="suggestion" style="line-height:2;margin-top:15px"></div>
-<p class="small">هذه نسخة أولية من واجهة المساعد. ربط الذكاء الاصطناعي الفعلي يحتاج خدمة خارجية.</p>
-</div>
-</section>
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">آخر الأنشطة</span>
+        </div>
+        <div id="recent-activities-list" style="font-size:13.5px; color:var(--text-secondary);">لا توجد أنشطة حديثة.</div>
+      </div>
 
-<section id="settings" class="page">
-<h1>الإعدادات</h1>
-<p>خصّص RATEB كما يناسبك.</p>
-<div class="card">
-<b>المظهر</b>
-<p>الوضع الحالي: ليلي</p>
-<button onclick="toggleTheme()">تغيير المظهر</button>
-</div>
-<div class="card">
-<b>بيانات التطبيق</b>
-<p>يتم حفظ بياناتك على هذا المتصفح.</p>
-<button class="delete" onclick="clearData()">مسح جميع البيانات</button>
-</div>
-<div class="card">
-<b>RATEB</b>
-<p>الإصدار الأول 1.0</p>
-</div>
-</section>
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">المواعيد القادمة</span>
+          <button class="link-btn" onclick="navigate('calendar')">عرض الكل</button>
+        </div>
+        <div id="upcoming-events-list" style="font-size:13.5px; color:var(--text-secondary);">لا مواعيد قادمة.</div>
+      </div>
 
-</main>
+      <div class="section-head" style="margin-top:6px;">
+        <span class="section-title">✨ اختصارات سريعة</span>
+      </div>
+      <div class="grid-2">
+        <button class="stat-box" style="text-align:right;" onclick="navigate('tasks')">
+          <div style="font-weight:700;">📋 المهام</div>
+        </button>
+        <button class="stat-box" style="text-align:right;" onclick="navigate('notes')">
+          <div style="font-weight:700;">📄 الملاحظات</div>
+        </button>
+        <button class="stat-box" style="text-align:right;" onclick="navigate('files')">
+          <div style="font-weight:700;">📁 الملفات</div>
+        </button>
+        <button class="stat-box" style="text-align:right;" onclick="navigate('calendar')">
+          <div style="font-weight:700;">🗓️ التقويم</div>
+        </button>
+      </div>
+    </section>
 
-<nav class="nav">
-<button class="active" onclick="showPage('home',this)"><span>⌂</span>الرئيسية</button>
-<button onclick="showPage('tasks',this)"><span>☷</span>المهام</button>
-<button onclick="showPage('assistant',this)"><span>✧</span>المساعد</button>
-<button onclick="showPage('notes',this)"><span>▤</span>الملاحظات</button>
-<button onclick="showPage('settings',this)"><span>•••</span>المزيد</button>
-</nav>
+    <!-- 2. TASKS VIEW -->
+    <section id="view-tasks" class="view">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">المهام</h1>
+          <p class="page-subtitle">رتّب أولوياتك وتابع إنجازك.</p>
+        </div>
+        <button class="plus-btn" onclick="openTaskModal()">+</button>
+      </div>
 
-<script>
-let tasks=JSON.parse(localStorage.getItem('rateb_tasks')||'[]');
-let notes=JSON.parse(localStorage.getItem('rateb_notes')||'[]');
-let events=JSON.parse(localStorage.getItem('rateb_events')||'[]');
+      <input id="quick-task-input" class="input-field" type="text"
+        placeholder="+ إضافة سريعة — اكتب مهمة واضغط Enter"
+        onkeydown="if(event.key==='Enter') quickAddTask()" />
 
-function save(){
-localStorage.setItem('rateb_tasks',JSON.stringify(tasks));
-localStorage.setItem('rateb_notes',JSON.stringify(notes));
-localStorage.setItem('rateb_events',JSON.stringify(events));
-update();
-}
-function showPage(id,btn){
-document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else document.querySelectorAll('.nav button').forEach(b=>{
-if(b.getAttribute('onclick').includes("'"+id+"'"))b.classList.add('active');
-});
-if(id==='tasks')renderTasks();
-if(id==='notes')renderNotes();
-if(id==='calendar')renderEvents();
-}
-function addTask(){
-let name=document.getElementById('taskInput').value.trim();
-if(!name)return alert('اكتب اسم المهمة أولاً');
-tasks.unshift({id:Date.now(),name,priority:document.getElementById('priority').value,date:document.getElementById('taskDate').value,done:false});
-document.getElementById('taskInput').value='';
-save();renderTasks();
-}
-function renderTasks(){
-let q=document.getElementById('taskSearch').value.toLowerCase();
-let list=tasks.filter(t=>t.name.toLowerCase().includes(q));
-document.getElementById('taskTotal').textContent=tasks.length+' مهام';
-document.getElementById('taskList').innerHTML=list.length?list.map(t=>`
-<div class="task ${t.done?'done':''}">
-<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
-<span>${escapeHTML(t.name)}<br><small class="small">${t.priority} ${t.date?' · '+t.date:''}</small></span>
-<button class="delete" onclick="deleteTask(${t.id})">حذف</button>
-</div>`).join(''):'<div class="empty">لا توجد مهام بعد</div>';
-}
-function toggleTask(id){tasks=tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save();renderTasks()}
-function deleteTask(id){tasks=tasks.filter(t=>t.id!==id);save();renderTasks()}
-function addNote(){
-let title=document.getElementById('noteTitle').value.trim();
-let body=document.getElementById('noteBody').value.trim();
-if(!title&&!body)return alert('اكتب الملاحظة أولاً');
-notes.unshift({id:Date.now(),title,body});
-document.getElementById('noteTitle').value='';
-document.getElementById('noteBody').value='';
-save();renderNotes();
-}
-function renderNotes(){
-document.getElementById('noteList').innerHTML=notes.length?notes.map(n=>`
-<div class="card"><b>${escapeHTML(n.title||'ملاحظة')}</b><p>${escapeHTML(n.body)}</p><button class="delete" onclick="deleteNote(${n.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد ملاحظات بعد</div>';
-}
-function deleteNote(id){notes=notes.filter(n=>n.id!==id);save();renderNotes()}
-function addEvent(){
-let title=document.getElementById('eventTitle').value.trim();
-let date=document.getElementById('eventDate').value;
-let time=document.getElementById('eventTime').value;
-if(!title||!date)return alert('اكتب اسم الموعد وتاريخه');
-events.push({id:Date.now(),title,date,time});
-save();renderEvents();
-document.getElementById('eventTitle').value='';
-}
-function renderEvents(){
-events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
-document.getElementById('eventList').innerHTML=events.length?events.map(e=>`
-<div class="task"><span>${escapeHTML(e.title)}<br><small class="small">${e.date} ${e.time||''}</small></span><button class="delete" onclick="deleteEvent(${e.id})">حذف</button></div>`).join(''):'<div class="empty">لا توجد مواعيد قادمة</div>';
-}
-function deleteEvent(id){events=events.filter(e=>e.id!==id);save();renderEvents()}
-function update(){
-let done=tasks.filter(t=>t.done).length;
-let total=tasks.length;
-let pct=total?Math.round(done/total*100):0;
-document.getElementById('percent').textContent=pct+'%';
-document.getElementById('bar').style.width=pct+'%';
-document.getElementById('progressText').textContent=done+' مكتملة · '+(total-done)+' متبقية';
-document.getElementById('todayCount').textContent=tasks.filter(t=>t.date===today()).length;
-document.getElementById('lateCount').textContent=tasks.filter(t=>!t.done&&t.date&&t.date<today()).length;
-document.getElementById('noteCount').textContent=notes.length;
-document.getElementById('doneCount').textContent=done;
-document.getElementById('recentTasks').innerHTML=tasks.slice(0,4).map(t=>`<div class="task ${t.done?'done':''}"><span>${escapeHTML(t.name)}</span></div>`).join('')||'<div class="empty">ابدأ بإضافة أول مهمة</div>';
-}
-function today(){
-let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-function suggestPlan(){
-let pending=tasks.filter(t=>!t.done);
-document.getElementById('suggestion').innerHTML=pending.length?
-'مهامك المتبقية:<br>'+pending.map((t,i)=>(i+1)+'. '+escapeHTML(t.name)+' ('+t.priority+')').join('<br>')+'<br><br>ابدأ بالمهمة العاجلة ثم العالية الأولوية.':
-'ممتاز! لا توجد مهام متبقية. أضف مهامك الجديدة لنرتبها معًا.';
-}
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function toggleTheme(){
-document.body.style.filter=document.body.style.filter?'':'brightness(1.2)';
-}
-function clearData(){
-if(confirm('هل أنت متأكد من مسح جميع بيانات RATEB؟')){
-tasks=[];notes=[];events=[];save();renderTasks();renderNotes();renderEvents();
-}
-}
-document.getElementById('today').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-update();
-</script>
+      <input id="task-search-input" class="input-field" type="text"
+        placeholder="🔍 ابحث في المهام..." oninput="renderTasks()" />
+
+      <div class="card-soft" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:13.5px; font-weight:700;">⇅ الترتيب: ذكي</span>
+        <select id="task-sort-select" onchange="renderTasks()"
+          style="background:var(--surface); color:var(--text-primary); border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-size:12.5px;">
+          <option value="smart">ذكي</option>
+          <option value="newest">الأحدث</option>
+          <option value="priority">الأولوية</option>
+        </select>
+      </div>
+
+      <div class="pills-row" id="task-filters">
+        <button class="pill-btn active" data-filter="all" onclick="setTaskFilter('all')">الكل <span id="cnt-all">0</span></button>
+        <button class="pill-btn" data-filter="today" onclick="setTaskFilter('today')">اليوم <span id="cnt-today">0</span></button>
+        <button class="pill-btn" data-filter="upcoming" onclick="setTaskFilter('upcoming')">قادمة <span id="cnt-upcoming">0</span></button>
+        <button class="pill-btn" data-filter="overdue" onclick="setTaskFilter('overdue')">متأخرة <span id="cnt-overdue">0</span></button>
+        <button class="pill-btn" data-filter="done" onclick="setTaskFilter('done')">منجزة <span id="cnt-done">0</span></button>
+      </div>
+
+      <div class="progress-bar-card">
+        <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); font-weight:700;">
+          <span id="tasks-progress-label">0 متبقية · 0 مكتملة</span>
+          <span id="tasks-progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="tasks-progress-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="tasks-list"></div>
+    </section>
+
+    <!-- 3. AI ASSISTANT VIEW -->
+    <section id="view-ai" class="view">
+      <div class="page-header-row" style="align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="avatar-badge" style="background:linear-gradient(135deg,#4cc9f0,#7c5cff);">✦</div>
+          <div>
+            <div style="font-size:16px; font-weight:800;">المساعد الذكي</div>
+            <div style="font-size:12px; color:var(--text-secondary);">اسأل عن مهامك أو اطلب خطة ليومك.</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" onclick="clearAiChat()" title="محادثة جديدة">＋</button>
+          <button class="icon-btn" onclick="showAiHistoryToast()" title="سجل المحادثات">↺</button>
+          <button class="icon-btn" onclick="navigate('home')" title="رجوع">←</button>
+        </div>
+      </div>
+
+      <div class="ai-hero">
+        <div class="ai-avatar">✦</div>
+        <h2 style="font-size:22px; font-weight:800; margin-bottom:8px;">المساعد الذكي</h2>
+        <p style="font-size:13.5px; color:var(--text-secondary); max-width:360px; margin:0 auto;">
+          مرحبًا 👋 أنا مساعدك الذكي. أستطيع ترتيب أولوياتك، تلخيص مهامك، أو التخطيط لأسبوعك. من أين نبدأ؟
+        </p>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="prompt-chip" onclick="sendAiPrompt('رتّب مهامي حسب الأولوية')">
+          <span>📋</span><span>رتّب مهامي حسب الأولوية</span>
+        </button>
+        <button class="prompt-chip" onclick="sendAiPrompt('اقترح خطة ليومي')">
+          <span>✨</span><span>اقترح خطة ليومي</span>
+        </button>
+        <button class="prompt-chip" onclick="sendAiPrompt('لخّص مهامي المتأخرة')">
+          <span>⏰</span><span>لخّص مهامي المتأخرة</span>
+        </button>
+        <button class="prompt-chip" onclick="sendAiPrompt('ما مواعيدي القادمة؟')">
+          <span>📅</span><span>ما مواعيدي القادمة؟</span>
+        </button>
+      </div>
+
+      <div id="ai-chat-box" class="chat-box"></div>
+
+      <div class="chat-input-bar">
+        <input id="ai-input" type="text" placeholder="اكتب رسالتك..."
+          onkeydown="if(event.key==='Enter') sendAiPrompt()" />
+        <button class="send-circle" onclick="sendAiPrompt()">➤</button>
+      </div>
+    </section>
+
+    <!-- 4. NOTES VIEW -->
+    <section id="view-notes" class="view">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">الملاحظات</h1>
+          <p class="page-subtitle">أفكارك ومعلوماتك في مكان واحد.</p>
+        </div>
+        <button class="plus-btn" onclick="openNoteModal()">+</button>
+      </div>
+
+      <input id="note-search-input" class="input-field" type="text"
+        placeholder="🔍 ابحث في الملاحظات..." oninput="renderNotes()" />
+
+      <div class="pills-row">
+        <button class="pill-btn active" id="note-filter-all" onclick="setNoteFilter('all')">الكل</button>
+        <button class="pill-btn" id="note-filter-pinned" onclick="setNoteFilter('pinned')">📌 مثبّتة</button>
+      </div>
+
+      <div id="notes-count-label" style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
+        0 ملاحظة · 0 مثبّتة
+      </div>
+
+      <div id="notes-list"></div>
+    </section>
+
+    <!-- 5. MORE VIEW -->
+    <section id="view-more" class="view">
+      <h1 class="page-title" style="margin-bottom:14px;">قائمة سريعة</h1>
+
+      <div class="card">
+        <button class="sheet-item" onclick="navigate('files')">
+          <span>📁 الملفات</span><span>‹</span>
+        </button>
+        <button class="sheet-item" onclick="navigate('calendar')">
+          <span>📅 التقويم</span><span>‹</span>
+        </button>
+        <button class="sheet-item" onclick="navigate('stats')">
+          <span>📊 الإحصائيات</span><span>‹</span>
+        </button>
+        <button class="sheet-item" onclick="navigate('settings')">
+          <span>⚙️ الإعدادات</span><span>‹</span>
+        </button>
+
+        <div class="segment-group">
+          <button class="seg-btn" onclick="toggleTheme()">☀️ نهاري</button>
+          <button class="seg-btn" onclick="toggleLangToast()">文A English</button>
+        </div>
+
+        <button class="sheet-item" style="margin-top:12px; margin-bottom:0;" onclick="navigate('settings')">
+          <div>
+            <div id="more-user-name">Omar Ismail</div>
+            <div style="font-size:12px; color:var(--text-secondary);">الحساب</div>
+          </div>
+          <span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. SETTINGS VIEW -->
+    <section id="view-settings" class="view">
+      <h1 class="page-title">الإعدادات</h1>
+      <p class="page-subtitle" style="margin-bottom:16px;">خصّص التطبيق كما يناسبك.</p>
+
+      <!-- Profile -->
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">👤 الملف الشخصي</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
+          بياناتك محفوظة محلياً في متصفحك وجاهزة للتصدير.
+        </div>
+
+        <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+          <div>
+            <div id="profile-name-display" style="font-weight:800;">Omar Ismail</div>
+            <div id="profile-email-display" style="font-size:12.5px; color:var(--text-secondary);">omarpasha00000@gmail.com</div>
+          </div>
+          <div class="avatar-badge" style="background:#3b82f6;" id="profile-initial">O</div>
+        </div>
+
+        <label style="font-size:13px; color:var(--text-secondary); display:block; margin-bottom:6px;">الاسم المعروض</label>
+        <div style="display:flex; gap:8px;">
+          <input id="display-name-input" class="input-field" style="margin-bottom:0; flex:1;" type="text" placeholder="اسمك" />
+          <button class="primary-btn" onclick="saveProfileName()">حفظ</button>
+        </div>
+      </div>
+
+      <!-- Appearance & Language -->
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:8px;">文A المظهر واللغة</div>
+        <div style="font-size:13px; color:var(--text-secondary);">اللغة</div>
+        <div class="segment-group">
+          <button class="seg-btn" onclick="showToast('الواجهة العربية مفعّلة')">English</button>
+          <button class="seg-btn active">العربية</button>
+        </div>
+
+        <div style="font-size:13px; color:var(--text-secondary); margin-top:14px;">الوضع</div>
+        <div class="segment-group">
+          <button class="seg-btn" id="btn-light-mode" onclick="setTheme('light')">☀️ نهاري</button>
+          <button class="seg-btn active" id="btn-dark-mode" onclick="setTheme('dark')">🌙 ليلي</button>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="card">
+        <div style="font-weight:800; font-size:16px;">🔔 الإشعارات</div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">تنبيه المهام المستحقة</div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
+              شريط تنبيه في لوحة التحكم عند وجود مهام متأخرة أو مستحقة اليوم.
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-due-alert" checked onchange="saveSettingsToggles()">
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">ملخص اليوم</div>
+            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
+              بطاقة ملخص في لوحة التحكم تعرض إنجاز اليوم.
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-daily-summary" checked onchange="saveSettingsToggles()">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Your Data (JSON / LocalStorage) -->
+      <div class="card">
+        <div style="font-weight:800; font-size:16px;">🗄️ بياناتك</div>
+        <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
+          كل ما تضيفه محفوظ في بياناتك المحلية ويمكنك تصديره أو استيراده كملف JSON.
+        </div>
+
+        <div class="data-grid">
+          <div class="data-stat">
+            <div class="num" id="data-cnt-notes">0</div>
+            <div class="lbl">الملاحظات</div>
+          </div>
+          <div class="data-stat">
+            <div class="num" id="data-cnt-tasks">0</div>
+            <div class="lbl">المهام</div>
+          </div>
+          <div class="data-stat">
+            <div class="num" id="data-cnt-events">0</div>
+            <div class="lbl">التقويم</div>
+          </div>
+          <div class="data-stat">
+            <div class="num" id="data-cnt-files">0</div>
+            <div class="lbl">الملفات</div>
+          </div>
+          <div class="data-stat full">
+            <div class="num" id="data-cnt-ai">0</div>
+            <div class="lbl">المساعد</div>
+          </div>
+        </div>
+
+        <div class="segment-group" style="margin-top:14px;">
+          <button class="secondary-btn" onclick="exportJsonData()">⬇️ تصدير JSON</button>
+          <button class="secondary-btn" onclick="document.getElementById('import-json-file').click()">⬆️ استيراد JSON</button>
+          <input type="file" id="import-json-file" accept=".json" style="display:none" onchange="importJsonData(event)">
+        </div>
+
+        <button class="del-btn" style="width:100%; padding:12px; margin-top:10px; font-size:13.5px;" onclick="resetAllData()">
+          🗑️ مسح جميع البيانات
+        </button>
+      </div>
+
+      <!-- About Card -->
+      <div class="card">
+        <div style="font-weight:800; font-size:16px; margin-bottom:6px;">✦ AURA AI</div>
+        <div style="font-size:13px; color:var(--text-secondary); line-height:1.7;">
+          AURA AI — مساحة عمل شخصية تجمع المهام والملاحظات والملفات والتقويم مع مساعد ذكي.
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FILES VIEW -->
+    <section id="view-files" class="view">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">الملفات</h1>
+          <p class="page-subtitle">احفظ روابط وملفات عملك المرجعية.</p>
+        </div>
+        <button class="plus-btn" onclick="openFileModal()">+</button>
+      </div>
+      <div id="files-list"></div>
+    </section>
+
+    <!-- 8. CALENDAR VIEW -->
+    <section id="view-calendar" class="view">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">التقويم</h1>
+          <p class="page-subtitle">نظّم مواعيدك وأحداثك القادمة.</p>
+        </div>
+        <button class="plus-btn" onclick="openEventModal()">+</button>
+      </div>
+      <div id="events-list"></div>
+    </section>
+
+    <!-- 9. STATS VIEW -->
+    <section id="view-stats" class="view">
+      <div class="page-header-row">
+        <div>
+          <h1 class="page-title">الإحصائيات</h1>
+          <p class="page-subtitle">تحليل شامل لإنتاجيتك.</p>
+        </div>
+        <button class="secondary-btn" onclick="navigate('home')">رجوع</button>
+      </div>
+      <div class="card">
+        <div style="font-weight:700; margin-bottom:8px;">المهام المكتملة خلال آخر 7 أيام</div>
+        <div class="chart-box">
+          <canvas id="statsChart" height="170"></canvas>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal / Bottom Sheet for Adding Items -->
+  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
+    <div class="sheet-modal" id="modal-content"></div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" id="nav-home" onclick="navigate('home')">
+      <span>🏠</span><span>الرئيسية</span>
+    </button>
+    <button class="nav-item" id="nav-tasks" onclick="navigate('tasks')">
+      <span>☑️</span><span>المهام</span>
+    </button>
+    <button class="nav-ai-btn" id="nav-ai" onclick="navigate('ai')" title="المساعد الذكي">
+      ✦
+    </button>
+    <button class="nav-item" id="nav-notes" onclick="navigate('notes')">
+      <span>📄</span><span>الملاحظات</span>
+    </button>
+    <button class="nav-item" id="nav-more" onclick="navigate('more')">
+      <span>•••</span><span>المزيد</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'rattib_aura_ai_data_v1';
+
+    const defaultState = {
+      theme: 'dark',
+      profile: {
+        name: 'Omar Ismail',
+        email: 'omarpasha00000@gmail.com'
+      },
+      settings: {
+        dueAlert: true,
+        dailySummary: true
+      },
+      tasks: [],
+      notes: [],
+      files: [],
+      events: [],
+      activities: [],
+      aiMessages: []
+    };
+
+    let state = loadState();
+    let currentTaskFilter = 'all';
+    let currentNoteFilter = 'all';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          profile: { ...defaultState.profile, ...(parsed.profile || {}) },
+          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    function addActivity(title, type) {
+      state.activities.unshift({
+        id: Date.now(),
+        title,
+        type,
+        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+      });
+      state.activities = state.activities.slice(0, 15);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function setTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btn-dark-mode')?.classList.toggle('active', theme === 'dark');
+      document.getElementById('btn-light-mode')?.classList.toggle('active', theme === 'light');
+      saveState();
+      drawCharts();
+    }
+
+    function toggleTheme() {
+      setTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    function navigate(viewName, taskFilter = null) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const navEl = document.getElementById(`nav-${viewName}`);
+      if (navEl) navEl.classList.add('active');
+
+      if (viewName === 'tasks' && taskFilter) {
+        setTaskFilter(taskFilter);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      drawCharts();
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    /* TASKS */
+    function quickAddTask() {
+      const input = document.getElementById('quick-task-input');
+      const title = input.value.trim();
+      if (!title) return;
+      const todayStr = new Date().toISOString().slice(0, 10);
+      state.tasks.unshift({
+        id: Date.now(),
+        title,
+        dueDate: todayStr,
+        priority: 'medium',
+        done: false,
+        completedDate: null,
+        createdAt: Date.now()
+      });
+      addActivity(title, 'مهمة');
+      input.value = '';
+      saveState();
+      showToast('تمت إضافة المهمة');
+    }
+
+    function openTaskModal() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      openModal(`
+        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة مهمة جديدة</div>
+        <input id="m-task-title" class="input-field" placeholder="عنوان المهمة..." />
+        <label style="font-size:12.5px; color:var(--text-secondary);">تاريخ الاستحقاق</label>
+        <input id="m-task-date" class="input-field" type="date" value="${todayStr}" style="margin-top:6px;" />
+        <label style="font-size:12.5px; color:var(--text-secondary);">الأولوية</label>
+        <select id="m-task-prio" class="input-field" style="margin-top:6px;">
+          <option value="high">عالية</option>
+          <option value="medium" selected>متوسطة</option>
+          <option value="low">منخفضة</option>
+        </select>
+        <button class="primary-btn" style="width:100%;" onclick="submitTaskModal()">حفظ المهمة</button>
+      `);
+    }
+
+    function submitTaskModal() {
+      const title = document.getElementById('m-task-title').value.trim();
+      if (!title) return showToast('اكتب عنوان المهمة أولاً');
+      const dueDate = document.getElementById('m-task-date').value;
+      const priority = document.getElementById('m-task-prio').value;
+      state.tasks.unshift({
+        id: Date.now(),
+        title,
+        dueDate,
+        priority,
+        done: false,
+        completedDate: null,
+        createdAt: Date.now()
+      });
+      addActivity(title, 'مهمة');
+      closeModal();
+      saveState();
+    }
+
+    function toggleTaskDone(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      t.done = !t.done;
+      t.completedDate = t.done ? new Date().toISOString().slice(0, 10) : null;
+      saveState();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function setTaskFilter(filter) {
+      currentTaskFilter = filter;
+      document.querySelectorAll('#task-filters .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderTasks();
+    }
+
+    function getTaskCategory(task) {
+      const today = new Date().toISOString().slice(0, 10);
+      if (task.done) return 'done';
+      if (!task.dueDate) return 'upcoming';
+      if (task.dueDate < today) return 'overdue';
+      if (task.dueDate === today) return 'today';
+      return 'upcoming';
+    }
+
+    function renderTasks() {
+      const search = (document.getElementById('task-search-input')?.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('task-sort-select')?.value || 'smart';
+
+      const counts = { all: state.tasks.length, today: 0, upcoming: 0, overdue: 0, done: 0 };
+      state.tasks.forEach(t => {
+        const cat = getTaskCategory(t);
+        counts[cat]++;
+      });
+
+      document.getElementById('cnt-all').textContent = counts.all;
+      document.getElementById('cnt-today').textContent = counts.today;
+      document.getElementById('cnt-upcoming').textContent = counts.upcoming;
+      document.getElementById('cnt-overdue').textContent = counts.overdue;
+      document.getElementById('cnt-done').textContent = counts.done;
+
+      const doneCount = state.tasks.filter(t => t.done).length;
+      const remCount = state.tasks.length - doneCount;
+      const pct = state.tasks.length ? Math.round((doneCount / state.tasks.length) * 100) : 0;
+      document.getElementById('tasks-progress-label').textContent = `${remCount} متبقية · ${doneCount} مكتملة`;
+      document.getElementById('tasks-progress-pct').textContent = `${pct}%`;
+      document.getElementById('tasks-progress-fill').style.width = `${pct}%`;
+
+      let list = state.tasks.filter(t => {
+        const cat = getTaskCategory(t);
+        const matchFilter = currentTaskFilter === 'all' || cat === currentTaskFilter;
+        const matchSearch = !search || t.title.toLowerCase().includes(search);
+        return matchFilter && matchSearch;
+      });
+
+      const prioRank = { high: 3, medium: 2, low: 1 };
+      if (sortMode === 'priority') {
+        list.sort((a, b) => (prioRank[b.priority] || 1) - (prioRank[a.priority] || 1));
+      } else if (sortMode === 'smart') {
+        list.sort((a, b) => Number(a.done) - Number(b.done) || (prioRank[b.priority] || 1) - (prioRank[a.priority] || 1));
+      }
+
+      const container = document.getElementById('tasks-list');
+      if (!list.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <div class="empty-icon">✓</div>
+            <div style="font-weight:700; margin-bottom:6px;">لا توجد مهام هنا</div>
+            <div style="font-size:13px; color:var(--text-secondary);">أضف مهمة جديدة للبدء في متابعة إنجازك.</div>
+          </div>`;
+        return;
+      }
+
+      const prioAr = { high: 'عالية', medium: 'متوسطة', low: 'منخفضة' };
+      container.innerHTML = list.map(t => `
+        <div class="item-row">
+          <div class="item-main">
+            <div class="check-circle ${t.done ? 'done' : ''}" onclick="toggleTaskDone(${t.id})">${t.done ? '✓' : ''}</div>
+            <div>
+              <div class="item-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
+              <div class="item-meta">أولوية: ${prioAr[t.priority] || 'متوسطة'} ${t.dueDate ? '· ' + t.dueDate : ''}</div>
+            </div>
+          </div>
+          <button class="del-btn" onclick="deleteTask(${t.id})">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    /* NOTES */
+    function openNoteModal() {
+      openModal(`
+        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">ملاحظة جديدة</div>
+        <input id="m-note-title" class="input-field" placeholder="عنوان الملاحظة..." />
+        <textarea id="m-note-body" class="input-field" rows="4" placeholder="اكتب فكرتك أو ملاحظتك..."></textarea>
+        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px;">
+          <input type="checkbox" id="m-note-pin" /> تثبيت الملاحظة في الأعلى
+        </label>
+        <button class="primary-btn" style="width:100%;" onclick="submitNoteModal()">حفظ الملاحظة</button>
+      `);
+    }
+
+    function submitNoteModal() {
+      const title = document.getElementById('m-note-title').value.trim();
+      const body = document.getElementById('m-note-body').value.trim();
+      const pinned = document.getElementById('m-note-pin').checked;
+      if (!title && !body) return showToast('اكتب محتوى الملاحظة أولاً');
+      state.notes.unshift({
+        id: Date.now(),
+        title: title || 'ملاحظة بدون عنوان',
+        body,
+        pinned,
+        date: new Date().toLocaleDateString('ar-EG')
+      });
+      addActivity(title || 'ملاحظة جديدة', 'ملاحظة');
+      closeModal();
+      saveState();
+    }
+
+    function togglePinNote(id) {
+      const n = state.notes.find(x => x.id === id);
+      if (!n) return;
+      n.pinned = !n.pinned;
+      saveState();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function setNoteFilter(f) {
+      currentNoteFilter = f;
+      document.getElementById('note-filter-all').classList.toggle('active', f === 'all');
+      document.getElementById('note-filter-pinned').classList.toggle('active', f === 'pinned');
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const q = (document.getElementById('note-search-input')?.value || '').trim().toLowerCase();
+      const pinnedTotal = state.notes.filter(n => n.pinned).length;
+      document.getElementById('notes-count-label').textContent = `${state.notes.length} ملاحظة · ${pinnedTotal} مثبّتة`;
+
+      const filtered = state.notes
+        .filter(n => (currentNoteFilter === 'all' || n.pinned) && (!q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)))
+        .sort((a, b) => Number(b.pinned) - Number(a.pinned));
+
+      const container = document.getElementById('notes-list');
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="empty-box">
+            <div class="empty-icon">📄</div>
+            <div style="font-weight:700; margin-bottom:6px;">لا ملاحظات بعد</div>
+            <div style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">ابدأ بكتابة أول ملاحظة لك.</div>
+            <button class="primary-btn" onclick="openNoteModal()">+ ملاحظة جديدة</button>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(n => `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+            <div>
+              <div style="font-weight:800; font-size:15px;">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
+              <div style="font-size:13.5px; color:var(--text-secondary); margin-top:6px; white-space:pre-line;">${escapeHtml(n.body)}</div>
+              <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">${n.date}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="secondary-btn" style="padding:6px 10px; font-size:12px;" onclick="togglePinNote(${n.id})">${n.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
+              <button class="del-btn" onclick="deleteNote(${n.id})">حذف</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* FILES & CALENDAR */
+    function openFileModal() {
+      openModal(`
+        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة ملف أو رابط</div>
+        <input id="m-file-name" class="input-field" placeholder="اسم الملف أو المرجع..." />
+        <input id="m-file-url" class="input-field" placeholder="رابط أو وصف مختصر..." />
+        <button class="primary-btn" style="width:100%;" onclick="submitFileModal()">حفظ</button>
+      `);
+    }
+
+    function submitFileModal() {
+      const name = document.getElementById('m-file-name').value.trim();
+      if (!name) return showToast('اكتب اسم الملف');
+      const url = document.getElementById('m-file-url').value.trim();
+      state.files.unshift({ id: Date.now(), name, url, date: new Date().toLocaleDateString('ar-EG') });
+      addActivity(name, 'ملف');
+      closeModal();
+      saveState();
+    }
+
+    function renderFiles() {
+      const el = document.getElementById('files-list');
+      if (!state.files.length) {
+        el.innerHTML = `<div class="empty-box"><div style="font-weight:700;">لا توجد ملفات مضافة بعد</div></div>`;
+        return;
+      }
+      el.innerHTML = state.files.map(f => `
+        <div class="item-row">
+          <div>
+            <div class="item-title">📁 ${escapeHtml(f.name)}</div>
+            <div class="item-meta">${escapeHtml(f.url || 'ملف محفوظ')} · ${f.date}</div>
+          </div>
+          <button class="del-btn" onclick="state.files = state.files.filter(x=>x.id!==${f.id}); saveState();">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function openEventModal() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      openModal(`
+        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة موعد جديد</div>
+        <input id="m-ev-title" class="input-field" placeholder="عنوان الموعد..." />
+        <input id="m-ev-date" class="input-field" type="date" value="${todayStr}" />
+        <button class="primary-btn" style="width:100%;" onclick="submitEventModal()">حفظ الموعد</button>
+      `);
+    }
+
+    function submitEventModal() {
+      const title = document.getElementById('m-ev-title').value.trim();
+      const date = document.getElementById('m-ev-date').value;
+      if (!title) return showToast('اكتب عنوان الموعد');
+      state.events.push({ id: Date.now(), title, date });
+      state.events.sort((a, b) => a.date.localeCompare(b.date));
+      addActivity(title, 'موعد');
+      closeModal();
+      saveState();
+    }
+
+    function renderEvents() {
+      const el = document.getElementById('events-list');
+      if (!state.events.length) {
+        el.innerHTML = `<div class="empty-box"><div style="font-weight:700;">لا توجد مواعيد مجدولة</div></div>`;
+        return;
+      }
+      el.innerHTML = state.events.map(ev => `
+        <div class="item-row">
+          <div>
+            <div class="item-title">📅 ${escapeHtml(ev.title)}</div>
+            <div class="item-meta">${ev.date}</div>
+          </div>
+          <button class="del-btn" onclick="state.events = state.events.filter(x=>x.id!==${ev.id}); saveState();">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    /* AI ASSISTANT (LOCAL SMART ENGINE USING YOUR DATA) */
+    function sendAiPrompt(presetText = null) {
+      const input = document.getElementById('ai-input');
+      const text = (presetText || input.value || '').trim();
+      if (!text) return;
+      if (!presetText) input.value = '';
+
+      const reply = buildSmartAiReply(text);
+      state.aiMessages.push({ id: Date.now(), role: 'user', text });
+      state.aiMessages.push({ id: Date.now() + 1, role: 'bot', text: reply });
+      saveState();
+    }
+
+    function buildSmartAiReply(q) {
+      const openTasks = state.tasks.filter(t => !t.done);
+      const overdue = state.tasks.filter(t => getTaskCategory(t) === 'overdue');
+
+      if (q.includes('أولوية') || q.includes('رتّب')) {
+        if (!openTasks.length) return 'ليس لديك مهام مفتوحة حالياً! أضف مهمة من تبويب المهام لأرتبها لك.';
+        const rank = { high: 3, medium: 2, low: 1 };
+        const sorted = [...openTasks].sort((a, b) => (rank[b.priority] || 1) - (rank[a.priority] || 1));
+        return 'ترتيب مهامك حسب الأولوية:\n' + sorted.map((t, i) => `${i + 1}. ${t.title} (${t.priority})`).join('\n');
+      }
+      if (q.includes('خطة') || q.includes('يومي')) {
+        return `خطة مقترحة ليومك (${state.profile.name}):\n• ابدأ بأهم مهمة مفتوحة (${openTasks[0]?.title || 'تحديد هدف اليوم'})\n• راجع الملاحظات المثبّتة (${state.notes.filter(n => n.pinned).length})\n• تفقد المواعيد القادمة (${state.events.length})`;
+      }
+      if (q.includes('متأخرة')) {
+        if (!overdue.length) return 'ممتاز! لا توجد لديك أي مهام متأخرة حالياً.';
+        return 'مهامك المتأخرة:\n' + overdue.map(t => `• ${t.title} (${t.dueDate})`).join('\n');
+      }
+      if (q.includes('مواعيدي')) {
+        if (!state.events.length) return 'لا توجد مواعيد قادمة مسجلة في التقويم.';
+        return 'مواعيدك القادمة:\n' + state.events.map(e => `• ${e.title} — ${e.date}`).join('\n');
+      }
+      return `لديّ حالياً ${state.tasks.length} مهمة، ${state.notes.length} ملاحظة، ${state.files.length} ملف، و${state.events.length} موعد في بياناتك. اطلب مني ترتيب مهامك أو اقتراح خطة ليومك!`;
+    }
+
+    function clearAiChat() {
+      state.aiMessages = [];
+      saveState();
+      showToast('تم بدء محادثة جديدة');
+    }
+
+    function showAiHistoryToast() {
+      showToast(`عدد رسائل المحادثة المحفوظة: ${state.aiMessages.length}`);
+    }
+
+    function renderAiChat() {
+      const box = document.getElementById('ai-chat-box');
+      box.innerHTML = state.aiMessages.map(m => `
+        <div class="msg ${m.role}">${escapeHtml(m.text)}</div>
+      `).join('');
+    }
+
+    /* SETTINGS & DATA */
+    function saveProfileName() {
+      const val = document.getElementById('display-name-input').value.trim();
+      if (!val) return showToast('اكتب الاسم المعروض');
+      state.profile.name = val;
+      saveState();
+      showToast('تم حفظ الاسم المعروض');
+    }
+
+    function saveSettingsToggles() {
+      state.settings.dueAlert = document.getElementById('toggle-due-alert').checked;
+      state.settings.dailySummary = document.getElementById('toggle-daily-summary').checked;
+      saveState();
+    }
+
+    function exportJsonData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rattib-aura-ai-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف البيانات JSON');
+    }
+
+    function importJsonData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...structuredClone(defaultState), ...parsed };
+          saveState();
+          showToast('تم استيراد البيانات بنجاح');
+        } catch {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm('هل أنت متأكد من مسح جميع البيانات المحفوظة؟')) return;
+      state = structuredClone(defaultState);
+      saveState();
+      showToast('تم مسح جميع البيانات');
+    }
+
+    function toggleLangToast() {
+      showToast('تم ضبط التطبيق على اللغة العربية');
+    }
+
+    /* HOME & CHARTS */
+    function renderHome() {
+      const now = new Date();
+      document.getElementById('today-date-label').textContent = now.toLocaleDateString('ar-EG', {
+        weekday: 'long', day: 'numeric', month: 'long'
+      });
+      const hr = now.getHours();
+      document.getElementById('greeting-title').textContent = hr < 12 ? 'صباح الخير' : 'مساء الخير';
+
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      const rem = total - done;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('home-percent').textContent = `${pct}%`;
+      document.getElementById('home-done-count').textContent = `✓ ${done} مكتملة`;
+      document.getElementById('home-rem-count').textContent = `◔ ${rem} متبقية`;
+
+      const circ = 251.2;
+      document.getElementById('home-ring').style.strokeDashoffset = circ - (circ * pct) / 100;
+
+      const overdueCount = state.tasks.filter(t => getTaskCategory(t) === 'overdue').length;
+      const todayCount = state.tasks.filter(t => getTaskCategory(t) === 'today').length;
+
+      document.getElementById('stat-overdue').textContent = overdueCount;
+      document.getElementById('stat-today').textContent = todayCount;
+      document.getElementById('stat-files').textContent = state.files.length;
+      document.getElementById('stat-notes').textContent = state.notes.length;
+
+      document.getElementById('due-alert-banner').style.display =
+        (state.settings.dueAlert && (overdueCount > 0 || todayCount > 0)) ? 'block' : 'none';
+
+      const sumCard = document.getElementById('daily-summary-card');
+      sumCard.style.display = state.settings.dailySummary ? 'block' : 'none';
+      document.getElementById('daily-summary-text').textContent =
+        `${done} مكتملة · ${rem} متبقية · ${state.notes.length} ملاحظة · ${state.files.length} ملف`;
+
+      const actEl = document.getElementById('recent-activities-list');
+      actEl.innerHTML = state.activities.length
+        ? state.activities.slice(0, 4).map(a => `<div style="padding:6px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><span>${escapeHtml(a.title)} <small style="color:var(--text-muted)">(${a.type})</small></span><span>${a.time}</span></div>`).join('')
+        : 'لا توجد أنشطة حديثة.';
+
+      const evEl = document.getElementById('upcoming-events-list');
+      evEl.innerHTML = state.events.length
+        ? state.events.slice(0, 3).map(e => `<div style="padding:6px 0; display:flex; justify-content:space-between;"><span>${escapeHtml(e.title)}</span><span>${e.date}</span></div>`).join('')
+        : 'لا مواعيد قادمة.';
+    }
+
+    function renderSettingsAndData() {
+      const initial = (state.profile.name || 'A').charAt(0).toUpperCase();
+      document.getElementById('header-avatar').textContent = initial;
+      document.getElementById('profile-initial').textContent = initial;
+      document.getElementById('profile-name-display').textContent = state.profile.name;
+      document.getElementById('more-user-name').textContent = state.profile.name;
+      document.getElementById('profile-email-display').textContent = state.profile.email;
+
+      document.getElementById('toggle-due-alert').checked = state.settings.dueAlert;
+      document.getElementById('toggle-daily-summary').checked = state.settings.dailySummary;
+
+      document.getElementById('data-cnt-notes').textContent = state.notes.length;
+      document.getElementById('data-cnt-tasks').textContent = state.tasks.length;
+      document.getElementById('data-cnt-events').textContent = state.events.length;
+      document.getElementById('data-cnt-files').textContent = state.files.length;
+      document.getElementById('data-cnt-ai').textContent = state.aiMessages.length;
+    }
+
+    function drawCharts() {
+      ['weeklyChart', 'statsChart'].forEach(id => {
+        const canvas = document.getElementById(id);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = canvas.parentElement.clientWidth - 24;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const days = ['الخميس', 'الجمعة', 'السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء'];
+        const counts = days.map((_, idx) => {
+          const d = new Date();
+          d.setDate(d.getDate() - (6 - idx));
+          const key = d.toISOString().slice(0, 10);
+          return state.tasks.filter(t => t.done && t.completedDate === key).length;
+        });
+
+        const maxVal = Math.max(1, ...counts);
+        const padLeft = 28, padRight = 14, padTop = 14, padBottom = 26;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        ctx.strokeStyle = '#d8d4ea';
+        ctx.fillStyle = '#6f6a85';
+        ctx.font = '11px Cairo, sans-serif';
+
+        [0, 0.5, 1].forEach(frac => {
+          const y = padTop + plotH * (1 - frac);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, y);
+          ctx.lineTo(w - padRight, y);
+          ctx.stroke();
+          const labelVal = Math.round(frac * maxVal * 10) / 10;
+          ctx.fillText(String(labelVal), 4, y + 4);
+        });
+
+        ctx.strokeStyle = '#7c5cff';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        counts.forEach((val, i) => {
+          const x = padLeft + (plotW * i) / (days.length - 1);
+          const y = padTop + plotH * (1 - val / maxVal);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+          ctx.fillText(days[i], x - 18, h - 6);
+        });
+        ctx.stroke();
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderAll() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      renderHome();
+      renderTasks();
+      renderNotes();
+      renderFiles();
+      renderEvents();
+      renderAiChat();
+      renderSettingsAndData();
+      drawCharts();
+    }
+
+    window.addEventListener('resize', drawCharts);
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('hidden');
+      }, 900);
+    });
+  </script>
 </body>
 </html>
