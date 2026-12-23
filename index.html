@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رتّب RATTIB</title>
   <link rel="icon" type="image/png" href="./apple-touch-icon.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
-    
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,112 +73,60 @@
     }
 
     .app-container {
-      max-width: 540px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 16px 16px 28px;
+      padding: 16px 16px 32px;
     }
 
-    /* Splash Screen */
-    #splash-screen {
-      position: fixed;
-      inset: 0;
-      background: #0c0a12;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
-    }
-
-    #splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .splash-brand {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      animation: pulseIn 0.7s ease;
-    }
-
-    .splash-logo-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #8b6cff, #5b38e8);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 14px 34px rgba(124, 92, 255, 0.45);
-    }
-
-    .splash-title {
-      font-size: 42px;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1.05;
-      letter-spacing: -0.5px;
-    }
-
-    .splash-sub {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 3.5px;
-      color: #b7a6ff;
-      margin-top: 4px;
-    }
-
-    @keyframes pulseIn {
-      from { transform: scale(0.92); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-
-    /* Top Header */
     .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 20px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      backdrop-filter: blur(12px);
     }
 
-    .brand-block {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .brand-text {
-      text-align: right;
-    }
-
-    .brand-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      line-height: 1.15;
-    }
-
-    .brand-tagline {
-      font-size: 11.5px;
-      color: var(--text-secondary);
+      gap: 12px;
+      min-width: 0;
     }
 
     .avatar-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7c5cff, #5a38e0);
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
       font-weight: 800;
       font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
@@ -191,315 +138,239 @@
     .icon-btn {
       width: 40px;
       height: 40px;
-      border-radius: 13px;
-      background: var(--surface);
+      border-radius: 12px;
       border: 1px solid var(--border);
+      background: var(--surface-2);
       color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 17px;
+      display: grid;
+      place-items: center;
       cursor: pointer;
       transition: 0.2s ease;
     }
 
     .icon-btn:hover {
-      background: var(--surface-2);
+      background: var(--surface-hover);
       border-color: var(--border-accent);
     }
 
-    /* Typography & Cards */
-    .date-label {
-      font-size: 13px;
-      color: var(--text-secondary);
+    .view-section {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-head .date-label {
+      font-size: 12px;
+      color: var(--accent-2);
+      font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .page-title {
-      font-size: 28px;
+    .section-head h2 {
+      font-size: 24px;
       font-weight: 800;
       line-height: 1.25;
     }
 
-    .page-subtitle {
-      font-size: 13.5px;
+    .section-head p {
+      font-size: 13px;
       color: var(--text-secondary);
-      margin-top: 4px;
-    }
-
-    .page-header-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .plus-btn {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #8768ff, #6541f5);
-      border: none;
-      color: #fff;
-      font-size: 24px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(124, 92, 255, 0.35);
-      flex-shrink: 0;
+      margin-top: 2px;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 14px;
+      padding: 16px;
       box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
 
-    .card-soft {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    /* Home Progress Card */
-    .progress-card {
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.22), rgba(20, 18, 29, 0.95) 65%);
-      border: 1px solid var(--border-accent);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+    .card-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .progress-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 14px;
     }
 
-    [data-theme="light"] .progress-card {
-      background: linear-gradient(135deg, rgba(124, 92, 255, 0.14), #ffffff 70%);
-    }
-
-    .progress-percent {
-      font-size: 38px;
-      font-weight: 800;
-      line-height: 1.1;
-      margin: 4px 0 10px;
-    }
-
-    .progress-meta {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      font-size: 13px;
-      color: var(--text-secondary);
-      flex-wrap: wrap;
-    }
-
-    .ring-wrap {
-      position: relative;
-      width: 96px;
-      height: 96px;
+    .ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--pct, 0%), var(--surface-2) 0);
+      display: grid;
+      place-items: center;
       flex-shrink: 0;
+      position: relative;
     }
 
-    .ring-wrap svg {
-      transform: rotate(-90deg);
-      width: 96px;
-      height: 96px;
+    .ring::before {
+      content: "";
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--surface);
+      position: absolute;
     }
 
-    /* 2x2 Grid */
-    .grid-2 {
+    .ring span {
+      position: relative;
+      z-index: 1;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 14px;
     }
 
-    .stat-box {
+    .stat-tile {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
-      cursor: pointer;
-      transition: 0.2s ease;
+      padding: 14px;
     }
 
-    .stat-box:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-1px);
-    }
-
-    .stat-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      margin-bottom: 10px;
-    }
-
-    .stat-num {
-      font-size: 28px;
+    .stat-tile .num {
+      font-size: 24px;
       font-weight: 800;
-      text-align: left;
+      margin-top: 6px;
     }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .link-btn {
-      background: none;
-      border: none;
-      color: var(--accent-2);
+    .stat-tile .lbl {
       font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      color: var(--text-secondary);
+      font-weight: 600;
     }
 
-    /* Chart Card */
-    .chart-box {
-      background: #f8f7fc;
-      color: #1f1b33;
-      border-radius: var(--radius-md);
-      padding: 14px 12px 8px;
-      margin-top: 8px;
-    }
-
-    /* Inputs & Filters */
-    .input-field {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
-      color: var(--text-primary);
-      font-size: 14px;
-      outline: none;
-      margin-bottom: 10px;
-      transition: 0.2s ease;
-    }
-
-    .input-field:focus {
-      border-color: var(--accent);
-    }
-
-    .input-field::placeholder {
-      color: var(--text-muted);
-    }
-
-    .pills-row {
+    .form-row {
       display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 12px;
-      scrollbar-width: none;
-    }
-
-    .pills-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .pill-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-secondary);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .pill-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .progress-bar-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      margin-bottom: 12px;
-    }
-
-    .progress-track {
-      height: 7px;
-      background: var(--surface-2);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 10px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #7c5cff, #22c55e);
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    /* List Items */
-    .item-row {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 15px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 10px;
     }
 
-    .item-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex: 1;
-      min-width: 0;
+    input[type="text"],
+    input[type="email"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.2s ease;
     }
 
-    .check-circle {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-      display: flex;
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      color: #fff;
-      font-size: 12px;
+      gap: 6px;
     }
 
-    .check-circle.done {
-      background: var(--success);
-      border-color: var(--success);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      border-radius: 10px;
+    }
+
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .list-item-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
     }
 
     .item-title {
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
       word-break: break-word;
     }
 
@@ -509,950 +380,368 @@
     }
 
     .item-meta {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .profile-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+
+    .profile-preview .name {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .profile-preview .email {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+    }
+
+    .switch-row p {
       font-size: 12px;
       color: var(--text-secondary);
       margin-top: 2px;
     }
 
-    .del-btn {
-      background: rgba(239, 68, 68, 0.12);
-      color: #f87171;
-      border: none;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .empty-box {
-      background: var(--surface);
+    .bottom-nav {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 560px;
+      background: var(--nav-bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 34px 20px;
-      text-align: center;
-      margin-top: 8px;
-    }
-
-    .empty-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 15px;
-      background: var(--surface-2);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 12px;
-      color: var(--text-secondary);
-    }
-
-    .primary-btn {
-      background: linear-gradient(135deg, #8768ff, #6541f5);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .secondary-btn {
-      background: var(--surface-2);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 11px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    /* AI Assistant View */
-    .ai-hero {
-      text-align: center;
-      padding: 18px 8px 12px;
-    }
-
-    .ai-avatar {
-      width: 66px;
-      height: 66px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #4cc9f0, #7c5cff);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 28px rgba(124, 92, 255, 0.35);
-      color: #fff;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      z-index: 30;
     }
 
-    .prompt-chip {
-      width: 100%;
-      text-align: right;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 10px;
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      padding: 8px 4px;
+      border-radius: 14px;
       cursor: pointer;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 700;
       transition: 0.2s ease;
     }
 
-    .prompt-chip:hover {
-      border-color: var(--border-accent);
-      background: var(--surface-2);
-    }
-
-    .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0 16px;
-    }
-
-    .msg {
-      max-width: 88%;
-      padding: 12px 15px;
-      border-radius: 16px;
-      font-size: 13.5px;
-      line-height: 1.65;
-      white-space: pre-line;
-    }
-
-    .msg.user {
-      align-self: flex-start;
-      background: var(--accent);
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg.bot {
-      align-self: flex-end;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-input-bar {
-      position: fixed;
-      bottom: 78px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 508px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 40;
-      box-shadow: var(--shadow);
-    }
-
-    .chat-input-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--text-primary);
-      font-size: 14px;
-      outline: none;
-      padding: 6px 8px;
-    }
-
-    .send-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 13px;
-      background: var(--accent);
-      border: none;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    /* Settings & Data Cards */
-    .segment-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .seg-btn {
-      padding: 11px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 13.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .seg-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .toggle-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 10px;
-    }
-
-    .switch {
-      position: relative;
-      width: 46px;
-      height: 26px;
-      flex-shrink: 0;
-    }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background: #4b4663;
-      border-radius: 999px;
-      transition: 0.25s;
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      height: 20px;
-      width: 20px;
-      right: 3px;
-      bottom: 3px;
-      background: #fff;
-      border-radius: 50%;
-      transition: 0.25s;
-    }
-
-    input:checked + .slider {
-      background: var(--accent);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(-20px);
-    }
-
-    .data-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .data-stat {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-
-    .data-stat.full {
-      grid-column: span 2;
-    }
-
-    .data-stat .num {
-      font-size: 22px;
-      font-weight: 800;
-      text-align: left;
-    }
-
-    .data-stat .lbl {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-top: 4px;
-      text-align: left;
-    }
-
-    /* Quick Sheet Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 80;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .sheet-modal {
-      width: 100%;
-      max-width: 540px;
-      background: var(--surface);
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      border: 1px solid var(--border);
-      padding: 20px 18px 28px;
-      animation: slideUp 0.25s ease;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(40px); opacity: 0.6; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-
-    .sheet-item {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px 16px;
-      color: var(--text-primary);
-      font-size: 14.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 72px;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-around;
-      z-index: 60;
-      padding: 0 6px;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      min-width: 58px;
-    }
-
-    .nav-item.active {
+    .nav-btn.active {
+      background: var(--accent-soft);
       color: var(--accent-2);
-    }
-
-    .nav-ai-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #56ccf2, #7c5cff);
-      border: 4px solid var(--bg-main);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: translateY(-10px);
-      box-shadow: 0 10px 24px rgba(124, 92, 255, 0.45);
-      cursor: pointer;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
     }
 
     .toast {
       position: fixed;
-      top: 18px;
+      bottom: 84px;
       left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #fff;
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-accent);
+      padding: 9px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: 0.25s ease;
+      z-index: 50;
+      box-shadow: var(--shadow);
     }
 
     .toast.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-
-  <!-- Splash Screen -->
-  <div id="splash-screen">
-    <div class="splash-brand">
-      <div class="splash-logo-box">
-        <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
-          <circle cx="5.5" cy="6.5" r="2.2" fill="#fff"/>
-          <rect x="10" y="5" width="10" height="3" rx="1.5" fill="#fff"/>
-          <rect x="6" y="11" width="14" height="3" rx="1.5" fill="rgba(255,255,255,0.85)"/>
-          <rect x="6" y="16.5" width="9.5" height="3" rx="1.5" fill="rgba(255,255,255,0.6)"/>
-        </svg>
-      </div>
-      <div>
-        <div class="splash-title">رتّب</div>
-        <div class="splash-sub">RATTIB</div>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="toast"></div>
-
   <div class="app-container">
-    <!-- Top Header -->
     <header class="top-header">
-      <div class="header-actions">
-        <button class="icon-btn" onclick="navigate('settings')" title="الإعدادات">⚙️</button>
-        <button class="icon-btn" onclick="toggleTheme()" title="تبديل الوضع">☀️</button>
-      </div>
-
-      <div class="brand-block" onclick="navigate('home')">
+      <div class="brand-group">
+        <div class="avatar-badge" id="headerAvatar">ر</div>
         <div class="brand-text">
-          <div class="brand-name">AURA AI</div>
-          <div class="brand-tagline">مساعدك الشخصي الذكي</div>
+          <h1 id="headerBrandTitle">رتّب</h1>
+          <p id="headerUserSubtitle">منظّم مهامك وملاحظاتك</p>
         </div>
-        <div class="avatar-badge" id="header-avatar">A</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="تبديل المظهر">☀️</button>
+        <button class="icon-btn" id="quickSettingsBtn" title="الإعدادات">⚙️</button>
       </div>
     </header>
 
-    <!-- 1. HOME VIEW -->
-    <section id="view-home" class="view active">
-      <div class="date-label" id="today-date-label"></div>
-      <h1 class="page-title" id="greeting-title">مساء الخير</h1>
-      <p class="page-subtitle">هذه نظرة سريعة على يومك.</p>
-
-      <div id="due-alert-banner" class="card-soft" style="display:none; border-color: var(--warning); margin-top: 12px;">
-        ⚠️ لديك مهام مستحقة أو متأخرة تتطلب المتابعة اليوم.
-      </div>
-
-      <div class="progress-card" style="margin-top: 14px;">
-        <div>
-          <div style="font-size:14px; color:var(--text-secondary); font-weight:700;">إنجاز اليوم</div>
-          <div class="progress-percent" id="home-percent">0%</div>
-          <div class="progress-meta">
-            <span id="home-done-count">✓ 0 مكتملة</span>
-            <span id="home-rem-count">◔ 0 متبقية</span>
-          </div>
-        </div>
-        <div class="ring-wrap">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" fill="none" stroke="rgba(124,92,255,0.2)" stroke-width="9"></circle>
-            <circle id="home-ring" cx="50" cy="50" r="40" fill="none" stroke="#22c55e" stroke-width="9"
-              stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
-          </svg>
-        </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="stat-box" onclick="navigate('tasks', 'overdue')">
-          <div class="stat-top"><span>⚠️ متأخرة</span></div>
-          <div class="stat-num" id="stat-overdue">0</div>
-        </div>
-        <div class="stat-box" onclick="navigate('tasks', 'today')">
-          <div class="stat-top"><span>📅 مهام اليوم</span></div>
-          <div class="stat-num" id="stat-today">0</div>
-        </div>
-        <div class="stat-box" onclick="navigate('files')">
-          <div class="stat-top"><span>📁 ملفات</span></div>
-          <div class="stat-num" id="stat-files">0</div>
-        </div>
-        <div class="stat-box" onclick="navigate('notes')">
-          <div class="stat-top"><span>📝 ملاحظات</span></div>
-          <div class="stat-num" id="stat-notes">0</div>
-        </div>
+    <!-- الرئيسية -->
+    <section class="view-section active" id="view-home">
+      <div class="section-head">
+        <div class="date-label" id="todayDateLabel"></div>
+        <h2 id="greetingTitle">مرحباً بك</h2>
+        <p id="greetingSubtitle">نظّم يومك ومهامك وملاحظاتك بسهولة.</p>
       </div>
 
       <div class="card">
-        <div class="section-head">
-          <span class="section-title">المهام المكتملة — آخر 7 أيام</span>
-          <button class="link-btn" onclick="navigate('stats')">عرض الكل</button>
-        </div>
-        <div class="chart-box">
-          <canvas id="weeklyChart" height="140"></canvas>
-        </div>
-      </div>
-
-      <div class="card" id="daily-summary-card">
-        <div class="section-head">
-          <span class="section-title">✨ ملخص اليوم</span>
-        </div>
-        <div id="daily-summary-text" style="font-size:13.5px; color:var(--text-secondary);"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <span class="section-title">آخر الأنشطة</span>
-        </div>
-        <div id="recent-activities-list" style="font-size:13.5px; color:var(--text-secondary);">لا توجد أنشطة حديثة.</div>
-      </div>
-
-      <div class="card">
-        <div class="section-head">
-          <span class="section-title">المواعيد القادمة</span>
-          <button class="link-btn" onclick="navigate('calendar')">عرض الكل</button>
-        </div>
-        <div id="upcoming-events-list" style="font-size:13.5px; color:var(--text-secondary);">لا مواعيد قادمة.</div>
-      </div>
-
-      <div class="section-head" style="margin-top:6px;">
-        <span class="section-title">✨ اختصارات سريعة</span>
-      </div>
-      <div class="grid-2">
-        <button class="stat-box" style="text-align:right;" onclick="navigate('tasks')">
-          <div style="font-weight:700;">📋 المهام</div>
-        </button>
-        <button class="stat-box" style="text-align:right;" onclick="navigate('notes')">
-          <div style="font-weight:700;">📄 الملاحظات</div>
-        </button>
-        <button class="stat-box" style="text-align:right;" onclick="navigate('files')">
-          <div style="font-weight:700;">📁 الملفات</div>
-        </button>
-        <button class="stat-box" style="text-align:right;" onclick="navigate('calendar')">
-          <div style="font-weight:700;">🗓️ التقويم</div>
-        </button>
-      </div>
-    </section>
-
-    <!-- 2. TASKS VIEW -->
-    <section id="view-tasks" class="view">
-      <div class="page-header-row">
-        <div>
-          <h1 class="page-title">المهام</h1>
-          <p class="page-subtitle">رتّب أولوياتك وتابع إنجازك.</p>
-        </div>
-        <button class="plus-btn" onclick="openTaskModal()">+</button>
-      </div>
-
-      <input id="quick-task-input" class="input-field" type="text"
-        placeholder="+ إضافة سريعة — اكتب مهمة واضغط Enter"
-        onkeydown="if(event.key==='Enter') quickAddTask()" />
-
-      <input id="task-search-input" class="input-field" type="text"
-        placeholder="🔍 ابحث في المهام..." oninput="renderTasks()" />
-
-      <div class="card-soft" style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-size:13.5px; font-weight:700;">⇅ الترتيب: ذكي</span>
-        <select id="task-sort-select" onchange="renderTasks()"
-          style="background:var(--surface); color:var(--text-primary); border:1px solid var(--border); border-radius:10px; padding:6px 10px; font-size:12.5px;">
-          <option value="smart">ذكي</option>
-          <option value="newest">الأحدث</option>
-          <option value="priority">الأولوية</option>
-        </select>
-      </div>
-
-      <div class="pills-row" id="task-filters">
-        <button class="pill-btn active" data-filter="all" onclick="setTaskFilter('all')">الكل <span id="cnt-all">0</span></button>
-        <button class="pill-btn" data-filter="today" onclick="setTaskFilter('today')">اليوم <span id="cnt-today">0</span></button>
-        <button class="pill-btn" data-filter="upcoming" onclick="setTaskFilter('upcoming')">قادمة <span id="cnt-upcoming">0</span></button>
-        <button class="pill-btn" data-filter="overdue" onclick="setTaskFilter('overdue')">متأخرة <span id="cnt-overdue">0</span></button>
-        <button class="pill-btn" data-filter="done" onclick="setTaskFilter('done')">منجزة <span id="cnt-done">0</span></button>
-      </div>
-
-      <div class="progress-bar-card">
-        <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--text-secondary); font-weight:700;">
-          <span id="tasks-progress-label">0 متبقية · 0 مكتملة</span>
-          <span id="tasks-progress-pct">0%</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="tasks-progress-fill" style="width:0%"></div>
-        </div>
-      </div>
-
-      <div id="tasks-list"></div>
-    </section>
-
-    <!-- 3. AI ASSISTANT VIEW -->
-    <section id="view-ai" class="view">
-      <div class="page-header-row" style="align-items:center;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <div class="avatar-badge" style="background:linear-gradient(135deg,#4cc9f0,#7c5cff);">✦</div>
+        <div class="progress-box">
           <div>
-            <div style="font-size:16px; font-weight:800;">المساعد الذكي</div>
-            <div style="font-size:12px; color:var(--text-secondary);">اسأل عن مهامك أو اطلب خطة ليومك.</div>
+            <div class="card-title" style="margin-bottom:4px;">إنجاز المهام</div>
+            <p class="card-sub" id="progressSummary" style="margin-bottom:0;">0 مكتملة من أصل 0 مهام</p>
+          </div>
+          <div class="ring" id="progressRing" style="--pct: 0%;">
+            <span id="progressPct">0%</span>
           </div>
         </div>
-        <div class="header-actions">
-          <button class="icon-btn" onclick="clearAiChat()" title="محادثة جديدة">＋</button>
-          <button class="icon-btn" onclick="showAiHistoryToast()" title="سجل المحادثات">↺</button>
-          <button class="icon-btn" onclick="navigate('home')" title="رجوع">←</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="lbl">المهام</div>
+          <div class="num" id="homeTasksCount">0</div>
         </div>
-      </div>
-
-      <div class="ai-hero">
-        <div class="ai-avatar">✦</div>
-        <h2 style="font-size:22px; font-weight:800; margin-bottom:8px;">المساعد الذكي</h2>
-        <p style="font-size:13.5px; color:var(--text-secondary); max-width:360px; margin:0 auto;">
-          مرحبًا 👋 أنا مساعدك الذكي. أستطيع ترتيب أولوياتك، تلخيص مهامك، أو التخطيط لأسبوعك. من أين نبدأ؟
-        </p>
-      </div>
-
-      <div style="margin-top:14px;">
-        <button class="prompt-chip" onclick="sendAiPrompt('رتّب مهامي حسب الأولوية')">
-          <span>📋</span><span>رتّب مهامي حسب الأولوية</span>
-        </button>
-        <button class="prompt-chip" onclick="sendAiPrompt('اقترح خطة ليومي')">
-          <span>✨</span><span>اقترح خطة ليومي</span>
-        </button>
-        <button class="prompt-chip" onclick="sendAiPrompt('لخّص مهامي المتأخرة')">
-          <span>⏰</span><span>لخّص مهامي المتأخرة</span>
-        </button>
-        <button class="prompt-chip" onclick="sendAiPrompt('ما مواعيدي القادمة؟')">
-          <span>📅</span><span>ما مواعيدي القادمة؟</span>
-        </button>
-      </div>
-
-      <div id="ai-chat-box" class="chat-box"></div>
-
-      <div class="chat-input-bar">
-        <input id="ai-input" type="text" placeholder="اكتب رسالتك..."
-          onkeydown="if(event.key==='Enter') sendAiPrompt()" />
-        <button class="send-circle" onclick="sendAiPrompt()">➤</button>
+        <div class="stat-tile">
+          <div class="lbl">الملاحظات</div>
+          <div class="num" id="homeNotesCount">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="lbl">الأحداث</div>
+          <div class="num" id="homeEventsCount">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="lbl">الملفات</div>
+          <div class="num" id="homeFilesCount">0</div>
+        </div>
       </div>
     </section>
 
-    <!-- 4. NOTES VIEW -->
-    <section id="view-notes" class="view">
-      <div class="page-header-row">
-        <div>
-          <h1 class="page-title">الملاحظات</h1>
-          <p class="page-subtitle">أفكارك ومعلوماتك في مكان واحد.</p>
-        </div>
-        <button class="plus-btn" onclick="openNoteModal()">+</button>
+    <!-- المهام -->
+    <section class="view-section" id="view-tasks">
+      <div class="section-head">
+        <h2>المهام</h2>
+        <p>أضف مهامك وحدد مواعيدها وتابع إنجازها.</p>
       </div>
-
-      <input id="note-search-input" class="input-field" type="text"
-        placeholder="🔍 ابحث في الملاحظات..." oninput="renderNotes()" />
-
-      <div class="pills-row">
-        <button class="pill-btn active" id="note-filter-all" onclick="setNoteFilter('all')">الكل</button>
-        <button class="pill-btn" id="note-filter-pinned" onclick="setNoteFilter('pinned')">📌 مثبّتة</button>
-      </div>
-
-      <div id="notes-count-label" style="font-size:12.5px; color:var(--text-secondary); margin-bottom:10px;">
-        0 ملاحظة · 0 مثبّتة
-      </div>
-
-      <div id="notes-list"></div>
-    </section>
-
-    <!-- 5. MORE VIEW -->
-    <section id="view-more" class="view">
-      <h1 class="page-title" style="margin-bottom:14px;">قائمة سريعة</h1>
 
       <div class="card">
-        <button class="sheet-item" onclick="navigate('files')">
-          <span>📁 الملفات</span><span>‹</span>
-        </button>
-        <button class="sheet-item" onclick="navigate('calendar')">
-          <span>📅 التقويم</span><span>‹</span>
-        </button>
-        <button class="sheet-item" onclick="navigate('stats')">
-          <span>📊 الإحصائيات</span><span>‹</span>
-        </button>
-        <button class="sheet-item" onclick="navigate('settings')">
-          <span>⚙️ الإعدادات</span><span>‹</span>
-        </button>
-
-        <div class="segment-group">
-          <button class="seg-btn" onclick="toggleTheme()">☀️ نهاري</button>
-          <button class="seg-btn" onclick="toggleLangToast()">文A English</button>
+        <div class="form-row">
+          <input type="text" id="taskInput" placeholder="اكتب مهمة جديدة..." />
+          <input type="date" id="taskDateInput" style="max-width: 175px;" />
         </div>
+        <button class="btn btn-primary" id="addTaskBtn" style="width:100%;">إضافة مهمة</button>
+      </div>
 
-        <button class="sheet-item" style="margin-top:12px; margin-bottom:0;" onclick="navigate('settings')">
-          <div>
-            <div id="more-user-name">Omar Ismail</div>
-            <div style="font-size:12px; color:var(--text-secondary);">الحساب</div>
-          </div>
-          <span>→</span>
-        </button>
+      <div class="card">
+        <div class="card-title">قائمة المهام</div>
+        <div id="tasksList"></div>
       </div>
     </section>
 
-    <!-- 6. SETTINGS VIEW -->
-    <section id="view-settings" class="view">
-      <h1 class="page-title">الإعدادات</h1>
-      <p class="page-subtitle" style="margin-bottom:16px;">خصّص التطبيق كما يناسبك.</p>
+    <!-- الملاحظات والتقويم والملفات -->
+    <section class="view-section" id="view-workspace">
+      <div class="section-head">
+        <h2>المساحة الشخصية</h2>
+        <p>ملاحظاتك، مواعيد التقويم، وقائمة ملفاتك ومراجعك.</p>
+      </div>
 
-      <!-- Profile -->
       <div class="card">
-        <div style="font-weight:800; font-size:16px; margin-bottom:4px;">👤 الملف الشخصي</div>
-        <div style="font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;">
-          بياناتك محفوظة محلياً في متصفحك وجاهزة للتصدير.
+        <div class="card-title">ملاحظة سريعة</div>
+        <textarea id="noteInput" placeholder="اكتب ملاحظتك هنا..."></textarea>
+        <div style="margin-top:10px;">
+          <button class="btn btn-primary" id="addNoteBtn">حفظ الملاحظة</button>
         </div>
+        <div id="notesList" style="margin-top:12px;"></div>
+      </div>
 
-        <div class="card-soft" style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <div class="card">
+        <div class="card-title">التقويم والمواعيد</div>
+        <div class="form-row">
+          <input type="text" id="eventTitleInput" placeholder="عنوان الموعد أو الحدث..." />
+          <input type="date" id="eventDateInput" style="max-width: 175px;" />
+        </div>
+        <button class="btn btn-secondary" id="addEventBtn" style="width:100%;">إضافة موعد</button>
+        <div id="eventsList" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">الملفات والروابط</div>
+        <div class="form-row">
+          <input type="text" id="fileNameInput" placeholder="اسم الملف أو المرجع..." />
+          <input type="text" id="fileNoteInput" placeholder="وصف مختصر أو رابط..." />
+        </div>
+        <button class="btn btn-secondary" id="addFileBtn" style="width:100%;">إضافة سجل ملف</button>
+        <div id="filesList" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- الإعدادات -->
+    <section class="view-section" id="view-settings">
+      <div class="section-head">
+        <h2>الإعدادات</h2>
+        <p>خصّص ملفك الشخصي ومظهر التطبيق وإدارة بياناتك.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">الملف الشخصي</div>
+        <p class="card-sub">بياناتك محفوظة محلياً في متصفحك فقط ولا توجد بيانات افتراضية مثبتة.</p>
+
+        <div class="profile-preview">
+          <div class="avatar-badge" id="profileAvatar">ر</div>
           <div>
-            <div id="profile-name-display" style="font-weight:800;">Omar Ismail</div>
-            <div id="profile-email-display" style="font-size:12.5px; color:var(--text-secondary);">omarpasha00000@gmail.com</div>
+            <div class="name" id="profileNameDisplay">لم يتم تحديد الاسم بعد</div>
+            <div class="email" id="profileEmailDisplay">لم يتم إدخال بريد إلكتروني</div>
           </div>
-          <div class="avatar-badge" style="background:#3b82f6;" id="profile-initial">O</div>
         </div>
 
-        <label style="font-size:13px; color:var(--text-secondary); display:block; margin-bottom:6px;">الاسم المعروض</label>
-        <div style="display:flex; gap:8px;">
-          <input id="display-name-input" class="input-field" style="margin-bottom:0; flex:1;" type="text" placeholder="اسمك" />
-          <button class="primary-btn" onclick="saveProfileName()">حفظ</button>
+        <div class="form-row">
+          <input type="text" id="profileNameInput" placeholder="اكتب اسمك..." />
+          <input type="email" id="profileEmailInput" placeholder="بريدك الإلكتروني (اختياري)" />
+        </div>
+        <button class="btn btn-primary" id="saveProfileBtn" style="width:100%;">حفظ بياناتي</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">المظهر والخيارات</div>
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:14px;">الوضع الليلي</strong>
+            <p>تبديل الألوان بين الداكن والفاتح.</p>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="settingsThemeBtn">تبديل</button>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <strong style="font-size:14px;">ملخص الإنجاز اليومي</strong>
+            <p>عرض حالة إنجاز المهام في الصفحة الرئيسية.</p>
+          </div>
+          <input type="checkbox" id="dailySummaryToggle" style="width:20px; height:20px; cursor:pointer;" />
         </div>
       </div>
 
-      <!-- Appearance & Language -->
       <div class="card">
-        <div style="font-weight:800; font-size:16px; margin-bottom:8px;">文A المظهر واللغة</div>
-        <div style="font-size:13px; color:var(--text-secondary);">اللغة</div>
-        <div class="segment-group">
-          <button class="seg-btn" onclick="showToast('الواجهة العربية مفعّلة')">English</button>
-          <button class="seg-btn active">العربية</button>
-        </div>
-
-        <div style="font-size:13px; color:var(--text-secondary); margin-top:14px;">الوضع</div>
-        <div class="segment-group">
-          <button class="seg-btn" id="btn-light-mode" onclick="setTheme('light')">☀️ نهاري</button>
-          <button class="seg-btn active" id="btn-dark-mode" onclick="setTheme('dark')">🌙 ليلي</button>
-        </div>
-      </div>
-
-      <!-- Notifications -->
-      <div class="card">
-        <div style="font-weight:800; font-size:16px;">🔔 الإشعارات</div>
-
-        <div class="toggle-row">
-          <div>
-            <div style="font-weight:700; font-size:14px;">تنبيه المهام المستحقة</div>
-            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
-              شريط تنبيه في لوحة التحكم عند وجود مهام متأخرة أو مستحقة اليوم.
-            </div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="toggle-due-alert" checked onchange="saveSettingsToggles()">
-            <span class="slider"></span>
+        <div class="card-title">بياناتك</div>
+        <p class="card-sub">تصدير نسخة احتياطية بصيغة JSON أو استعادتها أو مسح البيانات المحلية.</p>
+        <div class="two-col" style="margin-bottom:10px;">
+          <button class="btn btn-secondary" id="exportJsonBtn">تصدير JSON</button>
+          <label class="btn btn-secondary" style="cursor:pointer;">
+            استيراد JSON
+            <input type="file" id="importJsonInput" accept="application/json" hidden />
           </label>
         </div>
-
-        <div class="toggle-row">
-          <div>
-            <div style="font-weight:700; font-size:14px;">ملخص اليوم</div>
-            <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
-              بطاقة ملخص في لوحة التحكم تعرض إنجاز اليوم.
-            </div>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="toggle-daily-summary" checked onchange="saveSettingsToggles()">
-            <span class="slider"></span>
-          </label>
-        </div>
+        <button class="btn btn-danger" id="clearAllDataBtn" style="width:100%;">مسح جميع البيانات</button>
       </div>
 
-      <!-- Your Data (JSON / LocalStorage) -->
       <div class="card">
-        <div style="font-weight:800; font-size:16px;">🗄️ بياناتك</div>
-        <div style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">
-          كل ما تضيفه محفوظ في بياناتك المحلية ويمكنك تصديره أو استيراده كملف JSON.
-        </div>
-
-        <div class="data-grid">
-          <div class="data-stat">
-            <div class="num" id="data-cnt-notes">0</div>
-            <div class="lbl">الملاحظات</div>
-          </div>
-          <div class="data-stat">
-            <div class="num" id="data-cnt-tasks">0</div>
-            <div class="lbl">المهام</div>
-          </div>
-          <div class="data-stat">
-            <div class="num" id="data-cnt-events">0</div>
-            <div class="lbl">التقويم</div>
-          </div>
-          <div class="data-stat">
-            <div class="num" id="data-cnt-files">0</div>
-            <div class="lbl">الملفات</div>
-          </div>
-          <div class="data-stat full">
-            <div class="num" id="data-cnt-ai">0</div>
-            <div class="lbl">المساعد</div>
-          </div>
-        </div>
-
-        <div class="segment-group" style="margin-top:14px;">
-          <button class="secondary-btn" onclick="exportJsonData()">⬇️ تصدير JSON</button>
-          <button class="secondary-btn" onclick="document.getElementById('import-json-file').click()">⬆️ استيراد JSON</button>
-          <input type="file" id="import-json-file" accept=".json" style="display:none" onchange="importJsonData(event)">
-        </div>
-
-        <button class="del-btn" style="width:100%; padding:12px; margin-top:10px; font-size:13.5px;" onclick="resetAllData()">
-          🗑️ مسح جميع البيانات
-        </button>
-      </div>
-
-      <!-- About Card -->
-      <div class="card">
-        <div style="font-weight:800; font-size:16px; margin-bottom:6px;">✦ AURA AI</div>
-        <div style="font-size:13px; color:var(--text-secondary); line-height:1.7;">
-          AURA AI — مساحة عمل شخصية تجمع المهام والملاحظات والملفات والتقويم مع مساعد ذكي.
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FILES VIEW -->
-    <section id="view-files" class="view">
-      <div class="page-header-row">
-        <div>
-          <h1 class="page-title">الملفات</h1>
-          <p class="page-subtitle">احفظ روابط وملفات عملك المرجعية.</p>
-        </div>
-        <button class="plus-btn" onclick="openFileModal()">+</button>
-      </div>
-      <div id="files-list"></div>
-    </section>
-
-    <!-- 8. CALENDAR VIEW -->
-    <section id="view-calendar" class="view">
-      <div class="page-header-row">
-        <div>
-          <h1 class="page-title">التقويم</h1>
-          <p class="page-subtitle">نظّم مواعيدك وأحداثك القادمة.</p>
-        </div>
-        <button class="plus-btn" onclick="openEventModal()">+</button>
-      </div>
-      <div id="events-list"></div>
-    </section>
-
-    <!-- 9. STATS VIEW -->
-    <section id="view-stats" class="view">
-      <div class="page-header-row">
-        <div>
-          <h1 class="page-title">الإحصائيات</h1>
-          <p class="page-subtitle">تحليل شامل لإنتاجيتك.</p>
-        </div>
-        <button class="secondary-btn" onclick="navigate('home')">رجوع</button>
-      </div>
-      <div class="card">
-        <div style="font-weight:700; margin-bottom:8px;">المهام المكتملة خلال آخر 7 أيام</div>
-        <div class="chart-box">
-          <canvas id="statsChart" height="170"></canvas>
-        </div>
+        <div class="card-title">رتّب ✦</div>
+        <p class="card-sub" style="margin-bottom:0;">رتّب — مساحة عمل شخصية لتنظيم المهام والملاحظات والمواعيد والملفات محلياً.</p>
       </div>
     </section>
   </div>
 
-  <!-- Modal / Bottom Sheet for Adding Items -->
-  <div id="modal-backdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
-    <div class="sheet-modal" id="modal-content"></div>
-  </div>
-
-  <!-- Bottom Navigation -->
   <nav class="bottom-nav">
-    <button class="nav-item active" id="nav-home" onclick="navigate('home')">
-      <span>🏠</span><span>الرئيسية</span>
+    <button class="nav-btn active" data-target="view-home">
+      <span>🏠</span>
+      <span>الرئيسية</span>
     </button>
-    <button class="nav-item" id="nav-tasks" onclick="navigate('tasks')">
-      <span>☑️</span><span>المهام</span>
+    <button class="nav-btn" data-target="view-tasks">
+      <span>✅</span>
+      <span>المهام</span>
     </button>
-    <button class="nav-ai-btn" id="nav-ai" onclick="navigate('ai')" title="المساعد الذكي">
-      ✦
+    <button class="nav-btn" data-target="view-workspace">
+      <span>🗂️</span>
+      <span>المساحة</span>
     </button>
-    <button class="nav-item" id="nav-notes" onclick="navigate('notes')">
-      <span>📄</span><span>الملاحظات</span>
-    </button>
-    <button class="nav-item" id="nav-more" onclick="navigate('more')">
-      <span>•••</span><span>المزيد</span>
+    <button class="nav-btn" data-target="view-settings">
+      <span>⚙️</span>
+      <span>الإعدادات</span>
     </button>
   </nav>
 
-  <script>
-    const STORAGE_KEY = 'rattib_aura_ai_data_v1';
+  <div class="toast" id="toastBox"></div>
 
-    const defaultState = {
-      theme: 'dark',
-      profile: {
-        name: 'Omar Ismail',
-        email: 'omarpasha00000@gmail.com'
-      },
-      settings: {
-        dueAlert: true,
-        dailySummary: true
-      },
-      tasks: [],
-      notes: [],
-      files: [],
-      events: [],
-      activities: [],
-      aiMessages: []
-    };
+  <script>
+    const STORAGE_KEY = 'rattib_app_state_v1';
+
+    function getDefaultState() {
+      return {
+        theme: 'dark',
+        dailySummary: true,
+        profile: {
+          name: '',
+          email: ''
+        },
+        tasks: [],
+        notes: [],
+        events: [],
+        files: []
+      };
+    }
 
     let state = loadState();
-    let currentTaskFilter = 'all';
-    let currentNoteFilter = 'all';
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        if (!raw) return getDefaultState();
         const parsed = JSON.parse(raw);
+        const def = getDefaultState();
         return {
-          ...structuredClone(defaultState),
+          ...def,
           ...parsed,
-          profile: { ...defaultState.profile, ...(parsed.profile || {}) },
-          settings: { ...defaultState.settings, ...(parsed.settings || {}) }
+          profile: {
+            ...def.profile,
+            ...(parsed.profile || {})
+          },
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : [],
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          events: Array.isArray(parsed.events) ? parsed.events : [],
+          files: Array.isArray(parsed.files) ? parsed.files : []
         };
-      } catch {
-        return structuredClone(defaultState);
+      } catch (e) {
+        return getDefaultState();
       }
     }
 
@@ -1461,623 +750,325 @@
       renderAll();
     }
 
-    function addActivity(title, type) {
-      state.activities.unshift({
-        id: Date.now(),
-        title,
-        type,
-        time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
-      });
-      state.activities = state.activities.slice(0, 15);
-    }
-
     function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function setTheme(theme) {
-      state.theme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('btn-dark-mode')?.classList.toggle('active', theme === 'dark');
-      document.getElementById('btn-light-mode')?.classList.toggle('active', theme === 'light');
-      saveState();
-      drawCharts();
-    }
-
-    function toggleTheme() {
-      setTheme(state.theme === 'dark' ? 'light' : 'dark');
-    }
-
-    function navigate(viewName, taskFilter = null) {
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const target = document.getElementById(`view-${viewName}`);
-      if (target) target.classList.add('active');
-
-      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-      const navEl = document.getElementById(`nav-${viewName}`);
-      if (navEl) navEl.classList.add('active');
-
-      if (viewName === 'tasks' && taskFilter) {
-        setTaskFilter(taskFilter);
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      drawCharts();
-    }
-
-    function openModal(html) {
-      document.getElementById('modal-content').innerHTML = html;
-      document.getElementById('modal-backdrop').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.remove('open');
-    }
-
-    /* TASKS */
-    function quickAddTask() {
-      const input = document.getElementById('quick-task-input');
-      const title = input.value.trim();
-      if (!title) return;
-      const todayStr = new Date().toISOString().slice(0, 10);
-      state.tasks.unshift({
-        id: Date.now(),
-        title,
-        dueDate: todayStr,
-        priority: 'medium',
-        done: false,
-        completedDate: null,
-        createdAt: Date.now()
-      });
-      addActivity(title, 'مهمة');
-      input.value = '';
-      saveState();
-      showToast('تمت إضافة المهمة');
-    }
-
-    function openTaskModal() {
-      const todayStr = new Date().toISOString().slice(0, 10);
-      openModal(`
-        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة مهمة جديدة</div>
-        <input id="m-task-title" class="input-field" placeholder="عنوان المهمة..." />
-        <label style="font-size:12.5px; color:var(--text-secondary);">تاريخ الاستحقاق</label>
-        <input id="m-task-date" class="input-field" type="date" value="${todayStr}" style="margin-top:6px;" />
-        <label style="font-size:12.5px; color:var(--text-secondary);">الأولوية</label>
-        <select id="m-task-prio" class="input-field" style="margin-top:6px;">
-          <option value="high">عالية</option>
-          <option value="medium" selected>متوسطة</option>
-          <option value="low">منخفضة</option>
-        </select>
-        <button class="primary-btn" style="width:100%;" onclick="submitTaskModal()">حفظ المهمة</button>
-      `);
-    }
-
-    function submitTaskModal() {
-      const title = document.getElementById('m-task-title').value.trim();
-      if (!title) return showToast('اكتب عنوان المهمة أولاً');
-      const dueDate = document.getElementById('m-task-date').value;
-      const priority = document.getElementById('m-task-prio').value;
-      state.tasks.unshift({
-        id: Date.now(),
-        title,
-        dueDate,
-        priority,
-        done: false,
-        completedDate: null,
-        createdAt: Date.now()
-      });
-      addActivity(title, 'مهمة');
-      closeModal();
-      saveState();
-    }
-
-    function toggleTaskDone(id) {
-      const t = state.tasks.find(x => x.id === id);
-      if (!t) return;
-      t.done = !t.done;
-      t.completedDate = t.done ? new Date().toISOString().slice(0, 10) : null;
-      saveState();
-    }
-
-    function deleteTask(id) {
-      state.tasks = state.tasks.filter(x => x.id !== id);
-      saveState();
-    }
-
-    function setTaskFilter(filter) {
-      currentTaskFilter = filter;
-      document.querySelectorAll('#task-filters .pill-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === filter);
-      });
-      renderTasks();
-    }
-
-    function getTaskCategory(task) {
-      const today = new Date().toISOString().slice(0, 10);
-      if (task.done) return 'done';
-      if (!task.dueDate) return 'upcoming';
-      if (task.dueDate < today) return 'overdue';
-      if (task.dueDate === today) return 'today';
-      return 'upcoming';
-    }
-
-    function renderTasks() {
-      const search = (document.getElementById('task-search-input')?.value || '').trim().toLowerCase();
-      const sortMode = document.getElementById('task-sort-select')?.value || 'smart';
-
-      const counts = { all: state.tasks.length, today: 0, upcoming: 0, overdue: 0, done: 0 };
-      state.tasks.forEach(t => {
-        const cat = getTaskCategory(t);
-        counts[cat]++;
-      });
-
-      document.getElementById('cnt-all').textContent = counts.all;
-      document.getElementById('cnt-today').textContent = counts.today;
-      document.getElementById('cnt-upcoming').textContent = counts.upcoming;
-      document.getElementById('cnt-overdue').textContent = counts.overdue;
-      document.getElementById('cnt-done').textContent = counts.done;
-
-      const doneCount = state.tasks.filter(t => t.done).length;
-      const remCount = state.tasks.length - doneCount;
-      const pct = state.tasks.length ? Math.round((doneCount / state.tasks.length) * 100) : 0;
-      document.getElementById('tasks-progress-label').textContent = `${remCount} متبقية · ${doneCount} مكتملة`;
-      document.getElementById('tasks-progress-pct').textContent = `${pct}%`;
-      document.getElementById('tasks-progress-fill').style.width = `${pct}%`;
-
-      let list = state.tasks.filter(t => {
-        const cat = getTaskCategory(t);
-        const matchFilter = currentTaskFilter === 'all' || cat === currentTaskFilter;
-        const matchSearch = !search || t.title.toLowerCase().includes(search);
-        return matchFilter && matchSearch;
-      });
-
-      const prioRank = { high: 3, medium: 2, low: 1 };
-      if (sortMode === 'priority') {
-        list.sort((a, b) => (prioRank[b.priority] || 1) - (prioRank[a.priority] || 1));
-      } else if (sortMode === 'smart') {
-        list.sort((a, b) => Number(a.done) - Number(b.done) || (prioRank[b.priority] || 1) - (prioRank[a.priority] || 1));
-      }
-
-      const container = document.getElementById('tasks-list');
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="empty-box">
-            <div class="empty-icon">✓</div>
-            <div style="font-weight:700; margin-bottom:6px;">لا توجد مهام هنا</div>
-            <div style="font-size:13px; color:var(--text-secondary);">أضف مهمة جديدة للبدء في متابعة إنجازك.</div>
-          </div>`;
-        return;
-      }
-
-      const prioAr = { high: 'عالية', medium: 'متوسطة', low: 'منخفضة' };
-      container.innerHTML = list.map(t => `
-        <div class="item-row">
-          <div class="item-main">
-            <div class="check-circle ${t.done ? 'done' : ''}" onclick="toggleTaskDone(${t.id})">${t.done ? '✓' : ''}</div>
-            <div>
-              <div class="item-title ${t.done ? 'done' : ''}">${escapeHtml(t.title)}</div>
-              <div class="item-meta">أولوية: ${prioAr[t.priority] || 'متوسطة'} ${t.dueDate ? '· ' + t.dueDate : ''}</div>
-            </div>
-          </div>
-          <button class="del-btn" onclick="deleteTask(${t.id})">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    /* NOTES */
-    function openNoteModal() {
-      openModal(`
-        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">ملاحظة جديدة</div>
-        <input id="m-note-title" class="input-field" placeholder="عنوان الملاحظة..." />
-        <textarea id="m-note-body" class="input-field" rows="4" placeholder="اكتب فكرتك أو ملاحظتك..."></textarea>
-        <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; margin-bottom:14px;">
-          <input type="checkbox" id="m-note-pin" /> تثبيت الملاحظة في الأعلى
-        </label>
-        <button class="primary-btn" style="width:100%;" onclick="submitNoteModal()">حفظ الملاحظة</button>
-      `);
-    }
-
-    function submitNoteModal() {
-      const title = document.getElementById('m-note-title').value.trim();
-      const body = document.getElementById('m-note-body').value.trim();
-      const pinned = document.getElementById('m-note-pin').checked;
-      if (!title && !body) return showToast('اكتب محتوى الملاحظة أولاً');
-      state.notes.unshift({
-        id: Date.now(),
-        title: title || 'ملاحظة بدون عنوان',
-        body,
-        pinned,
-        date: new Date().toLocaleDateString('ar-EG')
-      });
-      addActivity(title || 'ملاحظة جديدة', 'ملاحظة');
-      closeModal();
-      saveState();
-    }
-
-    function togglePinNote(id) {
-      const n = state.notes.find(x => x.id === id);
-      if (!n) return;
-      n.pinned = !n.pinned;
-      saveState();
-    }
-
-    function deleteNote(id) {
-      state.notes = state.notes.filter(x => x.id !== id);
-      saveState();
-    }
-
-    function setNoteFilter(f) {
-      currentNoteFilter = f;
-      document.getElementById('note-filter-all').classList.toggle('active', f === 'all');
-      document.getElementById('note-filter-pinned').classList.toggle('active', f === 'pinned');
-      renderNotes();
-    }
-
-    function renderNotes() {
-      const q = (document.getElementById('note-search-input')?.value || '').trim().toLowerCase();
-      const pinnedTotal = state.notes.filter(n => n.pinned).length;
-      document.getElementById('notes-count-label').textContent = `${state.notes.length} ملاحظة · ${pinnedTotal} مثبّتة`;
-
-      const filtered = state.notes
-        .filter(n => (currentNoteFilter === 'all' || n.pinned) && (!q || n.title.toLowerCase().includes(q) || n.body.toLowerCase().includes(q)))
-        .sort((a, b) => Number(b.pinned) - Number(a.pinned));
-
-      const container = document.getElementById('notes-list');
-      if (!filtered.length) {
-        container.innerHTML = `
-          <div class="empty-box">
-            <div class="empty-icon">📄</div>
-            <div style="font-weight:700; margin-bottom:6px;">لا ملاحظات بعد</div>
-            <div style="font-size:13px; color:var(--text-secondary); margin-bottom:16px;">ابدأ بكتابة أول ملاحظة لك.</div>
-            <button class="primary-btn" onclick="openNoteModal()">+ ملاحظة جديدة</button>
-          </div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(n => `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
-            <div>
-              <div style="font-weight:800; font-size:15px;">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</div>
-              <div style="font-size:13.5px; color:var(--text-secondary); margin-top:6px; white-space:pre-line;">${escapeHtml(n.body)}</div>
-              <div style="font-size:11.5px; color:var(--text-muted); margin-top:8px;">${n.date}</div>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="secondary-btn" style="padding:6px 10px; font-size:12px;" onclick="togglePinNote(${n.id})">${n.pinned ? 'إلغاء التثبيت' : 'تثبيت'}</button>
-              <button class="del-btn" onclick="deleteNote(${n.id})">حذف</button>
-            </div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    /* FILES & CALENDAR */
-    function openFileModal() {
-      openModal(`
-        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة ملف أو رابط</div>
-        <input id="m-file-name" class="input-field" placeholder="اسم الملف أو المرجع..." />
-        <input id="m-file-url" class="input-field" placeholder="رابط أو وصف مختصر..." />
-        <button class="primary-btn" style="width:100%;" onclick="submitFileModal()">حفظ</button>
-      `);
-    }
-
-    function submitFileModal() {
-      const name = document.getElementById('m-file-name').value.trim();
-      if (!name) return showToast('اكتب اسم الملف');
-      const url = document.getElementById('m-file-url').value.trim();
-      state.files.unshift({ id: Date.now(), name, url, date: new Date().toLocaleDateString('ar-EG') });
-      addActivity(name, 'ملف');
-      closeModal();
-      saveState();
-    }
-
-    function renderFiles() {
-      const el = document.getElementById('files-list');
-      if (!state.files.length) {
-        el.innerHTML = `<div class="empty-box"><div style="font-weight:700;">لا توجد ملفات مضافة بعد</div></div>`;
-        return;
-      }
-      el.innerHTML = state.files.map(f => `
-        <div class="item-row">
-          <div>
-            <div class="item-title">📁 ${escapeHtml(f.name)}</div>
-            <div class="item-meta">${escapeHtml(f.url || 'ملف محفوظ')} · ${f.date}</div>
-          </div>
-          <button class="del-btn" onclick="state.files = state.files.filter(x=>x.id!==${f.id}); saveState();">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    function openEventModal() {
-      const todayStr = new Date().toISOString().slice(0, 10);
-      openModal(`
-        <div style="font-weight:800; font-size:17px; margin-bottom:14px;">إضافة موعد جديد</div>
-        <input id="m-ev-title" class="input-field" placeholder="عنوان الموعد..." />
-        <input id="m-ev-date" class="input-field" type="date" value="${todayStr}" />
-        <button class="primary-btn" style="width:100%;" onclick="submitEventModal()">حفظ الموعد</button>
-      `);
-    }
-
-    function submitEventModal() {
-      const title = document.getElementById('m-ev-title').value.trim();
-      const date = document.getElementById('m-ev-date').value;
-      if (!title) return showToast('اكتب عنوان الموعد');
-      state.events.push({ id: Date.now(), title, date });
-      state.events.sort((a, b) => a.date.localeCompare(b.date));
-      addActivity(title, 'موعد');
-      closeModal();
-      saveState();
-    }
-
-    function renderEvents() {
-      const el = document.getElementById('events-list');
-      if (!state.events.length) {
-        el.innerHTML = `<div class="empty-box"><div style="font-weight:700;">لا توجد مواعيد مجدولة</div></div>`;
-        return;
-      }
-      el.innerHTML = state.events.map(ev => `
-        <div class="item-row">
-          <div>
-            <div class="item-title">📅 ${escapeHtml(ev.title)}</div>
-            <div class="item-meta">${ev.date}</div>
-          </div>
-          <button class="del-btn" onclick="state.events = state.events.filter(x=>x.id!==${ev.id}); saveState();">حذف</button>
-        </div>
-      `).join('');
-    }
-
-    /* AI ASSISTANT (LOCAL SMART ENGINE USING YOUR DATA) */
-    function sendAiPrompt(presetText = null) {
-      const input = document.getElementById('ai-input');
-      const text = (presetText || input.value || '').trim();
-      if (!text) return;
-      if (!presetText) input.value = '';
-
-      const reply = buildSmartAiReply(text);
-      state.aiMessages.push({ id: Date.now(), role: 'user', text });
-      state.aiMessages.push({ id: Date.now() + 1, role: 'bot', text: reply });
-      saveState();
-    }
-
-    function buildSmartAiReply(q) {
-      const openTasks = state.tasks.filter(t => !t.done);
-      const overdue = state.tasks.filter(t => getTaskCategory(t) === 'overdue');
-
-      if (q.includes('أولوية') || q.includes('رتّب')) {
-        if (!openTasks.length) return 'ليس لديك مهام مفتوحة حالياً! أضف مهمة من تبويب المهام لأرتبها لك.';
-        const rank = { high: 3, medium: 2, low: 1 };
-        const sorted = [...openTasks].sort((a, b) => (rank[b.priority] || 1) - (rank[a.priority] || 1));
-        return 'ترتيب مهامك حسب الأولوية:\n' + sorted.map((t, i) => `${i + 1}. ${t.title} (${t.priority})`).join('\n');
-      }
-      if (q.includes('خطة') || q.includes('يومي')) {
-        return `خطة مقترحة ليومك (${state.profile.name}):\n• ابدأ بأهم مهمة مفتوحة (${openTasks[0]?.title || 'تحديد هدف اليوم'})\n• راجع الملاحظات المثبّتة (${state.notes.filter(n => n.pinned).length})\n• تفقد المواعيد القادمة (${state.events.length})`;
-      }
-      if (q.includes('متأخرة')) {
-        if (!overdue.length) return 'ممتاز! لا توجد لديك أي مهام متأخرة حالياً.';
-        return 'مهامك المتأخرة:\n' + overdue.map(t => `• ${t.title} (${t.dueDate})`).join('\n');
-      }
-      if (q.includes('مواعيدي')) {
-        if (!state.events.length) return 'لا توجد مواعيد قادمة مسجلة في التقويم.';
-        return 'مواعيدك القادمة:\n' + state.events.map(e => `• ${e.title} — ${e.date}`).join('\n');
-      }
-      return `لديّ حالياً ${state.tasks.length} مهمة، ${state.notes.length} ملاحظة، ${state.files.length} ملف، و${state.events.length} موعد في بياناتك. اطلب مني ترتيب مهامك أو اقتراح خطة ليومك!`;
-    }
-
-    function clearAiChat() {
-      state.aiMessages = [];
-      saveState();
-      showToast('تم بدء محادثة جديدة');
-    }
-
-    function showAiHistoryToast() {
-      showToast(`عدد رسائل المحادثة المحفوظة: ${state.aiMessages.length}`);
-    }
-
-    function renderAiChat() {
-      const box = document.getElementById('ai-chat-box');
-      box.innerHTML = state.aiMessages.map(m => `
-        <div class="msg ${m.role}">${escapeHtml(m.text)}</div>
-      `).join('');
-    }
-
-    /* SETTINGS & DATA */
-    function saveProfileName() {
-      const val = document.getElementById('display-name-input').value.trim();
-      if (!val) return showToast('اكتب الاسم المعروض');
-      state.profile.name = val;
-      saveState();
-      showToast('تم حفظ الاسم المعروض');
-    }
-
-    function saveSettingsToggles() {
-      state.settings.dueAlert = document.getElementById('toggle-due-alert').checked;
-      state.settings.dailySummary = document.getElementById('toggle-daily-summary').checked;
-      saveState();
-    }
-
-    function exportJsonData() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `rattib-aura-ai-data-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير ملف البيانات JSON');
-    }
-
-    function importJsonData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          state = { ...structuredClone(defaultState), ...parsed };
-          saveState();
-          showToast('تم استيراد البيانات بنجاح');
-        } catch {
-          showToast('ملف JSON غير صالح');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function resetAllData() {
-      if (!confirm('هل أنت متأكد من مسح جميع البيانات المحفوظة؟')) return;
-      state = structuredClone(defaultState);
-      saveState();
-      showToast('تم مسح جميع البيانات');
-    }
-
-    function toggleLangToast() {
-      showToast('تم ضبط التطبيق على اللغة العربية');
-    }
-
-    /* HOME & CHARTS */
-    function renderHome() {
-      const now = new Date();
-      document.getElementById('today-date-label').textContent = now.toLocaleDateString('ar-EG', {
-        weekday: 'long', day: 'numeric', month: 'long'
-      });
-      const hr = now.getHours();
-      document.getElementById('greeting-title').textContent = hr < 12 ? 'صباح الخير' : 'مساء الخير';
-
-      const total = state.tasks.length;
-      const done = state.tasks.filter(t => t.done).length;
-      const rem = total - done;
-      const pct = total ? Math.round((done / total) * 100) : 0;
-
-      document.getElementById('home-percent').textContent = `${pct}%`;
-      document.getElementById('home-done-count').textContent = `✓ ${done} مكتملة`;
-      document.getElementById('home-rem-count').textContent = `◔ ${rem} متبقية`;
-
-      const circ = 251.2;
-      document.getElementById('home-ring').style.strokeDashoffset = circ - (circ * pct) / 100;
-
-      const overdueCount = state.tasks.filter(t => getTaskCategory(t) === 'overdue').length;
-      const todayCount = state.tasks.filter(t => getTaskCategory(t) === 'today').length;
-
-      document.getElementById('stat-overdue').textContent = overdueCount;
-      document.getElementById('stat-today').textContent = todayCount;
-      document.getElementById('stat-files').textContent = state.files.length;
-      document.getElementById('stat-notes').textContent = state.notes.length;
-
-      document.getElementById('due-alert-banner').style.display =
-        (state.settings.dueAlert && (overdueCount > 0 || todayCount > 0)) ? 'block' : 'none';
-
-      const sumCard = document.getElementById('daily-summary-card');
-      sumCard.style.display = state.settings.dailySummary ? 'block' : 'none';
-      document.getElementById('daily-summary-text').textContent =
-        `${done} مكتملة · ${rem} متبقية · ${state.notes.length} ملاحظة · ${state.files.length} ملف`;
-
-      const actEl = document.getElementById('recent-activities-list');
-      actEl.innerHTML = state.activities.length
-        ? state.activities.slice(0, 4).map(a => `<div style="padding:6px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between;"><span>${escapeHtml(a.title)} <small style="color:var(--text-muted)">(${a.type})</small></span><span>${a.time}</span></div>`).join('')
-        : 'لا توجد أنشطة حديثة.';
-
-      const evEl = document.getElementById('upcoming-events-list');
-      evEl.innerHTML = state.events.length
-        ? state.events.slice(0, 3).map(e => `<div style="padding:6px 0; display:flex; justify-content:space-between;"><span>${escapeHtml(e.title)}</span><span>${e.date}</span></div>`).join('')
-        : 'لا مواعيد قادمة.';
-    }
-
-    function renderSettingsAndData() {
-      const initial = (state.profile.name || 'A').charAt(0).toUpperCase();
-      document.getElementById('header-avatar').textContent = initial;
-      document.getElementById('profile-initial').textContent = initial;
-      document.getElementById('profile-name-display').textContent = state.profile.name;
-      document.getElementById('more-user-name').textContent = state.profile.name;
-      document.getElementById('profile-email-display').textContent = state.profile.email;
-
-      document.getElementById('toggle-due-alert').checked = state.settings.dueAlert;
-      document.getElementById('toggle-daily-summary').checked = state.settings.dailySummary;
-
-      document.getElementById('data-cnt-notes').textContent = state.notes.length;
-      document.getElementById('data-cnt-tasks').textContent = state.tasks.length;
-      document.getElementById('data-cnt-events').textContent = state.events.length;
-      document.getElementById('data-cnt-files').textContent = state.files.length;
-      document.getElementById('data-cnt-ai').textContent = state.aiMessages.length;
-    }
-
-    function drawCharts() {
-      ['weeklyChart', 'statsChart'].forEach(id => {
-        const canvas = document.getElementById(id);
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width = canvas.parentElement.clientWidth - 24;
-        const h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const days = ['الخميس', 'الجمعة', 'السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء'];
-        const counts = days.map((_, idx) => {
-          const d = new Date();
-          d.setDate(d.getDate() - (6 - idx));
-          const key = d.toISOString().slice(0, 10);
-          return state.tasks.filter(t => t.done && t.completedDate === key).length;
-        });
-
-        const maxVal = Math.max(1, ...counts);
-        const padLeft = 28, padRight = 14, padTop = 14, padBottom = 26;
-        const plotW = w - padLeft - padRight;
-        const plotH = h - padTop - padBottom;
-
-        ctx.strokeStyle = '#d8d4ea';
-        ctx.fillStyle = '#6f6a85';
-        ctx.font = '11px Cairo, sans-serif';
-
-        [0, 0.5, 1].forEach(frac => {
-          const y = padTop + plotH * (1 - frac);
-          ctx.beginPath();
-          ctx.moveTo(padLeft, y);
-          ctx.lineTo(w - padRight, y);
-          ctx.stroke();
-          const labelVal = Math.round(frac * maxVal * 10) / 10;
-          ctx.fillText(String(labelVal), 4, y + 4);
-        });
-
-        ctx.strokeStyle = '#7c5cff';
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        counts.forEach((val, i) => {
-          const x = padLeft + (plotW * i) / (days.length - 1);
-          const y = padTop + plotH * (1 - val / maxVal);
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-          ctx.fillText(days[i], x - 18, h - 6);
-        });
-        ctx.stroke();
-      });
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => box.classList.remove('show'), 2200);
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      const div = document.createElement('div');
+      div.textContent = str || '';
+      return div.innerHTML;
+    }
+
+    function getInitial(name) {
+      const trimmed = (name || '').trim();
+      return trimmed ? trimmed.charAt(0).toUpperCase() : 'ر';
+    }
+
+    function switchView(targetId) {
+      document.querySelectorAll('.view-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === targetId);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === targetId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
     }
 
     function renderAll() {
       document.documentElement.setAttribute('data-theme', state.theme);
-      renderHome();
+      document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+      document.getElementById('dailySummaryToggle').checked = Boolean(state.dailySummary);
+
+      const cleanName = (state.profile.name || '').trim();
+      const cleanEmail = (state.profile.email || '').trim();
+      const initial = getInitial(cleanName);
+
+      document.getElementById('headerAvatar').textContent = initial;
+      document.getElementById('profileAvatar').textContent = initial;
+      document.getElementById('headerBrandTitle').textContent = 'رتّب';
+      document.getElementById('headerUserSubtitle').textContent = cleanName || 'منظّم مهامك وملاحظاتك';
+
+      document.getElementById('greetingTitle').textContent = cleanName ? `مرحباً، ${cleanName}` : 'مرحباً بك';
+      document.getElementById('profileNameDisplay').textContent = cleanName || 'لم يتم تحديد الاسم بعد';
+      document.getElementById('profileEmailDisplay').textContent = cleanEmail || 'لم يتم إدخال بريد إلكتروني';
+
+      if (document.activeElement !== document.getElementById('profileNameInput')) {
+        document.getElementById('profileNameInput').value = cleanName;
+      }
+      if (document.activeElement !== document.getElementById('profileEmailInput')) {
+        document.getElementById('profileEmailInput').value = cleanEmail;
+      }
+
+      const now = new Date();
+      document.getElementById('todayDateLabel').textContent = now.toLocaleDateString('ar-EG', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.done).length;
+      const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+
+      const progressCard = document.getElementById('progressRing').closest('.card');
+      progressCard.style.display = state.dailySummary ? 'block' : 'none';
+      document.getElementById('progressRing').style.setProperty('--pct', `${pct}%`);
+      document.getElementById('progressPct').textContent = `${pct}%`;
+      document.getElementById('progressSummary').textContent = `${doneTasks} مكتملة من أصل ${totalTasks} مهام`;
+
+      document.getElementById('homeTasksCount').textContent = totalTasks;
+      document.getElementById('homeNotesCount').textContent = state.notes.length;
+      document.getElementById('homeEventsCount').textContent = state.events.length;
+      document.getElementById('homeFilesCount').textContent = state.files.length;
+
       renderTasks();
       renderNotes();
-      renderFiles();
       renderEvents();
-      renderAiChat();
-      renderSettingsAndData();
-      drawCharts();
+      renderFiles();
     }
 
-    window.addEventListener('resize', drawCharts);
+    function renderTasks() {
+      const container = document.getElementById('tasksList');
+      if (!state.tasks.length) {
+        container.innerHTML = '<div class="empty-state">لا توجد مهام بعد. أضف مهمتك الأولى بالأعلى.</div>';
+        return;
+      }
+      container.innerHTML = state.tasks.map(task => `
+        <div class="list-item">
+          <div class="list-item-main">
+            <input type="checkbox" ${task.done ? 'checked' : ''} onchange="toggleTask('${task.id}')" style="width:18px;height:18px;cursor:pointer;" />
+            <div>
+              <div class="item-title ${task.done ? 'done' : ''}">${escapeHtml(task.title)}</div>
+              ${task.date ? `<div class="item-meta">📅 ${escapeHtml(task.date)}</div>` : ''}
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteTask('${task.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-      setTimeout(() => {
-        document.getElementById('splash-screen').classList.add('hidden');
-      }, 900);
+    function renderNotes() {
+      const container = document.getElementById('notesList');
+      if (!state.notes.length) {
+        container.innerHTML = '<div class="empty-state">لا توجد ملاحظات محفوظة.</div>';
+        return;
+      }
+      container.innerHTML = state.notes.map(note => `
+        <div class="list-item">
+          <div class="list-item-main">
+            <div>
+              <div class="item-title">${escapeHtml(note.text)}</div>
+              <div class="item-meta">${escapeHtml(note.createdAt || '')}</div>
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteNote('${note.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function renderEvents() {
+      const container = document.getElementById('eventsList');
+      if (!state.events.length) {
+        container.innerHTML = '<div class="empty-state">لا توجد مواعيد مسجلة.</div>';
+        return;
+      }
+      container.innerHTML = state.events.map(ev => `
+        <div class="list-item">
+          <div class="list-item-main">
+            <div>
+              <div class="item-title">${escapeHtml(ev.title)}</div>
+              ${ev.date ? `<div class="item-meta">🗓️ ${escapeHtml(ev.date)}</div>` : ''}
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteEvent('${ev.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function renderFiles() {
+      const container = document.getElementById('filesList');
+      if (!state.files.length) {
+        container.innerHTML = '<div class="empty-state">لا توجد ملفات أو مراجع مضافة.</div>';
+        return;
+      }
+      container.innerHTML = state.files.map(f => `
+        <div class="list-item">
+          <div class="list-item-main">
+            <div>
+              <div class="item-title">📄 ${escapeHtml(f.name)}</div>
+              ${f.note ? `<div class="item-meta">${escapeHtml(f.note)}</div>` : ''}
+            </div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteFile('${f.id}')">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    window.toggleTask = function(id) {
+      state.tasks = state.tasks.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      saveState();
+    };
+
+    window.deleteTask = function(id) {
+      state.tasks = state.tasks.filter(t => t.id !== id);
+      saveState();
+      showToast('تم حذف المهمة');
+    };
+
+    window.deleteNote = function(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      showToast('تم حذف الملاحظة');
+    };
+
+    window.deleteEvent = function(id) {
+      state.events = state.events.filter(e => e.id !== id);
+      saveState();
+      showToast('تم حذف الموعد');
+    };
+
+    window.deleteFile = function(id) {
+      state.files = state.files.filter(f => f.id !== id);
+      saveState();
+      showToast('تم حذف السجل');
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchView(btn.dataset.target));
     });
+
+    document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
+    document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
+    document.getElementById('quickSettingsBtn').addEventListener('click', () => switchView('view-settings'));
+
+    document.getElementById('dailySummaryToggle').addEventListener('change', e => {
+      state.dailySummary = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById('addTaskBtn').addEventListener('click', () => {
+      const input = document.getElementById('taskInput');
+      const dateInput = document.getElementById('taskDateInput');
+      const title = input.value.trim();
+      if (!title) return showToast('اكتب عنوان المهمة أولاً');
+      state.tasks.unshift({
+        id: String(Date.now()),
+        title,
+        date: dateInput.value,
+        done: false
+      });
+      input.value = '';
+      dateInput.value = '';
+      saveState();
+      showToast('تمت إضافة المهمة');
+    });
+
+    document.getElementById('addNoteBtn').addEventListener('click', () => {
+      const textarea = document.getElementById('noteInput');
+      const text = textarea.value.trim();
+      if (!text) return showToast('اكتب ملاحظة أولاً');
+      state.notes.unshift({
+        id: String(Date.now()),
+        text,
+        createdAt: new Date().toLocaleDateString('ar-EG')
+      });
+      textarea.value = '';
+      saveState();
+      showToast('تم حفظ الملاحظة');
+    });
+
+    document.getElementById('addEventBtn').addEventListener('click', () => {
+      const titleEl = document.getElementById('eventTitleInput');
+      const dateEl = document.getElementById('eventDateInput');
+      const title = titleEl.value.trim();
+      if (!title) return showToast('اكتب عنوان الموعد أولاً');
+      state.events.unshift({
+        id: String(Date.now()),
+        title,
+        date: dateEl.value
+      });
+      titleEl.value = '';
+      dateEl.value = '';
+      saveState();
+      showToast('تمت إضافة الموعد');
+    });
+
+    document.getElementById('addFileBtn').addEventListener('click', () => {
+      const nameEl = document.getElementById('fileNameInput');
+      const noteEl = document.getElementById('fileNoteInput');
+      const name = nameEl.value.trim();
+      if (!name) return showToast('اكتب اسم الملف أولاً');
+      state.files.unshift({
+        id: String(Date.now()),
+        name,
+        note: noteEl.value.trim()
+      });
+      nameEl.value = '';
+      noteEl.value = '';
+      saveState();
+      showToast('تمت إضافة السجل');
+    });
+
+    document.getElementById('saveProfileBtn').addEventListener('click', () => {
+      const nameVal = document.getElementById('profileNameInput').value.trim();
+      const emailVal = document.getElementById('profileEmailInput').value.trim();
+      state.profile = { name: nameVal, email: emailVal };
+      saveState();
+      showToast('تم حفظ بياناتك');
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'rattib-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الاحتياطية');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          const def = getDefaultState();
+          state = {
+            ...def,
+            ...imported,
+            profile: { ...def.profile, ...(imported.profile || {}) }
+          };
+          saveState();
+          showToast('تم استيراد البيانات بنجاح');
+        } catch (err) {
+          showToast('ملف JSON غير صالح');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    document.getElementById('clearAllDataBtn').addEventListener('click', () => {
+      state = getDefaultState();
+      saveState();
+      showToast('تم مسح جميع البيانات المحلية');
+    });
+
+    renderAll();
   </script>
 </body>
 </html>
